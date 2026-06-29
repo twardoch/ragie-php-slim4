@@ -8,6 +8,7 @@ use_directory_urls = true
 nav = [
   { "Overview" = "index.md" },
   { "Getting Started" = [
+      { "What is RAG?" = "getting-started/what-is-rag.md" },
       { "Installation" = "getting-started/installation.md" },
       { "Quickstart" = "getting-started/quickstart.md" }
   ]},

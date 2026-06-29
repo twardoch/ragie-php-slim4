@@ -508,7 +508,8 @@ class Client
     /**
      * Attach a metrics collector for retrieval telemetry.
      *
-     * @return self
+     * @param MetricsCollector $metricsCollector Collector that receives per-query timing and chunk counts.
+     * @return self Returns $this for method chaining.
      */
     public function withMetricsCollector(MetricsCollector $metricsCollector): self
     {
@@ -519,7 +520,8 @@ class Client
     /**
      * Attach a cost tracker to measure API spend.
      *
-     * @return self
+     * @param CostTracker $costTracker Tracker that accumulates per-query cost estimates.
+     * @return self Returns $this for method chaining.
      */
     public function withCostTracker(CostTracker $costTracker): self
     {
@@ -529,6 +531,9 @@ class Client
 
     /**
      * Attach a StructuredLogger instance for PSR-3 logging hooks.
+     *
+     * @param StructuredLogger $logger Logger that receives retrieval start/success/failure events.
+     * @return self Returns $this for method chaining.
      */
     public function withStructuredLogger(StructuredLogger $logger): self
     {
@@ -539,7 +544,10 @@ class Client
     /**
      * Convenience helper for passing a raw PSR-3 logger.
      *
-     * @psalm-suppress PossiblyUnusedReturnValue Fluent API consumed by downstream scripts
+     * Wraps the logger in a {@see StructuredLogger} automatically.
+     *
+     * @param LoggerInterface $logger Any PSR-3 compatible logger (Monolog, etc.).
+     * @return self Returns $this for method chaining.
      */
     public function withLogger(LoggerInterface $logger): self
     {
@@ -699,7 +707,11 @@ class Client
     }
 
     /**
-     * @api
+     * Return the metrics collector attached to this client, if any.
+     *
+     * Use {@see withMetricsCollector()} to attach one first.
+     *
+     * @return MetricsCollector|null The attached collector, or null if none was set.
      */
     public function getMetricsCollector(): ?MetricsCollector
     {
@@ -707,7 +719,11 @@ class Client
     }
 
     /**
-     * @api
+     * Return the cost tracker attached to this client, if any.
+     *
+     * Use {@see withCostTracker()} to attach one first.
+     *
+     * @return CostTracker|null The attached tracker, or null if none was set.
      */
     public function getCostTracker(): ?CostTracker
     {
@@ -715,7 +731,11 @@ class Client
     }
 
     /**
-     * @api
+     * Return the structured logger attached to this client, if any.
+     *
+     * Use {@see withStructuredLogger()} or {@see withLogger()} to attach one first.
+     *
+     * @return StructuredLogger|null The attached logger, or null if none was set.
      */
     public function getStructuredLogger(): ?StructuredLogger
     {

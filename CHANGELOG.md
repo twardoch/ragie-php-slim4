@@ -4,6 +4,26 @@ this_file: CHANGELOG.md
 
 # Changelog
 
+## 2026-06-29 - PHP 8.5 compatibility + CI + docs ✅
+
+### Changed
+- `composer.json`: widened PHP constraint from `^8.1` to `>=8.1` to support PHP 8.5+.
+- `composer.json`: replaced `vimeo/psalm` (incompatible with PHP 8.5) with `phpstan/phpstan-phpunit` for richer PHPUnit-aware static analysis.
+- `composer.json`: added `--memory-limit=512M` to the `stan` script to prevent OOM crashes on large generated client code.
+- `test.sh`: removed `composer psalm` step; `composer stan` and `composer test` remain.
+
+### Added
+- `.github/workflows/ci.yml`: new CI workflow running PHPStan + PHPUnit against PHP 8.1–8.4 on every push and pull request.
+- `src-docs/getting-started/what-is-rag.md`: plain-language explainer of RAG concepts (retrieval, augmentation, generation, embeddings, chunks, reranking) aimed at developers new to the topic.
+- `zensical.toml`: added "What is RAG?" as the first entry under Getting Started.
+
+### Improved
+- `src/Client.php`: expanded PHPDoc on `getMetricsCollector()`, `getCostTracker()`, `getStructuredLogger()`, `withMetricsCollector()`, `withCostTracker()`, `withStructuredLogger()`, and `withLogger()` with full `@param`/`@return` tags and descriptions.
+- `src-docs/index.md`: corrected PHP version from "8.2+" to "8.1+", added install snippet, linked to new RAG explainer.
+
+### Testing
+- `composer install && composer stan && composer test` → 137 tests, 302 assertions, 0 failures.
+
 ## 2025-11-16 - Zensical docs bootstrap ✅
 
 ### Added

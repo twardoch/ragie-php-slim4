@@ -6,5 +6,4 @@ set -euo pipefail
 composer install --prefer-dist --no-progress
 composer lint
 composer stan
-composer psalm
 composer test

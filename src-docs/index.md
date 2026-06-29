@@ -1,10 +1,12 @@
 # ragie-php Documentation
 
-`ragie-php` is a modern PHP SDK for the [Ragie](https://ragie.ai/) retrieval API. It ships a generated low-level client plus a convenience layer with caching, retries, and guardrails so you can drop Ragie search directly into CLI tools, workers, or ParaGra-based orchestrators.
+`ragie-php` is a PHP SDK for the [Ragie](https://ragie.ai/) retrieval API. Ragie is a managed RAG (Retrieval-Augmented Generation) service: you upload documents, Ragie indexes them, and you query the index to get the most relevant passages for grounding LLM responses. This library handles all the HTTP plumbing, with built-in caching, retries, and typed models.
 
-- **Language**: PHP 8.2+
+New to RAG? Start with [What is RAG?](getting-started/what-is-rag.md) for a plain-language explanation.
+
+- **Language**: PHP 8.1+
 - **Focus**: Retrieval only. LLM orchestration lives in `paragra-php`.
-- **Status**: Pre-release. We can refactor aggressively because nothing has shipped yet.
+- **Install**: `composer require ragie/ragie-php`
 
 ## Why this library exists
 - Keep Ragie access lightweight and dependency-free.

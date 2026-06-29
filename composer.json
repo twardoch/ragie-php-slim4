@@ -23,7 +23,7 @@
     }
   ],
   "require": {
-    "php": "^8.1",
+    "php": ">=8.1",
     "ext-curl": "*",
     "ext-json": "*",
     "ext-mbstring": "*",
@@ -37,7 +37,7 @@
     "friendsofphp/php-cs-fixer": "^3.88",
     "phpstan/phpstan": "^1.12",
     "phpunit/phpunit": "^10.5",
-    "vimeo/psalm": "^6.13"
+    "phpstan/phpstan-phpunit": "^1.4"
   },
   "autoload": {
     "psr-4": {
@@ -53,8 +53,7 @@
   },
   "scripts": {
     "lint": "@php vendor/bin/php-cs-fixer fix --diff --dry-run --config=.php-cs-fixer.dist.php --allow-risky=yes",
-    "stan": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist",
-    "psalm": "@php vendor/bin/psalm --config=psalm.xml",
+    "stan": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M",
     "test": "@php vendor/bin/phpunit --configuration=phpunit.xml.dist",
     "coverage": [
       "Composer\\Config::disableProcessTimeout",
@@ -68,7 +67,6 @@
     "qa": [
       "@lint",
       "@stan",
-      "@psalm",
       "@test"
     ],
     "docs:build": "uvx zensical build --clean",
