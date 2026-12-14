@@ -1,4 +1,5 @@
 <?php
+
 /**
  * BaseGetAuthenticator
  *
@@ -45,52 +46,52 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'BaseGetAuthenticator';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'provider' => 'string',
         'name' => 'string',
-        'id' => 'string'
+        'id' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'provider' => null,
         'name' => null,
-        'id' => 'uuid'
+        'id' => 'uuid',
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'provider' => false,
         'name' => false,
-        'id' => false
+        'id' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -174,7 +175,7 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $attributeMap = [
         'provider' => 'provider',
         'name' => 'name',
-        'id' => 'id'
+        'id' => 'id',
     ];
 
     /**
@@ -185,7 +186,7 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $setters = [
         'provider' => 'setProvider',
         'name' => 'setName',
-        'id' => 'setId'
+        'id' => 'setId',
     ];
 
     /**
@@ -196,7 +197,7 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $getters = [
         'provider' => 'getProvider',
         'name' => 'getName',
-        'id' => 'getId'
+        'id' => 'getId',
     ];
 
     /**
@@ -240,7 +241,6 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -262,17 +262,21 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -310,7 +314,6 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets provider
@@ -392,6 +395,7 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -456,7 +460,7 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -466,10 +470,7 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -482,5 +483,3 @@ class BaseGetAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializ
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

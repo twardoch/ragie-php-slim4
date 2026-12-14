@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Request
  *
@@ -45,61 +46,61 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'Request';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'input' => 'string',
         'instructions' => 'string',
         'tools' => '\Ragie\Api\Model\Tool[]',
         'model' => 'string',
         'reasoning' => '\Ragie\Api\Model\Reasoning',
-        'stream' => 'bool'
+        'stream' => 'bool',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'input' => null,
         'instructions' => null,
         'tools' => null,
         'model' => null,
         'reasoning' => null,
-        'stream' => null
+        'stream' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'input' => false,
         'instructions' => true,
         'tools' => false,
         'model' => false,
         'reasoning' => false,
-        'stream' => false
+        'stream' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -186,7 +187,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
         'tools' => 'tools',
         'model' => 'model',
         'reasoning' => 'reasoning',
-        'stream' => 'stream'
+        'stream' => 'stream',
     ];
 
     /**
@@ -200,7 +201,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
         'tools' => 'setTools',
         'model' => 'setModel',
         'reasoning' => 'setReasoning',
-        'stream' => 'setStream'
+        'stream' => 'setStream',
     ];
 
     /**
@@ -214,7 +215,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
         'tools' => 'getTools',
         'model' => 'getModel',
         'reasoning' => 'getReasoning',
-        'stream' => 'getStream'
+        'stream' => 'getStream',
     ];
 
     /**
@@ -296,17 +297,21 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -330,7 +335,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'model', must be one of '%s'",
                 $this->container['model'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -347,7 +352,6 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets input
@@ -400,7 +404,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('instructions', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -461,13 +465,11 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getModelAllowableValues();
         if (!in_array($model, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'model', must be one of '%s'",
-                    $model,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'model', must be one of '%s'",
+                $model,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['model'] = $model;
 
@@ -527,6 +529,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -591,7 +594,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -601,10 +604,7 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -617,5 +617,3 @@ class Request implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

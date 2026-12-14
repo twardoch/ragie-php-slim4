@@ -27,9 +27,7 @@ final class InMemoryCache implements QueryCacheInterface
      */
     public function __construct(?callable $clock = null)
     {
-        $this->clock = $clock !== null
-            ? Closure::fromCallable($clock)
-            : static fn (): int => time();
+        $this->clock = $clock !== null ? Closure::fromCallable($clock) : static fn(): int => time();
     }
 
     #[\Override]

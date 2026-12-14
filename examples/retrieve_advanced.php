@@ -23,9 +23,7 @@ try {
     // Example 1: Retrieval with reranking
     echo "=== Example 1: With Reranking ===\n\n";
 
-    $options = RetrievalOptions::create()
-        ->withTopK(5)
-        ->withRerank();
+    $options = RetrievalOptions::create()->withTopK(5)->withRerank();
 
     $result = $ragie->retrieve('artificial intelligence applications', $options);
     echo "Found {$result->count()} results with reranking.\n\n";
@@ -81,7 +79,7 @@ try {
         if ($top !== null) {
             echo "  Document: {$top->getDocumentName()}\n";
             echo "  Score: {$top->getScore()}\n";
-            echo "  Text: " . substr($top->getText(), 0, 150) . "...\n\n";
+            echo '  Text: ' . substr($top->getText(), 0, 150) . "...\n\n";
         }
 
         echo "Documents in results:\n";
@@ -93,24 +91,19 @@ try {
     // Example 5: Method chaining
     echo "\n=== Example 5: Fluent Method Chaining ===\n\n";
 
-    $result = $ragie->retrieve(
-        'machine learning best practices',
-        RetrievalOptions::create()
-            ->withTopK(15)
-            ->withRerank(true)
-            ->withMaxChunksPerDocument(2)
-            ->withRecencyBias(true)
-            ->withFilter(['type' => 'guide'])
-    );
+    $result = $ragie->retrieve('machine learning best practices', RetrievalOptions::create()
+        ->withTopK(15)
+        ->withRerank(true)
+        ->withMaxChunksPerDocument(2)
+        ->withRecencyBias(true)
+        ->withFilter(['type' => 'guide']));
 
     echo "Retrieved {$result->count()} results using fluent interface.\n";
 
     // Example 6: Using partition
     echo "\n=== Example 6: Partition-Scoped Search ===\n\n";
 
-    $options = RetrievalOptions::create()
-        ->withPartition('customer-123')
-        ->withTopK(10);
+    $options = RetrievalOptions::create()->withPartition('customer-123')->withTopK(10);
 
     $result = $ragie->retrieve('account history', $options);
     echo "Found {$result->count()} results in partition 'customer-123'.\n";

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Response
  *
@@ -45,17 +46,17 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'Response';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'id' => 'string',
         'object' => 'string',
@@ -79,16 +80,16 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         'truncation' => 'string',
         'usage' => '\Ragie\Api\Model\RagieApiSchemaResponseUsage',
         'user' => 'mixed',
-        'metadata' => 'array<string,mixed>'
+        'metadata' => 'array<string,mixed>',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'id' => null,
         'object' => null,
@@ -112,14 +113,14 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         'truncation' => null,
         'usage' => null,
         'user' => null,
-        'metadata' => null
+        'metadata' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'id' => false,
         'object' => false,
@@ -143,14 +144,14 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         'truncation' => false,
         'usage' => false,
         'user' => true,
-        'metadata' => false
+        'metadata' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -254,7 +255,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         'truncation' => 'truncation',
         'usage' => 'usage',
         'user' => 'user',
-        'metadata' => 'metadata'
+        'metadata' => 'metadata',
     ];
 
     /**
@@ -285,7 +286,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         'truncation' => 'setTruncation',
         'usage' => 'setUsage',
         'user' => 'setUser',
-        'metadata' => 'setMetadata'
+        'metadata' => 'setMetadata',
     ];
 
     /**
@@ -316,7 +317,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         'truncation' => 'getTruncation',
         'usage' => 'getUsage',
         'user' => 'getUser',
-        'metadata' => 'getMetadata'
+        'metadata' => 'getMetadata',
     ];
 
     /**
@@ -473,17 +474,21 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -507,7 +512,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'object', must be one of '%s'",
                 $this->container['object'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -522,7 +527,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -531,7 +536,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'model', must be one of '%s'",
                 $this->container['model'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -545,20 +550,25 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "'reasoning' can't be null";
         }
         $allowedValues = $this->getToolChoiceAllowableValues();
-        if (!is_null($this->container['tool_choice']) && !in_array($this->container['tool_choice'], $allowedValues, true)) {
+        if (
+            !is_null($this->container['tool_choice'])
+            && !in_array($this->container['tool_choice'], $allowedValues, true)
+        ) {
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'tool_choice', must be one of '%s'",
                 $this->container['tool_choice'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
         $allowedValues = $this->getTruncationAllowableValues();
-        if (!is_null($this->container['truncation']) && !in_array($this->container['truncation'], $allowedValues, true)) {
+        if (
+            !is_null($this->container['truncation']) && !in_array($this->container['truncation'], $allowedValues, true)
+        ) {
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'truncation', must be one of '%s'",
                 $this->container['truncation'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -578,7 +588,6 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets id
@@ -631,13 +640,11 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getObjectAllowableValues();
         if (!in_array($object, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'object', must be one of '%s'",
-                    $object,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'object', must be one of '%s'",
+                $object,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['object'] = $object;
 
@@ -695,13 +702,11 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getStatusAllowableValues();
         if (!in_array($status, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status', must be one of '%s'",
-                    $status,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'status', must be one of '%s'",
+                $status,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['status'] = $status;
 
@@ -732,7 +737,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('error', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -766,7 +771,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('incomplete_details', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -800,7 +805,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('instructions', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -834,7 +839,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('max_output_tokens', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -868,13 +873,11 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getModelAllowableValues();
         if (!in_array($model, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'model', must be one of '%s'",
-                    $model,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'model', must be one of '%s'",
+                $model,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['model'] = $model;
 
@@ -932,7 +935,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('output_parsed', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -1101,7 +1104,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('previous_response_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -1135,13 +1138,11 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getToolChoiceAllowableValues();
         if (!in_array($tool_choice, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'tool_choice', must be one of '%s'",
-                    $tool_choice,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'tool_choice', must be one of '%s'",
+                $tool_choice,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['tool_choice'] = $tool_choice;
 
@@ -1199,13 +1200,11 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getTruncationAllowableValues();
         if (!in_array($truncation, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'truncation', must be one of '%s'",
-                    $truncation,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'truncation', must be one of '%s'",
+                $truncation,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['truncation'] = $truncation;
 
@@ -1263,7 +1262,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('user', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -1299,6 +1298,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -1363,7 +1363,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -1373,10 +1373,7 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -1389,5 +1386,3 @@ class Response implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

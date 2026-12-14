@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FinalAnswerStepsInner
  *
@@ -45,17 +46,17 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'FinalAnswer_steps_inner';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'type' => 'string',
         'think' => 'string',
@@ -72,16 +73,16 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'code_result' => 'string',
         'partial_answer' => '\Ragie\Api\Model\Answer',
         'eval_passed' => 'bool',
-        'eval_reason' => 'string'
+        'eval_reason' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'type' => null,
         'think' => null,
@@ -98,14 +99,14 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'code_result' => null,
         'partial_answer' => null,
         'eval_passed' => null,
-        'eval_reason' => null
+        'eval_reason' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'type' => false,
         'think' => false,
@@ -122,14 +123,14 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'code_result' => false,
         'partial_answer' => false,
         'eval_passed' => false,
-        'eval_reason' => false
+        'eval_reason' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -226,7 +227,7 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'code_result' => 'code_result',
         'partial_answer' => 'partial_answer',
         'eval_passed' => 'eval_passed',
-        'eval_reason' => 'eval_reason'
+        'eval_reason' => 'eval_reason',
     ];
 
     /**
@@ -250,7 +251,7 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'code_result' => 'setCodeResult',
         'partial_answer' => 'setPartialAnswer',
         'eval_passed' => 'setEvalPassed',
-        'eval_reason' => 'setEvalReason'
+        'eval_reason' => 'setEvalReason',
     ];
 
     /**
@@ -274,7 +275,7 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'code_result' => 'getCodeResult',
         'partial_answer' => 'getPartialAnswer',
         'eval_passed' => 'getEvalPassed',
-        'eval_reason' => 'getEvalReason'
+        'eval_reason' => 'getEvalReason',
     ];
 
     /**
@@ -380,17 +381,21 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -411,7 +416,7 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'type', must be one of '%s'",
                 $this->container['type'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -453,7 +458,6 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets type
      *
@@ -478,13 +482,11 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         $allowedValues = $this->getTypeAllowableValues();
         if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'type', must be one of '%s'",
+                $type,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['type'] = $type;
 
@@ -895,6 +897,7 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -959,7 +962,7 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -969,10 +972,7 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -985,5 +985,3 @@ class FinalAnswerStepsInner implements ModelInterface, ArrayAccess, \JsonSeriali
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

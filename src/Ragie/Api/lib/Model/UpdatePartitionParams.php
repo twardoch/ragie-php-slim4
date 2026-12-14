@@ -1,4 +1,5 @@
 <?php
+
 /**
  * UpdatePartitionParams
  *
@@ -45,52 +46,52 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'UpdatePartitionParams';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'context_aware' => 'bool',
         'description' => 'string',
-        'metadata_schema' => 'array<string,\Ragie\Api\Model\CreatePartitionParamsMetadataSchemaValue>'
+        'metadata_schema' => 'array<string,\Ragie\Api\Model\CreatePartitionParamsMetadataSchemaValue>',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'context_aware' => null,
         'description' => null,
-        'metadata_schema' => null
+        'metadata_schema' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'context_aware' => true,
         'description' => true,
-        'metadata_schema' => true
+        'metadata_schema' => true,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -174,7 +175,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $attributeMap = [
         'context_aware' => 'context_aware',
         'description' => 'description',
-        'metadata_schema' => 'metadata_schema'
+        'metadata_schema' => 'metadata_schema',
     ];
 
     /**
@@ -185,7 +186,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $setters = [
         'context_aware' => 'setContextAware',
         'description' => 'setDescription',
-        'metadata_schema' => 'setMetadataSchema'
+        'metadata_schema' => 'setMetadataSchema',
     ];
 
     /**
@@ -196,7 +197,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $getters = [
         'context_aware' => 'getContextAware',
         'description' => 'getDescription',
-        'metadata_schema' => 'getMetadataSchema'
+        'metadata_schema' => 'getMetadataSchema',
     ];
 
     /**
@@ -240,7 +241,6 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -262,17 +262,21 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -302,7 +306,6 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets context_aware
      *
@@ -327,7 +330,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('context_aware', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -361,7 +364,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('description', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -395,7 +398,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('metadata_schema', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -404,6 +407,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -468,7 +472,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -478,10 +482,7 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -494,5 +495,3 @@ class UpdatePartitionParams implements ModelInterface, ArrayAccess, \JsonSeriali
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

@@ -44,9 +44,7 @@ final class RetrievalOptions
     /**
      * Private constructor to enforce use of factory method
      */
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Create a new RetrievalOptions instance

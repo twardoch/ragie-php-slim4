@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Connection
  *
@@ -45,17 +46,17 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'Connection';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'id' => 'string',
         'created_at' => '\DateTime',
@@ -70,16 +71,16 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         'syncing' => 'bool',
         'partition' => 'string',
         'page_limit' => 'int',
-        'disabled_by_system' => 'bool'
+        'disabled_by_system' => 'bool',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'id' => 'uuid',
         'created_at' => 'date-time',
@@ -94,14 +95,14 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         'syncing' => null,
         'partition' => null,
         'page_limit' => null,
-        'disabled_by_system' => null
+        'disabled_by_system' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'id' => false,
         'created_at' => false,
@@ -116,14 +117,14 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         'syncing' => true,
         'partition' => true,
         'page_limit' => true,
-        'disabled_by_system' => false
+        'disabled_by_system' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -218,7 +219,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         'syncing' => 'syncing',
         'partition' => 'partition',
         'page_limit' => 'page_limit',
-        'disabled_by_system' => 'disabled_by_system'
+        'disabled_by_system' => 'disabled_by_system',
     ];
 
     /**
@@ -240,7 +241,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         'syncing' => 'setSyncing',
         'partition' => 'setPartition',
         'page_limit' => 'setPageLimit',
-        'disabled_by_system' => 'setDisabledBySystem'
+        'disabled_by_system' => 'setDisabledBySystem',
     ];
 
     /**
@@ -262,7 +263,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         'syncing' => 'getSyncing',
         'partition' => 'getPartition',
         'page_limit' => 'getPageLimit',
-        'disabled_by_system' => 'getDisabledBySystem'
+        'disabled_by_system' => 'getDisabledBySystem',
     ];
 
     /**
@@ -354,17 +355,21 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -408,11 +413,14 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "'disabled_by_system_reason' can't be null";
         }
         $allowedValues = $this->getDisabledBySystemReasonAllowableValues();
-        if (!is_null($this->container['disabled_by_system_reason']) && !in_array($this->container['disabled_by_system_reason'], $allowedValues, true)) {
+        if (
+            !is_null($this->container['disabled_by_system_reason'])
+            && !in_array($this->container['disabled_by_system_reason'], $allowedValues, true)
+        ) {
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'disabled_by_system_reason', must be one of '%s'",
                 $this->container['disabled_by_system_reason'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -435,7 +443,6 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets id
@@ -623,7 +630,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('source', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -684,20 +691,18 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('disabled_by_system_reason', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
         $allowedValues = $this->getDisabledBySystemReasonAllowableValues();
         if (!is_null($disabled_by_system_reason) && !in_array($disabled_by_system_reason, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'disabled_by_system_reason', must be one of '%s'",
-                    $disabled_by_system_reason,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'disabled_by_system_reason', must be one of '%s'",
+                $disabled_by_system_reason,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['disabled_by_system_reason'] = $disabled_by_system_reason;
 
@@ -728,7 +733,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('last_synced_at', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -762,7 +767,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('syncing', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -796,7 +801,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('partition', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -830,7 +835,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('page_limit', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -866,6 +871,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -930,7 +936,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -940,10 +946,7 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -956,5 +959,3 @@ class Connection implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

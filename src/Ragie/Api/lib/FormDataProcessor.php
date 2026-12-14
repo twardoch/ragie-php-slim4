@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FormDataProcessor
  * PHP version 7.4
@@ -31,8 +32,8 @@ use ArrayAccess;
 use DateTime;
 use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Message\StreamInterface;
-use SplFileObject;
 use Ragie\Api\Model\ModelInterface;
+use SplFileObject;
 
 /**
  * FormDataProcessor Class Doc Comment
@@ -85,25 +86,25 @@ class FormDataProcessor
     public static function flatten(array $source, string $start = ''): array
     {
         $opt = [
-            'prefix'          => '[',
-            'suffix'          => ']',
-            'suffix-end'      => true,
-            'prefix-list'     => '[',
-            'suffix-list'     => ']',
+            'prefix' => '[',
+            'suffix' => ']',
+            'suffix-end' => true,
+            'prefix-list' => '[',
+            'suffix-list' => ']',
             'suffix-list-end' => true,
         ];
 
         if ($start === '') {
-            $currentPrefix    = '';
-            $currentSuffix    = '';
+            $currentPrefix = '';
+            $currentSuffix = '';
             $currentSuffixEnd = false;
         } elseif (array_is_list($source)) {
-            $currentPrefix    = $opt['prefix-list'];
-            $currentSuffix    = $opt['suffix-list'];
+            $currentPrefix = $opt['prefix-list'];
+            $currentSuffix = $opt['suffix-list'];
             $currentSuffixEnd = $opt['suffix-list-end'];
         } else {
-            $currentPrefix    = $opt['prefix'];
-            $currentSuffix    = $opt['suffix'];
+            $currentPrefix = $opt['prefix'];
+            $currentSuffix = $opt['suffix'];
             $currentSuffixEnd = $opt['suffix-end'];
         }
 
@@ -111,7 +112,7 @@ class FormDataProcessor
         $result = [];
 
         foreach ($source as $key => $val) {
-            $currentName .= $currentPrefix.$key;
+            $currentName .= $currentPrefix . $key;
 
             if (is_array($val) && !empty($val)) {
                 $currentName .= $currentSuffix;
@@ -151,7 +152,7 @@ class FormDataProcessor
             return $this->processModel($value);
         }
 
-        if (is_array($value) || (is_object($value) && !$value instanceof \DateTimeInterface)) {
+        if (is_array($value) || is_object($value) && !$value instanceof \DateTimeInterface) {
             $data = [];
 
             foreach ($value as $k => $v) {

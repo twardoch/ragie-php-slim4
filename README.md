@@ -7,7 +7,7 @@ PHP client for the [Ragie AI](https://ragie.ai/) API. Ragie is a managed RAG (Re
 This library provides two layers:
 
 1. **High-level client** (`src/Client.php`) — Simple methods for the most common operations: retrieve, batch retrieve, async retrieve. Fluent configuration, built-in caching, metrics, and retry logic.
-2. **Generated low-level client** (`src/Ragie/Api/`) — Auto-generated from `openapi.json`. Full access to every Ragie REST endpoint. Do not edit this directory manually.
+1. **Generated low-level client** (`src/Ragie/Api/`) — Auto-generated from `openapi.json`. Full access to every Ragie REST endpoint. Do not edit this directory manually.
 
 ## Install
 

@@ -32,10 +32,7 @@ class ConfigurationException extends RuntimeException implements RagieException
      */
     public static function missingEnv(string $varName): self
     {
-        return new self(sprintf(
-            'Required environment variable "%s" is not set',
-            $varName
-        ));
+        return new self(sprintf('Required environment variable "%s" is not set', $varName));
     }
 
     /**
@@ -46,10 +43,7 @@ class ConfigurationException extends RuntimeException implements RagieException
      */
     public static function emptyEnv(string $varName): self
     {
-        return new self(sprintf(
-            'Environment variable "%s" is set but empty',
-            $varName
-        ));
+        return new self(sprintf('Environment variable "%s" is set but empty', $varName));
     }
 
     /**
@@ -61,10 +55,6 @@ class ConfigurationException extends RuntimeException implements RagieException
      */
     public static function invalid(string $key, string $reason): self
     {
-        return new self(sprintf(
-            'Invalid configuration for "%s": %s',
-            $key,
-            $reason
-        ));
+        return new self(sprintf('Invalid configuration for "%s": %s', $key, $reason));
     }
 }

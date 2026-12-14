@@ -40,7 +40,9 @@ class ClientValidationTest extends TestCase
     public function test_retrieve_throws_on_query_exceeding_max_length(): void
     {
         $this->expectException(InvalidQueryException::class);
-        $this->expectExceptionMessage('Query length (10001 characters) exceeds maximum allowed length (10000 characters)');
+        $this->expectExceptionMessage(
+            'Query length (10001 characters) exceeds maximum allowed length (10000 characters)',
+        );
 
         // Create a query that's exactly 10001 characters
         $longQuery = str_repeat('a', 10001);

@@ -54,7 +54,7 @@ class InvalidQueryException extends InvalidArgumentException implements RagieExc
         return new self(sprintf(
             'Query length (%d characters) exceeds maximum allowed length (%d characters)',
             $length,
-            $maxLength
+            $maxLength,
         ));
     }
 

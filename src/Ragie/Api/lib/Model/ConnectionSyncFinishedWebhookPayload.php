@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConnectionSyncFinishedWebhookPayload
  *
@@ -45,55 +46,55 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ConnectionSyncFinishedWebhookPayload';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'connection_id' => 'string',
         'sync_id' => 'string',
         'partition' => 'string',
-        'connection_metadata' => 'array<string,mixed>'
+        'connection_metadata' => 'array<string,mixed>',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'connection_id' => null,
         'sync_id' => null,
         'partition' => null,
-        'connection_metadata' => null
+        'connection_metadata' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'connection_id' => false,
         'sync_id' => false,
         'partition' => false,
-        'connection_metadata' => false
+        'connection_metadata' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -178,7 +179,7 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
         'connection_id' => 'connection_id',
         'sync_id' => 'sync_id',
         'partition' => 'partition',
-        'connection_metadata' => 'connection_metadata'
+        'connection_metadata' => 'connection_metadata',
     ];
 
     /**
@@ -190,7 +191,7 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
         'connection_id' => 'setConnectionId',
         'sync_id' => 'setSyncId',
         'partition' => 'setPartition',
-        'connection_metadata' => 'setConnectionMetadata'
+        'connection_metadata' => 'setConnectionMetadata',
     ];
 
     /**
@@ -202,7 +203,7 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
         'connection_id' => 'getConnectionId',
         'sync_id' => 'getSyncId',
         'partition' => 'getPartition',
-        'connection_metadata' => 'getConnectionMetadata'
+        'connection_metadata' => 'getConnectionMetadata',
     ];
 
     /**
@@ -246,7 +247,6 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -269,17 +269,21 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -320,7 +324,6 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets connection_id
@@ -429,6 +432,7 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -493,7 +497,7 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -503,10 +507,7 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -519,5 +520,3 @@ class ConnectionSyncFinishedWebhookPayload implements ModelInterface, ArrayAcces
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

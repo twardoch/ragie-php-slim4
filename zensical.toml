@@ -8,24 +8,24 @@ use_directory_urls = true
 nav = [
   { "Overview" = "index.md" },
   { "Getting Started" = [
-      { "What is RAG?" = "getting-started/what-is-rag.md" },
-      { "Installation" = "getting-started/installation.md" },
-      { "Quickstart" = "getting-started/quickstart.md" }
-  ]},
+    { "What is RAG?" = "getting-started/what-is-rag.md" },
+    { "Installation" = "getting-started/installation.md" },
+    { "Quickstart" = "getting-started/quickstart.md" },
+  ] },
   { "Architecture" = [
-      { "Overview" = "architecture/overview.md" }
-  ]},
+    { "Overview" = "architecture/overview.md" },
+  ] },
   { "Guides" = [
-      { "Cookbook" = "guides/cookbook.md" }
-  ]},
+    { "Cookbook" = "guides/cookbook.md" },
+  ] },
   { "How-To" = [
-      { "Configuration" = "how-to/configuration.md" },
-      { "Testing" = "how-to/testing.md" }
-  ]},
+    { "Configuration" = "how-to/configuration.md" },
+    { "Testing" = "how-to/testing.md" },
+  ] },
   { "Reference" = [
-      { "Commands" = "reference/cli.md" },
-      { "Documentation Workflow" = "reference/docs.md" }
-  ]}
+    { "Commands" = "reference/cli.md" },
+    { "Documentation Workflow" = "reference/docs.md" },
+  ] },
 ]
 
 [project.theme]
@@ -44,7 +44,7 @@ features = [
   "navigation.top",
   "navigation.sections",
   "search.highlight",
-  "toc.follow"
+  "toc.follow",
 ]
 
 [project.theme.palette]

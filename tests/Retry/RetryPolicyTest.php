@@ -185,12 +185,7 @@ class RetryPolicyTest extends TestCase
 
     public function testGettersReturnConstructorValues(): void
     {
-        $policy = new RetryPolicy(
-            maxAttempts: 5,
-            initialDelayMs: 200,
-            multiplier: 3.0,
-            maxDelayMs: 10000
-        );
+        $policy = new RetryPolicy(maxAttempts: 5, initialDelayMs: 200, multiplier: 3.0, maxDelayMs: 10000);
 
         $this->assertEquals(5, $policy->getMaxAttempts());
         $this->assertEquals(200, $policy->getInitialDelayMs());

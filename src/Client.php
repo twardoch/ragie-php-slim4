@@ -14,8 +14,8 @@ use GuzzleHttp\Promise\Utils;
 use JsonException;
 use Psr\Log\LoggerInterface;
 use Ragie\Api\Api\DocumentsApi;
-use Ragie\Api\Api\RetrievalsApi;
 use Ragie\Api\Api\ResponsesApi;
+use Ragie\Api\Api\RetrievalsApi;
 use Ragie\Api\Configuration;
 use Ragie\Cache\QueryCacheInterface;
 use Ragie\Exception\InvalidQueryException;
@@ -98,11 +98,8 @@ class Client
      *
      * @throws InvalidQueryException If API key is empty
      */
-    public function __construct(
-        string $apiKey,
-        ?string $baseUrl = null,
-        ?ClientInterface $httpClient = null
-    ) {
+    public function __construct(string $apiKey, ?string $baseUrl = null, ?ClientInterface $httpClient = null)
+    {
         $trimmed = trim($apiKey);
         if ($trimmed === '') {
             if ($apiKey === '') {
@@ -319,53 +316,55 @@ class Client
 
         $promise = $this->getRetrievalsApi()->retrieveAsync($retrieveParams);
 
-        return $promise->then(
-            function (\Ragie\Api\Model\Retrieval $retrieval) use ($cacheKey, $query, $startTime, $debugStartTime): RetrievalResult {
-                $result = new RetrievalResult($retrieval);
+        return $promise->then(function (\Ragie\Api\Model\Retrieval $retrieval) use (
+            $cacheKey,
+            $query,
+            $startTime,
+            $debugStartTime,
+        ): RetrievalResult {
+            $result = new RetrievalResult($retrieval);
 
-                if ($cacheKey !== null && $this->cache !== null) {
-                    $this->cache->set($cacheKey, $result, $this->cacheTtlSeconds);
-                }
-
-                $chunkCount = count($result->getChunks());
-                $durationMs = $this->elapsedMs($startTime);
-
-                if ($this->debug && $debugStartTime !== null) {
-                    error_log(sprintf('[Ragie Debug] Duration: %dms', $durationMs));
-                    error_log('[Ragie Debug] Chunks returned: ' . $chunkCount);
-                }
-
-                $this->structuredLogger?->logRetrievalSuccess('ragie', $query, $durationMs, $chunkCount, false);
-
-                if ($this->metricsCollector !== null) {
-                    $this->metricsCollector->recordRetrieval('ragie', $durationMs, $chunkCount, true);
-                }
-
-                if ($this->costTracker !== null) {
-                    $this->costTracker->recordRagieQuery();
-                }
-
-                return $result;
-            },
-            function ($reason) use ($query, $startTime) {
-                $durationMs = $this->elapsedMs($startTime);
-                $throwable = $reason instanceof \Throwable
-                    ? $reason
-                    : new \RuntimeException('Asynchronous retrieval failed');
-
-                $this->structuredLogger?->logRetrievalFailure('ragie', $query, $throwable, $durationMs);
-
-                if ($this->metricsCollector !== null) {
-                    $this->metricsCollector->recordRetrieval('ragie', $durationMs, 0, false);
-                }
-
-                if ($this->costTracker !== null) {
-                    $this->costTracker->recordRagieQuery();
-                }
-
-                throw $throwable;
+            if ($cacheKey !== null && $this->cache !== null) {
+                $this->cache->set($cacheKey, $result, $this->cacheTtlSeconds);
             }
-        );
+
+            $chunkCount = count($result->getChunks());
+            $durationMs = $this->elapsedMs($startTime);
+
+            if ($this->debug && $debugStartTime !== null) {
+                error_log(sprintf('[Ragie Debug] Duration: %dms', $durationMs));
+                error_log('[Ragie Debug] Chunks returned: ' . $chunkCount);
+            }
+
+            $this->structuredLogger?->logRetrievalSuccess('ragie', $query, $durationMs, $chunkCount, false);
+
+            if ($this->metricsCollector !== null) {
+                $this->metricsCollector->recordRetrieval('ragie', $durationMs, $chunkCount, true);
+            }
+
+            if ($this->costTracker !== null) {
+                $this->costTracker->recordRagieQuery();
+            }
+
+            return $result;
+        }, function ($reason) use ($query, $startTime) {
+            $durationMs = $this->elapsedMs($startTime);
+            $throwable = $reason instanceof \Throwable
+                ? $reason
+                : new \RuntimeException('Asynchronous retrieval failed');
+
+            $this->structuredLogger?->logRetrievalFailure('ragie', $query, $throwable, $durationMs);
+
+            if ($this->metricsCollector !== null) {
+                $this->metricsCollector->recordRetrieval('ragie', $durationMs, 0, false);
+            }
+
+            if ($this->costTracker !== null) {
+                $this->costTracker->recordRagieQuery();
+            }
+
+            throw $throwable;
+        });
     }
 
     /**
@@ -378,10 +377,7 @@ class Client
     public function getRetrievalsApi(): RetrievalsApi
     {
         if ($this->retrievalsApi === null) {
-            $this->retrievalsApi = new RetrievalsApi(
-                $this->httpClient,
-                $this->configuration
-            );
+            $this->retrievalsApi = new RetrievalsApi($this->httpClient, $this->configuration);
         }
 
         return $this->retrievalsApi;
@@ -397,10 +393,7 @@ class Client
     public function getResponsesApi(): ResponsesApi
     {
         if ($this->responsesApi === null) {
-            $this->responsesApi = new ResponsesApi(
-                $this->httpClient,
-                $this->configuration
-            );
+            $this->responsesApi = new ResponsesApi($this->httpClient, $this->configuration);
         }
 
         return $this->responsesApi;
@@ -416,10 +409,7 @@ class Client
     public function getDocumentsApi(): DocumentsApi
     {
         if ($this->documentsApi === null) {
-            $this->documentsApi = new DocumentsApi(
-                $this->httpClient,
-                $this->configuration
-            );
+            $this->documentsApi = new DocumentsApi($this->httpClient, $this->configuration);
         }
 
         return $this->documentsApi;
@@ -638,10 +628,7 @@ class Client
      */
     public function retrieveBatch(array $queries, ?RetrievalOptions $options = null): array
     {
-        return array_map(
-            fn ($query) => $this->retrieve($query, $options),
-            $queries
-        );
+        return array_map(fn($query) => $this->retrieve($query, $options), $queries);
     }
 
     /**
@@ -654,10 +641,10 @@ class Client
      */
     public function retrieveConcurrent(array $queries, ?RetrievalOptions $options = null): array
     {
-        $promises = array_map(
-            fn ($query): PromiseInterface => $this->retrieveAsync((string) $query, $options),
-            $queries
-        );
+        $promises = array_map(fn($query): PromiseInterface => $this->retrieveAsync(
+            (string) $query,
+            $options,
+        ), $queries);
 
         if ($promises === []) {
             return [];

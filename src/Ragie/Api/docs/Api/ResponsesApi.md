@@ -1,12 +1,11 @@
-# OpenAPI\Client\ResponsesApi
+# OpenAPI\\Client\\ResponsesApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**createResponseResponsesPost()**](ResponsesApi.md#createResponseResponsesPost) | **POST** /responses | Create Response |
-| [**getResponseResponsesResponseIdGet()**](ResponsesApi.md#getResponseResponsesResponseIdGet) | **GET** /responses/{response_id} | Get Response |
-
+| Method                                                                                       | HTTP request                     | Description     |
+| -------------------------------------------------------------------------------------------- | -------------------------------- | --------------- |
+| [**createResponseResponsesPost()**](ResponsesApi.md#createResponseResponsesPost)             | **POST** /responses              | Create Response |
+| [**getResponseResponsesResponseIdGet()**](ResponsesApi.md#getResponseResponsesResponseIdGet) | **GET** /responses/{response_id} | Get Response    |
 
 ## `createResponseResponsesPost()`
 
@@ -47,13 +46,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **request** | [**\OpenAPI\Client\Model\Request**](../Model/Request.md)|  | |
+| Name        | Type                                                         | Description | Notes |
+| ----------- | ------------------------------------------------------------ | ----------- | ----- |
+| **request** | [**\\OpenAPI\\Client\\Model\\Request**](../Model/Request.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Response**](../Model/Response.md)
+[**\\OpenAPI\\Client\\Model\\Response**](../Model/Response.md)
 
 ### Authorization
 
@@ -107,13 +106,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **response_id** | **string**|  | |
+| Name            | Type       | Description | Notes |
+| --------------- | ---------- | ----------- | ----- |
+| **response_id** | **string** |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Response**](../Model/Response.md)
+[**\\OpenAPI\\Client\\Model\\Response**](../Model/Response.md)
 
 ### Authorization
 

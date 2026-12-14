@@ -1,4 +1,5 @@
 <?php
+
 /**
  * EntityExtractedWebhookPayload
  *
@@ -45,17 +46,17 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'EntityExtractedWebhookPayload';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'entity_id' => 'string',
         'document_id' => 'string',
@@ -65,16 +66,16 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         'document_name' => 'string',
         'partition' => 'string',
         'sync_id' => 'string',
-        'data' => 'array<string,mixed>'
+        'data' => 'array<string,mixed>',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'entity_id' => null,
         'document_id' => null,
@@ -84,14 +85,14 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         'document_name' => null,
         'partition' => null,
         'sync_id' => null,
-        'data' => null
+        'data' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'entity_id' => false,
         'document_id' => false,
@@ -101,14 +102,14 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         'document_name' => false,
         'partition' => false,
         'sync_id' => true,
-        'data' => false
+        'data' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -198,7 +199,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         'document_name' => 'document_name',
         'partition' => 'partition',
         'sync_id' => 'sync_id',
-        'data' => 'data'
+        'data' => 'data',
     ];
 
     /**
@@ -215,7 +216,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         'document_name' => 'setDocumentName',
         'partition' => 'setPartition',
         'sync_id' => 'setSyncId',
-        'data' => 'setData'
+        'data' => 'setData',
     ];
 
     /**
@@ -232,7 +233,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         'document_name' => 'getDocumentName',
         'partition' => 'getPartition',
         'sync_id' => 'getSyncId',
-        'data' => 'getData'
+        'data' => 'getData',
     ];
 
     /**
@@ -276,7 +277,6 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -304,17 +304,21 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -370,7 +374,6 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets entity_id
@@ -504,7 +507,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('document_external_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -592,7 +595,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('sync_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -628,6 +631,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -692,7 +696,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -702,10 +706,7 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -718,5 +719,3 @@ class EntityExtractedWebhookPayload implements ModelInterface, ArrayAccess, \Jso
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

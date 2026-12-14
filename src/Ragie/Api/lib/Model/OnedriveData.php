@@ -1,4 +1,5 @@
 <?php
+
 /**
  * OnedriveData
  *
@@ -45,52 +46,52 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'OnedriveData';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'drive_id' => 'string',
         'folder_id' => 'string',
-        'folder_name' => 'string'
+        'folder_name' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'drive_id' => null,
         'folder_id' => null,
-        'folder_name' => null
+        'folder_name' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'drive_id' => false,
         'folder_id' => false,
-        'folder_name' => false
+        'folder_name' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -174,7 +175,7 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'drive_id' => 'drive_id',
         'folder_id' => 'folder_id',
-        'folder_name' => 'folder_name'
+        'folder_name' => 'folder_name',
     ];
 
     /**
@@ -185,7 +186,7 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'drive_id' => 'setDriveId',
         'folder_id' => 'setFolderId',
-        'folder_name' => 'setFolderName'
+        'folder_name' => 'setFolderName',
     ];
 
     /**
@@ -196,7 +197,7 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'drive_id' => 'getDriveId',
         'folder_id' => 'getFolderId',
-        'folder_name' => 'getFolderName'
+        'folder_name' => 'getFolderName',
     ];
 
     /**
@@ -240,7 +241,6 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -262,17 +262,21 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -310,7 +314,6 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets drive_id
@@ -392,6 +395,7 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -456,7 +460,7 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -466,10 +470,7 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -482,5 +483,3 @@ class OnedriveData implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

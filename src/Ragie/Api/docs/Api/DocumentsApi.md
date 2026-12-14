@@ -1,26 +1,25 @@
-# OpenAPI\Client\DocumentsApi
+# OpenAPI\\Client\\DocumentsApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**createDocument()**](DocumentsApi.md#createDocument) | **POST** /documents | Create Document |
-| [**createDocumentFromUrl()**](DocumentsApi.md#createDocumentFromUrl) | **POST** /documents/url | Create Document From Url |
-| [**createDocumentRaw()**](DocumentsApi.md#createDocumentRaw) | **POST** /documents/raw | Create Document Raw |
-| [**deleteDocument()**](DocumentsApi.md#deleteDocument) | **DELETE** /documents/{document_id} | Delete Document |
-| [**getDocument()**](DocumentsApi.md#getDocument) | **GET** /documents/{document_id} | Get Document |
-| [**getDocumentChunk()**](DocumentsApi.md#getDocumentChunk) | **GET** /documents/{document_id}/chunks/{chunk_id} | Get Document Chunk |
+| Method                                                                   | HTTP request                                               | Description                |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------- | -------------------------- |
+| [**createDocument()**](DocumentsApi.md#createDocument)                   | **POST** /documents                                        | Create Document            |
+| [**createDocumentFromUrl()**](DocumentsApi.md#createDocumentFromUrl)     | **POST** /documents/url                                    | Create Document From Url   |
+| [**createDocumentRaw()**](DocumentsApi.md#createDocumentRaw)             | **POST** /documents/raw                                    | Create Document Raw        |
+| [**deleteDocument()**](DocumentsApi.md#deleteDocument)                   | **DELETE** /documents/{document_id}                        | Delete Document            |
+| [**getDocument()**](DocumentsApi.md#getDocument)                         | **GET** /documents/{document_id}                           | Get Document               |
+| [**getDocumentChunk()**](DocumentsApi.md#getDocumentChunk)               | **GET** /documents/{document_id}/chunks/{chunk_id}         | Get Document Chunk         |
 | [**getDocumentChunkContent()**](DocumentsApi.md#getDocumentChunkContent) | **GET** /documents/{document_id}/chunks/{chunk_id}/content | Get Document Chunk Content |
-| [**getDocumentChunks()**](DocumentsApi.md#getDocumentChunks) | **GET** /documents/{document_id}/chunks | Get Document Chunks |
-| [**getDocumentContent()**](DocumentsApi.md#getDocumentContent) | **GET** /documents/{document_id}/content | Get Document Content |
-| [**getDocumentSource()**](DocumentsApi.md#getDocumentSource) | **GET** /documents/{document_id}/source | Get Document Source |
-| [**getDocumentSummary()**](DocumentsApi.md#getDocumentSummary) | **GET** /documents/{document_id}/summary | Get Document Summary |
-| [**listDocuments()**](DocumentsApi.md#listDocuments) | **GET** /documents | List Documents |
-| [**patchDocumentMetadata()**](DocumentsApi.md#patchDocumentMetadata) | **PATCH** /documents/{document_id}/metadata | Patch Document Metadata |
-| [**updateDocumentFile()**](DocumentsApi.md#updateDocumentFile) | **PUT** /documents/{document_id}/file | Update Document File |
-| [**updateDocumentFromUrl()**](DocumentsApi.md#updateDocumentFromUrl) | **PUT** /documents/{document_id}/url | Update Document Url |
-| [**updateDocumentRaw()**](DocumentsApi.md#updateDocumentRaw) | **PUT** /documents/{document_id}/raw | Update Document Raw |
-
+| [**getDocumentChunks()**](DocumentsApi.md#getDocumentChunks)             | **GET** /documents/{document_id}/chunks                    | Get Document Chunks        |
+| [**getDocumentContent()**](DocumentsApi.md#getDocumentContent)           | **GET** /documents/{document_id}/content                   | Get Document Content       |
+| [**getDocumentSource()**](DocumentsApi.md#getDocumentSource)             | **GET** /documents/{document_id}/source                    | Get Document Source        |
+| [**getDocumentSummary()**](DocumentsApi.md#getDocumentSummary)           | **GET** /documents/{document_id}/summary                   | Get Document Summary       |
+| [**listDocuments()**](DocumentsApi.md#listDocuments)                     | **GET** /documents                                         | List Documents             |
+| [**patchDocumentMetadata()**](DocumentsApi.md#patchDocumentMetadata)     | **PATCH** /documents/{document_id}/metadata                | Patch Document Metadata    |
+| [**updateDocumentFile()**](DocumentsApi.md#updateDocumentFile)           | **PUT** /documents/{document_id}/file                      | Update Document File       |
+| [**updateDocumentFromUrl()**](DocumentsApi.md#updateDocumentFromUrl)     | **PUT** /documents/{document_id}/url                       | Update Document Url        |
+| [**updateDocumentRaw()**](DocumentsApi.md#updateDocumentRaw)             | **PUT** /documents/{document_id}/raw                       | Update Document Raw        |
 
 ## `createDocument()`
 
@@ -30,7 +29,7 @@ createDocument($file, $mode, $metadata, $external_id, $name, $partition): \OpenA
 
 Create Document
 
-On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of [`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`.
+On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of \[`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`\]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`.
 
 ### Example
 
@@ -66,18 +65,18 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **file** | **\SplFileObject****\SplFileObject**| The binary file to upload, extract, and index for retrieval. The following file types are supported: Plain Text: &#x60;.eml&#x60; &#x60;.html&#x60; &#x60;.json&#x60; &#x60;.md&#x60; &#x60;.msg&#x60; &#x60;.rst&#x60; &#x60;.rtf&#x60; &#x60;.txt&#x60; &#x60;.xml&#x60; Images: &#x60;.png&#x60; &#x60;.webp&#x60; &#x60;.jpg&#x60; &#x60;.jpeg&#x60; &#x60;.tiff&#x60; &#x60;.bmp&#x60; &#x60;.heic&#x60; Documents: &#x60;.csv&#x60; &#x60;.doc&#x60; &#x60;.docx&#x60; &#x60;.epub&#x60; &#x60;.epub+zip&#x60; &#x60;.odt&#x60; &#x60;.pdf&#x60; &#x60;.ppt&#x60; &#x60;.pptx&#x60; &#x60;.tsv&#x60; &#x60;.xlsx&#x60; &#x60;.xls&#x60;. PDF files over 2000 pages are not supported in hi_res mode. | |
-| **mode** | [**\OpenAPI\Client\Model\Mode2**](../Model/Mode2.md)|  | [optional] |
-| **metadata** | [**array<string,\OpenAPI\Client\Model\MetadataValue1>**](../Model/array.md)| Metadata for the document. Keys must be strings. Values may be strings, numbers, booleans, or lists of strings. Numbers may be integers or floating point and will be converted to 64 bit floating point. 1000 total values are allowed. Each item in an array counts towards the total. The following keys are reserved for internal use: &#x60;document_id&#x60;, &#x60;document_type&#x60;, &#x60;document_source&#x60;, &#x60;document_name&#x60;, &#x60;document_uploaded_at&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;. | [optional] |
-| **external_id** | **string**| An optional identifier for the document. A common value might be an id in an external system or the URL where the source file may be found. | [optional] |
-| **name** | **string**| An optional name for the document. If set, the document will have this name. Otherwise it will default to the file&#39;s name. | [optional] |
-| **partition** | **string**| An optional partition identifier. Documents can be scoped to a partition. Partitions must be lowercase alphanumeric and may only include the special characters &#x60;_&#x60; and &#x60;-&#x60;.  A partition is created any time a document is created. | [optional] |
+| Name            | Type                                                                             | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Notes      |
+| --------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| **file**        | **\\SplFileObject**\*\*\\SplFileObject\*\*                                       | The binary file to upload, extract, and index for retrieval. The following file types are supported: Plain Text: \`.eml\` \`.html\` \`.json\` \`.md\` \`.msg\` \`.rst\` \`.rtf\` \`.txt\` \`.xml\` Images: \`.png\` \`.webp\` \`.jpg\` \`.jpeg\` \`.tiff\` \`.bmp\` \`.heic\` Documents: \`.csv\` \`.doc\` \`.docx\` \`.epub\` \`.epub+zip\` \`.odt\` \`.pdf\` \`.ppt\` \`.pptx\` \`.tsv\` \`.xlsx\` \`.xls\`. PDF files over 2000 pages are not supported in hi_res mode.     |            |
+| **mode**        | [**\\OpenAPI\\Client\\Model\\Mode2**](../Model/Mode2.md)                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | [optional] |
+| **metadata**    | [**array\<string,\\OpenAPI\\Client\\Model\\MetadataValue1>**](../Model/array.md) | Metadata for the document. Keys must be strings. Values may be strings, numbers, booleans, or lists of strings. Numbers may be integers or floating point and will be converted to 64 bit floating point. 1000 total values are allowed. Each item in an array counts towards the total. The following keys are reserved for internal use: \`document_id\`, \`document_type\`, \`document_source\`, \`document_name\`, \`document_uploaded_at\`, \`start_time\`, \`end_time\`. | [optional] |
+| **external_id** | **string**                                                                       | An optional identifier for the document. A common value might be an id in an external system or the URL where the source file may be found.                                                                                                                                                                                                                                                                                                                                    | [optional] |
+| **name**        | **string**                                                                       | An optional name for the document. If set, the document will have this name. Otherwise it will default to the file's name.                                                                                                                                                                                                                                                                                                                                                     | [optional] |
+| **partition**   | **string**                                                                       | An optional partition identifier. Documents can be scoped to a partition. Partitions must be lowercase alphanumeric and may only include the special characters \`\_\` and \`-\`. A partition is created any time a document is created.                                                                                                                                                                                                                                       | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Document**](../Model/Document.md)
+[**\\OpenAPI\\Client\\Model\\Document**](../Model/Document.md)
 
 ### Authorization
 
@@ -100,7 +99,7 @@ createDocumentFromUrl($create_document_from_url_params): \OpenAPI\Client\Model\D
 
 Create Document From Url
 
-Ingest a document from a publicly accessible URL. On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of [`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`. PDF files over 2000 pages are not supported in hi_res mode.
+Ingest a document from a publicly accessible URL. On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of \[`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`\]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`. PDF files over 2000 pages are not supported in hi_res mode.
 
 ### Example
 
@@ -131,13 +130,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **create_document_from_url_params** | [**\OpenAPI\Client\Model\CreateDocumentFromUrlParams**](../Model/CreateDocumentFromUrlParams.md)|  | |
+| Name                                | Type                                                                                                 | Description | Notes |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------- | ----- |
+| **create_document_from_url_params** | [**\\OpenAPI\\Client\\Model\\CreateDocumentFromUrlParams**](../Model/CreateDocumentFromUrlParams.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Document**](../Model/Document.md)
+[**\\OpenAPI\\Client\\Model\\Document**](../Model/Document.md)
 
 ### Authorization
 
@@ -160,7 +159,7 @@ createDocumentRaw($create_document_raw_params): \OpenAPI\Client\Model\Document
 
 Create Document Raw
 
-Ingest a document as raw text. On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of [`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`.
+Ingest a document as raw text. On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of \[`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`\]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`.
 
 ### Example
 
@@ -191,13 +190,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **create_document_raw_params** | [**\OpenAPI\Client\Model\CreateDocumentRawParams**](../Model/CreateDocumentRawParams.md)|  | |
+| Name                           | Type                                                                                         | Description | Notes |
+| ------------------------------ | -------------------------------------------------------------------------------------------- | ----------- | ----- |
+| **create_document_raw_params** | [**\\OpenAPI\\Client\\Model\\CreateDocumentRawParams**](../Model/CreateDocumentRawParams.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Document**](../Model/Document.md)
+[**\\OpenAPI\\Client\\Model\\Document**](../Model/Document.md)
 
 ### Authorization
 
@@ -251,15 +250,15 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **async** | **bool**| If true, performs document deletion asynchronously | [optional] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **async**       | **bool**   | If true, performs document deletion asynchronously                                                                                                                                                                                                                                                                                                                                                                     | [optional] |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentDelete**](../Model/DocumentDelete.md)
+[**\\OpenAPI\\Client\\Model\\DocumentDelete**](../Model/DocumentDelete.md)
 
 ### Authorization
 
@@ -312,14 +311,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentGet**](../Model/DocumentGet.md)
+[**\\OpenAPI\\Client\\Model\\DocumentGet**](../Model/DocumentGet.md)
 
 ### Authorization
 
@@ -375,15 +374,15 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **chunk_id** | **string**| The ID of the chunk. | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **chunk_id**    | **string** | The ID of the chunk.                                                                                                                                                                                                                                                                                                                                                                                                   |            |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentChunkDetail**](../Model/DocumentChunkDetail.md)
+[**\\OpenAPI\\Client\\Model\\DocumentChunkDetail**](../Model/DocumentChunkDetail.md)
 
 ### Authorization
 
@@ -442,14 +441,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **chunk_id** | **string**| The ID of the chunk. | |
-| **media_type** | **string**| The desired media type of the content to return described as a mime type. An error will be returned if the requested media type is not supported for the chunk&#39;s document type. | [optional] |
-| **download** | **bool**| Whether to return the content as a file download or a raw stream. If set to &#x60;true&#x60;, the content will be returned as a named file for download. | [optional] [default to false] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
-| **range** | **string**|  | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes                         |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |                               |
+| **chunk_id**    | **string** | The ID of the chunk.                                                                                                                                                                                                                                                                                                                                                                                                   |                               |
+| **media_type**  | **string** | The desired media type of the content to return described as a mime type. An error will be returned if the requested media type is not supported for the chunk's document type.                                                                                                                                                                                                                                        | [optional]                    |
+| **download**    | **bool**   | Whether to return the content as a file download or a raw stream. If set to \`true\`, the content will be returned as a named file for download.                                                                                                                                                                                                                                                                       | [optional] [default to false] |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional]                    |
+| **range**       | **string** |                                                                                                                                                                                                                                                                                                                                                                                                                        | [optional]                    |
 
 ### Return type
 
@@ -512,18 +511,18 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **start_index** | **int**| The inclusive starting index of the chunk range to list. If omitted and &#x60;end_index&#x60; is present effectively limits results to at most one chunk matching &#x60;end_index&#x60;. If both &#x60;start_index&#x60; and &#x60;end_index&#x60; are omitted, results are not limited by index. | [optional] |
-| **end_index** | **int**| The inclusive ending index of the chunk range to list. If omitted and &#x60;start_index&#x60; is present effectively limits results to at most one chunk matching &#x60;start_index&#x60;. If both &#x60;start_index&#x60; and &#x60;end_index&#x60; are omitted, results are not limited by index. | [optional] |
-| **cursor** | **string**| An opaque cursor for pagination | [optional] |
-| **page_size** | **int**| The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes                      |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |                            |
+| **start_index** | **int**    | The inclusive starting index of the chunk range to list. If omitted and \`end_index\` is present effectively limits results to at most one chunk matching \`end_index\`. If both \`start_index\` and \`end_index\` are omitted, results are not limited by index.                                                                                                                                                      | [optional]                 |
+| **end_index**   | **int**    | The inclusive ending index of the chunk range to list. If omitted and \`start_index\` is present effectively limits results to at most one chunk matching \`start_index\`. If both \`start_index\` and \`end_index\` are omitted, results are not limited by index.                                                                                                                                                    | [optional]                 |
+| **cursor**      | **string** | An opaque cursor for pagination                                                                                                                                                                                                                                                                                                                                                                                        | [optional]                 |
+| **page_size**   | **int**    | The number of items per page (must be greater than 0 and less than or equal to 100)                                                                                                                                                                                                                                                                                                                                    | [optional] [default to 10] |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional]                 |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentChunkList**](../Model/DocumentChunkList.md)
+[**\\OpenAPI\\Client\\Model\\DocumentChunkList**](../Model/DocumentChunkList.md)
 
 ### Authorization
 
@@ -581,17 +580,17 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **media_type** | [**\OpenAPI\Client\Model\MediaType**](../Model/.md)| The desired media type of the content to return described as a mime type. An error will be returned if the requested media type is not supported for the document&#39;s type. | [optional] |
-| **download** | **bool**| Whether to return the content as a file download or a raw stream. If set to &#x60;true&#x60;, the content will be returned as a named file for download. | [optional] [default to false] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
-| **range** | **string**|  | [optional] |
+| Name            | Type                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes                         |
+| --------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| **document_id** | **string**                                              | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |                               |
+| **media_type**  | [**\\OpenAPI\\Client\\Model\\MediaType**](../Model/.md) | The desired media type of the content to return described as a mime type. An error will be returned if the requested media type is not supported for the document's type.                                                                                                                                                                                                                                              | [optional]                    |
+| **download**    | **bool**                                                | Whether to return the content as a file download or a raw stream. If set to \`true\`, the content will be returned as a named file for download.                                                                                                                                                                                                                                                                       | [optional] [default to false] |
+| **partition**   | **string**                                              | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional]                    |
+| **range**       | **string**                                              |                                                                                                                                                                                                                                                                                                                                                                                                                        | [optional]                    |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentWithContent**](../Model/DocumentWithContent.md)
+[**\\OpenAPI\\Client\\Model\\DocumentWithContent**](../Model/DocumentWithContent.md)
 
 ### Authorization
 
@@ -646,14 +645,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-**\SplFileObject**
+**\\SplFileObject**
 
 ### Authorization
 
@@ -708,14 +707,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentSummary**](../Model/DocumentSummary.md)
+[**\\OpenAPI\\Client\\Model\\DocumentSummary**](../Model/DocumentSummary.md)
 
 ### Authorization
 
@@ -772,16 +771,16 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **cursor** | **string**| An opaque cursor for pagination | [optional] |
-| **page_size** | **int**| The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
-| **filter** | **string**| The metadata search filter. Returns only items which match the filter. The following filter operators are supported: $eq - Equal to (number, string, boolean), $ne - Not equal to (number, string, boolean), $gt - Greater than (number), $gte - Greater than or equal to (number), $lt - Less than (number), $lte - Less than or equal to (number), $in - In array (string or number), $nin - Not in array (string or number). The operators can be combined with AND and OR. Read [Metadata &amp; Filters guide](https://docs.ragie.ai/docs/metadata-filters) for more details and examples. | [optional] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name          | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Notes                      |
+| ------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| **cursor**    | **string** | An opaque cursor for pagination                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | [optional]                 |
+| **page_size** | **int**    | The number of items per page (must be greater than 0 and less than or equal to 100)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | [optional] [default to 10] |
+| **filter**    | **string** | The metadata search filter. Returns only items which match the filter. The following filter operators are supported: $eq - Equal to (number, string, boolean), $ne - Not equal to (number, string, boolean), $gt - Greater than (number), $gte - Greater than or equal to (number), $lt - Less than (number), $lte - Less than or equal to (number), $in - In array (string or number), $nin - Not in array (string or number). The operators can be combined with AND and OR. Read [Metadata & Filters guide](https://docs.ragie.ai/docs/metadata-filters) for more details and examples. | [optional]                 |
+| **partition** | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition.                                                                                                                                                                     | [optional]                 |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentList**](../Model/DocumentList.md)
+[**\\OpenAPI\\Client\\Model\\DocumentList**](../Model/DocumentList.md)
 
 ### Authorization
 
@@ -835,15 +834,15 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **patch_document_metadata_params** | [**\OpenAPI\Client\Model\PatchDocumentMetadataParams**](../Model/PatchDocumentMetadataParams.md)|  | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name                               | Type                                                                                                 | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id**                    | **string**                                                                                           | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **patch_document_metadata_params** | [**\\OpenAPI\\Client\\Model\\PatchDocumentMetadataParams**](../Model/PatchDocumentMetadataParams.md) |                                                                                                                                                                                                                                                                                                                                                                                                                        |            |
+| **partition**                      | **string**                                                                                           | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ResponsePatchdocumentmetadata**](../Model/ResponsePatchdocumentmetadata.md)
+[**\\OpenAPI\\Client\\Model\\ResponsePatchdocumentmetadata**](../Model/ResponsePatchdocumentmetadata.md)
 
 ### Authorization
 
@@ -898,16 +897,16 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **file** | **\SplFileObject****\SplFileObject**| The binary file to upload, extract, and index for retrieval. The following file types are supported: Plain Text: &#x60;.eml&#x60; &#x60;.html&#x60; &#x60;.json&#x60; &#x60;.md&#x60; &#x60;.msg&#x60; &#x60;.rst&#x60; &#x60;.rtf&#x60; &#x60;.txt&#x60; &#x60;.xml&#x60; Images: &#x60;.png&#x60; &#x60;.webp&#x60; &#x60;.jpg&#x60; &#x60;.jpeg&#x60; &#x60;.tiff&#x60; &#x60;.bmp&#x60; &#x60;.heic&#x60; Documents: &#x60;.csv&#x60; &#x60;.doc&#x60; &#x60;.docx&#x60; &#x60;.epub&#x60; &#x60;.epub+zip&#x60; &#x60;.odt&#x60; &#x60;.pdf&#x60; &#x60;.ppt&#x60; &#x60;.pptx&#x60; &#x60;.tsv&#x60; &#x60;.xlsx&#x60; &#x60;.xls&#x60;. PDF files over 2000 pages are not supported in hi_res mode. | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
-| **mode** | [**\OpenAPI\Client\Model\Mode2**](../Model/Mode2.md)|  | [optional] |
+| Name            | Type                                                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Notes      |
+| --------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id** | **string**                                               | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |            |
+| **file**        | **\\SplFileObject**\*\*\\SplFileObject\*\*               | The binary file to upload, extract, and index for retrieval. The following file types are supported: Plain Text: \`.eml\` \`.html\` \`.json\` \`.md\` \`.msg\` \`.rst\` \`.rtf\` \`.txt\` \`.xml\` Images: \`.png\` \`.webp\` \`.jpg\` \`.jpeg\` \`.tiff\` \`.bmp\` \`.heic\` Documents: \`.csv\` \`.doc\` \`.docx\` \`.epub\` \`.epub+zip\` \`.odt\` \`.pdf\` \`.ppt\` \`.pptx\` \`.tsv\` \`.xlsx\` \`.xls\`. PDF files over 2000 pages are not supported in hi_res mode. |            |
+| **partition**   | **string**                                               | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition.                                                     | [optional] |
+| **mode**        | [**\\OpenAPI\\Client\\Model\\Mode2**](../Model/Mode2.md) |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentFileUpdate**](../Model/DocumentFileUpdate.md)
+[**\\OpenAPI\\Client\\Model\\DocumentFileUpdate**](../Model/DocumentFileUpdate.md)
 
 ### Authorization
 
@@ -930,7 +929,7 @@ updateDocumentFromUrl($document_id, $update_document_from_url_params, $partition
 
 Update Document Url
 
-Updates a document from a publicly accessible URL. On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of [`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`. PDF files over 2000 pages are not supported in hi_res mode.
+Updates a document from a publicly accessible URL. On ingest, the document goes through a series of steps before it is ready for retrieval. Each step is reflected in the status of the document which can be one of \[`pending`, `partitioning`, `partitioned`, `refined`, `chunked`, `indexed`, `summary_indexed`, `keyword_indexed`, `ready`, `failed`\]. The document is available for retrieval once it is in ready state. The summary index step can take a few seconds. You can optionally use the document for retrieval once it is in `indexed` state. However the summary will only be available once the state has changed to `summary_indexed` or `ready`. PDF files over 2000 pages are not supported in hi_res mode.
 
 ### Example
 
@@ -963,15 +962,15 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **update_document_from_url_params** | [**\OpenAPI\Client\Model\UpdateDocumentFromUrlParams**](../Model/UpdateDocumentFromUrlParams.md)|  | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name                                | Type                                                                                                 | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id**                     | **string**                                                                                           | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **update_document_from_url_params** | [**\\OpenAPI\\Client\\Model\\UpdateDocumentFromUrlParams**](../Model/UpdateDocumentFromUrlParams.md) |                                                                                                                                                                                                                                                                                                                                                                                                                        |            |
+| **partition**                       | **string**                                                                                           | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentUrlUpdate**](../Model/DocumentUrlUpdate.md)
+[**\\OpenAPI\\Client\\Model\\DocumentUrlUpdate**](../Model/DocumentUrlUpdate.md)
 
 ### Authorization
 
@@ -1025,15 +1024,15 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **update_document_raw_params** | [**\OpenAPI\Client\Model\UpdateDocumentRawParams**](../Model/UpdateDocumentRawParams.md)|  | |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name                           | Type                                                                                         | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes      |
+| ------------------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **document_id**                | **string**                                                                                   | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |            |
+| **update_document_raw_params** | [**\\OpenAPI\\Client\\Model\\UpdateDocumentRawParams**](../Model/UpdateDocumentRawParams.md) |                                                                                                                                                                                                                                                                                                                                                                                                                        |            |
+| **partition**                  | **string**                                                                                   | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\DocumentRawUpdate**](../Model/DocumentRawUpdate.md)
+[**\\OpenAPI\\Client\\Model\\DocumentRawUpdate**](../Model/DocumentRawUpdate.md)
 
 ### Authorization
 

@@ -1,21 +1,20 @@
-# OpenAPI\Client\ConnectionsApi
+# OpenAPI\\Client\\ConnectionsApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**createConnection()**](ConnectionsApi.md#createConnection) | **POST** /connection | Create Connection |
-| [**createOauthRedirectUrlConnectionsOauthPost()**](ConnectionsApi.md#createOauthRedirectUrlConnectionsOauthPost) | **POST** /connections/oauth | Create Oauth Redirect Url |
-| [**deleteConnectionConnectionsConnectionIdDeletePost()**](ConnectionsApi.md#deleteConnectionConnectionsConnectionIdDeletePost) | **POST** /connections/{connection_id}/delete | Delete Connection |
-| [**getConnectionConnectionsConnectionIdGet()**](ConnectionsApi.md#getConnectionConnectionsConnectionIdGet) | **GET** /connections/{connection_id} | Get Connection |
-| [**getConnectionStatsConnectionsConnectionIdStatsGet()**](ConnectionsApi.md#getConnectionStatsConnectionsConnectionIdStatsGet) | **GET** /connections/{connection_id}/stats | Get Connection Stats |
-| [**listConnectionSourceTypesConnectionsSourceTypeGet()**](ConnectionsApi.md#listConnectionSourceTypesConnectionsSourceTypeGet) | **GET** /connections/source-type | List Connection Source Types |
-| [**listConnectionsConnectionsGet()**](ConnectionsApi.md#listConnectionsConnectionsGet) | **GET** /connections | List Connections |
-| [**setConnectionEnabledConnectionsConnectionIdEnabledPut()**](ConnectionsApi.md#setConnectionEnabledConnectionsConnectionIdEnabledPut) | **PUT** /connections/{connection_id}/enabled | Set Connection Enabled |
-| [**setConnectionLimitsConnectionsConnectionIdLimitPut()**](ConnectionsApi.md#setConnectionLimitsConnectionsConnectionIdLimitPut) | **PUT** /connections/{connection_id}/limit | Set Connection Limits |
-| [**syncConnection()**](ConnectionsApi.md#syncConnection) | **POST** /connections/{connection_id}/sync | Sync Connection |
-| [**updateConnectionConnectionsConnectionIdPut()**](ConnectionsApi.md#updateConnectionConnectionsConnectionIdPut) | **PUT** /connections/{connection_id} | Update Connection |
-
+| Method                                                                                                                                 | HTTP request                                 | Description                  |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------- |
+| [**createConnection()**](ConnectionsApi.md#createConnection)                                                                           | **POST** /connection                         | Create Connection            |
+| [**createOauthRedirectUrlConnectionsOauthPost()**](ConnectionsApi.md#createOauthRedirectUrlConnectionsOauthPost)                       | **POST** /connections/oauth                  | Create Oauth Redirect Url    |
+| [**deleteConnectionConnectionsConnectionIdDeletePost()**](ConnectionsApi.md#deleteConnectionConnectionsConnectionIdDeletePost)         | **POST** /connections/{connection_id}/delete | Delete Connection            |
+| [**getConnectionConnectionsConnectionIdGet()**](ConnectionsApi.md#getConnectionConnectionsConnectionIdGet)                             | **GET** /connections/{connection_id}         | Get Connection               |
+| [**getConnectionStatsConnectionsConnectionIdStatsGet()**](ConnectionsApi.md#getConnectionStatsConnectionsConnectionIdStatsGet)         | **GET** /connections/{connection_id}/stats   | Get Connection Stats         |
+| [**listConnectionSourceTypesConnectionsSourceTypeGet()**](ConnectionsApi.md#listConnectionSourceTypesConnectionsSourceTypeGet)         | **GET** /connections/source-type             | List Connection Source Types |
+| [**listConnectionsConnectionsGet()**](ConnectionsApi.md#listConnectionsConnectionsGet)                                                 | **GET** /connections                         | List Connections             |
+| [**setConnectionEnabledConnectionsConnectionIdEnabledPut()**](ConnectionsApi.md#setConnectionEnabledConnectionsConnectionIdEnabledPut) | **PUT** /connections/{connection_id}/enabled | Set Connection Enabled       |
+| [**setConnectionLimitsConnectionsConnectionIdLimitPut()**](ConnectionsApi.md#setConnectionLimitsConnectionsConnectionIdLimitPut)       | **PUT** /connections/{connection_id}/limit   | Set Connection Limits        |
+| [**syncConnection()**](ConnectionsApi.md#syncConnection)                                                                               | **POST** /connections/{connection_id}/sync   | Sync Connection              |
+| [**updateConnectionConnectionsConnectionIdPut()**](ConnectionsApi.md#updateConnectionConnectionsConnectionIdPut)                       | **PUT** /connections/{connection_id}         | Update Connection            |
 
 ## `createConnection()`
 
@@ -56,13 +55,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **public_create_connection** | [**\OpenAPI\Client\Model\PublicCreateConnection**](../Model/PublicCreateConnection.md)|  | |
+| Name                         | Type                                                                                       | Description | Notes |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | ----------- | ----- |
+| **public_create_connection** | [**\\OpenAPI\\Client\\Model\\PublicCreateConnection**](../Model/PublicCreateConnection.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Connection**](../Model/Connection.md)
+[**\\OpenAPI\\Client\\Model\\Connection**](../Model/Connection.md)
 
 ### Authorization
 
@@ -116,13 +115,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **o_auth_url_create** | [**\OpenAPI\Client\Model\OAuthUrlCreate**](../Model/OAuthUrlCreate.md)|  | |
+| Name                  | Type                                                                       | Description | Notes |
+| --------------------- | -------------------------------------------------------------------------- | ----------- | ----- |
+| **o_auth_url_create** | [**\\OpenAPI\\Client\\Model\\OAuthUrlCreate**](../Model/OAuthUrlCreate.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\OAuthUrlResponse**](../Model/OAuthUrlResponse.md)
+[**\\OpenAPI\\Client\\Model\\OAuthUrlResponse**](../Model/OAuthUrlResponse.md)
 
 ### Authorization
 
@@ -177,14 +176,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **connection_id** | **string**|  | |
-| **delete_connection_payload** | [**\OpenAPI\Client\Model\DeleteConnectionPayload**](../Model/DeleteConnectionPayload.md)|  | |
+| Name                          | Type                                                                                         | Description | Notes |
+| ----------------------------- | -------------------------------------------------------------------------------------------- | ----------- | ----- |
+| **connection_id**             | **string**                                                                                   |             |       |
+| **delete_connection_payload** | [**\\OpenAPI\\Client\\Model\\DeleteConnectionPayload**](../Model/DeleteConnectionPayload.md) |             |       |
 
 ### Return type
 
-**array<string,string>**
+**array\<string,string>**
 
 ### Authorization
 
@@ -238,13 +237,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **connection_id** | **string**|  | |
+| Name              | Type       | Description | Notes |
+| ----------------- | ---------- | ----------- | ----- |
+| **connection_id** | **string** |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Connection**](../Model/Connection.md)
+[**\\OpenAPI\\Client\\Model\\Connection**](../Model/Connection.md)
 
 ### Authorization
 
@@ -298,13 +297,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **connection_id** | **string**|  | |
+| Name              | Type       | Description | Notes |
+| ----------------- | ---------- | ----------- | ----- |
+| **connection_id** | **string** |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ConnectionStats**](../Model/ConnectionStats.md)
+[**\\OpenAPI\\Client\\Model\\ConnectionStats**](../Model/ConnectionStats.md)
 
 ### Authorization
 
@@ -361,7 +360,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ListConnectorSourceTypeInfo**](../Model/ListConnectorSourceTypeInfo.md)
+[**\\OpenAPI\\Client\\Model\\ListConnectorSourceTypeInfo**](../Model/ListConnectorSourceTypeInfo.md)
 
 ### Authorization
 
@@ -418,16 +417,16 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **cursor** | **string**| An opaque cursor for pagination | [optional] |
-| **page_size** | **int**| The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
-| **filter** | **string**| The metadata search filter. Returns only items which match the filter. The following filter operators are supported: $eq - Equal to (number, string, boolean), $ne - Not equal to (number, string, boolean), $gt - Greater than (number), $gte - Greater than or equal to (number), $lt - Less than (number), $lte - Less than or equal to (number), $in - In array (string or number), $nin - Not in array (string or number). The operators can be combined with AND and OR. Read [Metadata &amp; Filters guide](https://docs.ragie.ai/docs/metadata-filters) for more details and examples. | [optional] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, the request will be scoped to the default partition. | [optional] |
+| Name          | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Notes                      |
+| ------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| **cursor**    | **string** | An opaque cursor for pagination                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | [optional]                 |
+| **page_size** | **int**    | The number of items per page (must be greater than 0 and less than or equal to 100)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | [optional] [default to 10] |
+| **filter**    | **string** | The metadata search filter. Returns only items which match the filter. The following filter operators are supported: $eq - Equal to (number, string, boolean), $ne - Not equal to (number, string, boolean), $gt - Greater than (number), $gte - Greater than or equal to (number), $lt - Less than (number), $lte - Less than or equal to (number), $in - In array (string or number), $nin - Not in array (string or number). The operators can be combined with AND and OR. Read [Metadata & Filters guide](https://docs.ragie.ai/docs/metadata-filters) for more details and examples. | [optional]                 |
+| **partition** | **string** | An optional partition to scope the request to. If omitted, the request will be scoped to the default partition.                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | [optional]                 |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ConnectionList**](../Model/ConnectionList.md)
+[**\\OpenAPI\\Client\\Model\\ConnectionList**](../Model/ConnectionList.md)
 
 ### Authorization
 
@@ -482,14 +481,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **connection_id** | **string**|  | |
-| **set_connection_enabled_payload** | [**\OpenAPI\Client\Model\SetConnectionEnabledPayload**](../Model/SetConnectionEnabledPayload.md)|  | |
+| Name                               | Type                                                                                                 | Description | Notes |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------- | ----- |
+| **connection_id**                  | **string**                                                                                           |             |       |
+| **set_connection_enabled_payload** | [**\\OpenAPI\\Client\\Model\\SetConnectionEnabledPayload**](../Model/SetConnectionEnabledPayload.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Connection**](../Model/Connection.md)
+[**\\OpenAPI\\Client\\Model\\Connection**](../Model/Connection.md)
 
 ### Authorization
 
@@ -544,14 +543,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **connection_id** | **string**|  | |
-| **connection_limit_params** | [**\OpenAPI\Client\Model\ConnectionLimitParams**](../Model/ConnectionLimitParams.md)|  | |
+| Name                        | Type                                                                                     | Description | Notes |
+| --------------------------- | ---------------------------------------------------------------------------------------- | ----------- | ----- |
+| **connection_id**           | **string**                                                                               |             |       |
+| **connection_limit_params** | [**\\OpenAPI\\Client\\Model\\ConnectionLimitParams**](../Model/ConnectionLimitParams.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Connection**](../Model/Connection.md)
+[**\\OpenAPI\\Client\\Model\\Connection**](../Model/Connection.md)
 
 ### Authorization
 
@@ -605,13 +604,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **connection_id** | **string**|  | |
+| Name              | Type       | Description | Notes |
+| ----------------- | ---------- | ----------- | ----- |
+| **connection_id** | **string** |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ResponseOK**](../Model/ResponseOK.md)
+[**\\OpenAPI\\Client\\Model\\ResponseOK**](../Model/ResponseOK.md)
 
 ### Authorization
 
@@ -666,14 +665,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **connection_id** | **string**|  | |
-| **connection_base** | [**\OpenAPI\Client\Model\ConnectionBase**](../Model/ConnectionBase.md)|  | |
+| Name                | Type                                                                       | Description | Notes |
+| ------------------- | -------------------------------------------------------------------------- | ----------- | ----- |
+| **connection_id**   | **string**                                                                 |             |       |
+| **connection_base** | [**\\OpenAPI\\Client\\Model\\ConnectionBase**](../Model/ConnectionBase.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Connection**](../Model/Connection.md)
+[**\\OpenAPI\\Client\\Model\\Connection**](../Model/Connection.md)
 
 ### Authorization
 

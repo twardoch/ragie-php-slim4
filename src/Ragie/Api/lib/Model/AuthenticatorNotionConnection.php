@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AuthenticatorNotionConnection
  *
@@ -45,58 +46,58 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'AuthenticatorNotionConnection';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'provider' => 'string',
         'workspace_id' => 'string',
         'workspace_name' => 'string',
         'user_email' => 'string',
-        'credentials' => '\Ragie\Api\Model\AccessTokenCredentials'
+        'credentials' => '\Ragie\Api\Model\AccessTokenCredentials',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'provider' => null,
         'workspace_id' => null,
         'workspace_name' => null,
         'user_email' => null,
-        'credentials' => null
+        'credentials' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'provider' => false,
         'workspace_id' => false,
         'workspace_name' => false,
         'user_email' => false,
-        'credentials' => false
+        'credentials' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -182,7 +183,7 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
         'workspace_id' => 'workspace_id',
         'workspace_name' => 'workspace_name',
         'user_email' => 'user_email',
-        'credentials' => 'credentials'
+        'credentials' => 'credentials',
     ];
 
     /**
@@ -195,7 +196,7 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
         'workspace_id' => 'setWorkspaceId',
         'workspace_name' => 'setWorkspaceName',
         'user_email' => 'setUserEmail',
-        'credentials' => 'setCredentials'
+        'credentials' => 'setCredentials',
     ];
 
     /**
@@ -208,7 +209,7 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
         'workspace_id' => 'getWorkspaceId',
         'workspace_name' => 'getWorkspaceName',
         'user_email' => 'getUserEmail',
-        'credentials' => 'getCredentials'
+        'credentials' => 'getCredentials',
     ];
 
     /**
@@ -289,17 +290,21 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -323,7 +328,7 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'provider', must be one of '%s'",
                 $this->container['provider'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -353,7 +358,6 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets provider
      *
@@ -378,13 +382,11 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
         }
         $allowedValues = $this->getProviderAllowableValues();
         if (!in_array($provider, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'provider', must be one of '%s'",
-                    $provider,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'provider', must be one of '%s'",
+                $provider,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['provider'] = $provider;
 
@@ -498,6 +500,7 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -562,7 +565,7 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -572,10 +575,7 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -588,5 +588,3 @@ class AuthenticatorNotionConnection implements ModelInterface, ArrayAccess, \Jso
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

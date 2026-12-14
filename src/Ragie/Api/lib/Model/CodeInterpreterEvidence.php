@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CodeInterpreterEvidence
  *
@@ -45,58 +46,58 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'CodeInterpreterEvidence';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'type' => 'string',
         'text' => 'string',
         'code' => 'string',
         'code_issue' => 'string',
-        'code_result' => 'string'
+        'code_result' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'type' => null,
         'text' => null,
         'code' => null,
         'code_issue' => null,
-        'code_result' => null
+        'code_result' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'type' => false,
         'text' => false,
         'code' => false,
         'code_issue' => false,
-        'code_result' => false
+        'code_result' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -182,7 +183,7 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
         'text' => 'text',
         'code' => 'code',
         'code_issue' => 'code_issue',
-        'code_result' => 'code_result'
+        'code_result' => 'code_result',
     ];
 
     /**
@@ -195,7 +196,7 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
         'text' => 'setText',
         'code' => 'setCode',
         'code_issue' => 'setCodeIssue',
-        'code_result' => 'setCodeResult'
+        'code_result' => 'setCodeResult',
     ];
 
     /**
@@ -208,7 +209,7 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
         'text' => 'getText',
         'code' => 'getCode',
         'code_issue' => 'getCodeIssue',
-        'code_result' => 'getCodeResult'
+        'code_result' => 'getCodeResult',
     ];
 
     /**
@@ -289,17 +290,21 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -320,7 +325,7 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'type', must be one of '%s'",
                 $this->container['type'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -350,7 +355,6 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets type
      *
@@ -375,13 +379,11 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
         }
         $allowedValues = $this->getTypeAllowableValues();
         if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'type', must be one of '%s'",
+                $type,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['type'] = $type;
 
@@ -495,6 +497,7 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -559,7 +562,7 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -569,10 +572,7 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -585,5 +585,3 @@ class CodeInterpreterEvidence implements ModelInterface, ArrayAccess, \JsonSeria
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

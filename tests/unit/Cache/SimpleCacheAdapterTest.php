@@ -19,10 +19,7 @@ final class SimpleCacheAdapterTest extends TestCase
     {
         $result = $this->createResult('from simple cache');
         $simpleCache = $this->createMock(CacheInterface::class);
-        $simpleCache->expects($this->once())
-            ->method('get')
-            ->with('answer_key')
-            ->willReturn($result);
+        $simpleCache->expects($this->once())->method('get')->with('answer_key')->willReturn($result);
 
         $adapter = new SimpleCacheQueryCache($simpleCache);
 
@@ -33,9 +30,7 @@ final class SimpleCacheAdapterTest extends TestCase
     {
         $result = $this->createResult('stored');
         $simpleCache = $this->createMock(CacheInterface::class);
-        $simpleCache->expects($this->once())
-            ->method('set')
-            ->with('cache_key', $result, 120);
+        $simpleCache->expects($this->once())->method('set')->with('cache_key', $result, 120);
 
         $adapter = new SimpleCacheQueryCache($simpleCache);
         $adapter->set('cache_key', $result, 120);
@@ -44,10 +39,7 @@ final class SimpleCacheAdapterTest extends TestCase
     public function testHasDelegatesToCache(): void
     {
         $simpleCache = $this->createMock(CacheInterface::class);
-        $simpleCache->expects($this->once())
-            ->method('has')
-            ->with('cache_key')
-            ->willReturn(true);
+        $simpleCache->expects($this->once())->method('has')->with('cache_key')->willReturn(true);
 
         $adapter = new SimpleCacheQueryCache($simpleCache);
 
@@ -57,8 +49,7 @@ final class SimpleCacheAdapterTest extends TestCase
     public function testClearDelegatesToCache(): void
     {
         $simpleCache = $this->createMock(CacheInterface::class);
-        $simpleCache->expects($this->once())
-            ->method('clear');
+        $simpleCache->expects($this->once())->method('clear');
 
         $adapter = new SimpleCacheQueryCache($simpleCache);
         $adapter->clear();

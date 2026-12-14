@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CreateDocumentRawParams
  *
@@ -45,58 +46,58 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'CreateDocumentRawParams';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'name' => 'string',
         'metadata' => 'array<string,\Ragie\Api\Model\MetadataValue>',
         'external_id' => 'string',
         'partition' => 'string',
-        'data' => '\Ragie\Api\Model\Data'
+        'data' => '\Ragie\Api\Model\Data',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'name' => null,
         'metadata' => null,
         'external_id' => null,
         'partition' => null,
-        'data' => null
+        'data' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'name' => false,
         'metadata' => false,
         'external_id' => true,
         'partition' => false,
-        'data' => false
+        'data' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -182,7 +183,7 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
         'metadata' => 'metadata',
         'external_id' => 'external_id',
         'partition' => 'partition',
-        'data' => 'data'
+        'data' => 'data',
     ];
 
     /**
@@ -195,7 +196,7 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
         'metadata' => 'setMetadata',
         'external_id' => 'setExternalId',
         'partition' => 'setPartition',
-        'data' => 'setData'
+        'data' => 'setData',
     ];
 
     /**
@@ -208,7 +209,7 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
         'metadata' => 'getMetadata',
         'external_id' => 'getExternalId',
         'partition' => 'getPartition',
-        'data' => 'getData'
+        'data' => 'getData',
     ];
 
     /**
@@ -252,7 +253,6 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -276,17 +276,21 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -318,7 +322,6 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets name
@@ -398,7 +401,7 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('external_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -461,6 +464,7 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -525,7 +529,7 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -535,10 +539,7 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -551,5 +552,3 @@ class CreateDocumentRawParams implements ModelInterface, ArrayAccess, \JsonSeria
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

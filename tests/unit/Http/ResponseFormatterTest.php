@@ -54,12 +54,10 @@ final class ResponseFormatterTest extends TestCase
 
     public function testErrorJsonWithDetails(): void
     {
-        $output = ResponseFormatter::error(
-            'Validation failed',
-            400,
-            'json',
-            ['field' => 'email', 'reason' => 'invalid format']
-        );
+        $output = ResponseFormatter::error('Validation failed', 400, 'json', [
+            'field' => 'email',
+            'reason' => 'invalid format',
+        ]);
         $decoded = json_decode($output, true);
 
         $this->assertFalse($decoded['success']);
@@ -79,12 +77,7 @@ final class ResponseFormatterTest extends TestCase
 
     public function testErrorTextWithDetails(): void
     {
-        $output = ResponseFormatter::error(
-            'Database error',
-            500,
-            'text',
-            ['query' => 'SELECT *', 'code' => 1045]
-        );
+        $output = ResponseFormatter::error('Database error', 500, 'text', ['query' => 'SELECT *', 'code' => 1045]);
 
         $this->assertStringContainsString('Error: Database error', $output);
         $this->assertStringContainsString('Details:', $output);

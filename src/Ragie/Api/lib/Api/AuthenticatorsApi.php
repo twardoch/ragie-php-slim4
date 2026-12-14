@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AuthenticatorsApi
  * PHP version 8.1
@@ -98,7 +99,7 @@ class AuthenticatorsApi
         ?ClientInterface $client = null,
         ?Configuration $config = null,
         ?HeaderSelector $selector = null,
-        int $hostIndex = 0
+        int $hostIndex = 0,
     ) {
         $this->client = $client ?: new Client();
         $this->config = $config ?: Configuration::getDefaultConfiguration();
@@ -164,8 +165,10 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\BaseGetAuthenticator|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAuthenticatorWithHttpInfo($payload, string $contentType = self::contentTypes['createAuthenticator'][0])
-    {
+    public function createAuthenticatorWithHttpInfo(
+        $payload,
+        string $contentType = self::contentTypes['createAuthenticator'][0],
+    ) {
         $request = $this->createAuthenticatorRequest($payload, $contentType);
 
         try {
@@ -177,21 +180,15 @@ class AuthenticatorsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 201:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\BaseGetAuthenticator',
@@ -199,35 +196,15 @@ class AuthenticatorsApi
                         $response,
                     );
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -236,33 +213,23 @@ class AuthenticatorsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\BaseGetAuthenticator',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\BaseGetAuthenticator', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\BaseGetAuthenticator',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -270,7 +237,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -278,7 +245,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -286,7 +253,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -294,7 +261,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -302,7 +269,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -310,12 +277,11 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -332,14 +298,13 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAuthenticatorAsync($payload, string $contentType = self::contentTypes['createAuthenticator'][0])
-    {
-        return $this->createAuthenticatorAsyncWithHttpInfo($payload, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createAuthenticatorAsync(
+        $payload,
+        string $contentType = self::contentTypes['createAuthenticator'][0],
+    ) {
+        return $this->createAuthenticatorAsyncWithHttpInfo($payload, $contentType)->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -353,45 +318,41 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAuthenticatorAsyncWithHttpInfo($payload, string $contentType = self::contentTypes['createAuthenticator'][0])
-    {
+    public function createAuthenticatorAsyncWithHttpInfo(
+        $payload,
+        string $contentType = self::contentTypes['createAuthenticator'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\BaseGetAuthenticator';
         $request = $this->createAuthenticatorRequest($payload, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -403,16 +364,16 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAuthenticatorRequest($payload, string $contentType = self::contentTypes['createAuthenticator'][0])
-    {
-
+    public function createAuthenticatorRequest(
+        $payload,
+        string $contentType = self::contentTypes['createAuthenticator'][0],
+    ) {
         // verify the required parameter 'payload' is set
-        if ($payload === null || (is_array($payload) && count($payload) === 0)) {
+        if ($payload === null || is_array($payload) && count($payload) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $payload when calling createAuthenticator'
+                'Missing the required parameter $payload when calling createAuthenticator',
             );
         }
-
 
         $resourcePath = '/authenticators';
         $formParams = [];
@@ -421,20 +382,12 @@ class AuthenticatorsApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($payload)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
+                // if Content-Type contains "application/json", json_encode the body
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($payload));
             } else {
                 $httpBody = $payload;
@@ -447,15 +400,14 @@ class AuthenticatorsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -473,20 +425,11 @@ class AuthenticatorsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -502,9 +445,16 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createAuthenticatorConnection($authenticator_id, $create_authenticator_connection, string $contentType = self::contentTypes['createAuthenticatorConnection'][0])
-    {
-        list($response) = $this->createAuthenticatorConnectionWithHttpInfo($authenticator_id, $create_authenticator_connection, $contentType);
+    public function createAuthenticatorConnection(
+        $authenticator_id,
+        $create_authenticator_connection,
+        string $contentType = self::contentTypes['createAuthenticatorConnection'][0],
+    ) {
+        list($response) = $this->createAuthenticatorConnectionWithHttpInfo(
+            $authenticator_id,
+            $create_authenticator_connection,
+            $contentType,
+        );
         return $response;
     }
 
@@ -521,9 +471,16 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAuthenticatorConnectionWithHttpInfo($authenticator_id, $create_authenticator_connection, string $contentType = self::contentTypes['createAuthenticatorConnection'][0])
-    {
-        $request = $this->createAuthenticatorConnectionRequest($authenticator_id, $create_authenticator_connection, $contentType);
+    public function createAuthenticatorConnectionWithHttpInfo(
+        $authenticator_id,
+        $create_authenticator_connection,
+        string $contentType = self::contentTypes['createAuthenticatorConnection'][0],
+    ) {
+        $request = $this->createAuthenticatorConnectionRequest(
+            $authenticator_id,
+            $create_authenticator_connection,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -534,57 +491,27 @@ class AuthenticatorsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 201:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Connection',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -593,33 +520,23 @@ class AuthenticatorsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Connection',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Connection',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -627,7 +544,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -635,7 +552,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -643,7 +560,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -651,7 +568,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -659,7 +576,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -667,12 +584,11 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -690,14 +606,18 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAuthenticatorConnectionAsync($authenticator_id, $create_authenticator_connection, string $contentType = self::contentTypes['createAuthenticatorConnection'][0])
-    {
-        return $this->createAuthenticatorConnectionAsyncWithHttpInfo($authenticator_id, $create_authenticator_connection, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createAuthenticatorConnectionAsync(
+        $authenticator_id,
+        $create_authenticator_connection,
+        string $contentType = self::contentTypes['createAuthenticatorConnection'][0],
+    ) {
+        return $this->createAuthenticatorConnectionAsyncWithHttpInfo(
+            $authenticator_id,
+            $create_authenticator_connection,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -712,45 +632,46 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAuthenticatorConnectionAsyncWithHttpInfo($authenticator_id, $create_authenticator_connection, string $contentType = self::contentTypes['createAuthenticatorConnection'][0])
-    {
+    public function createAuthenticatorConnectionAsyncWithHttpInfo(
+        $authenticator_id,
+        $create_authenticator_connection,
+        string $contentType = self::contentTypes['createAuthenticatorConnection'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Connection';
-        $request = $this->createAuthenticatorConnectionRequest($authenticator_id, $create_authenticator_connection, $contentType);
+        $request = $this->createAuthenticatorConnectionRequest(
+            $authenticator_id,
+            $create_authenticator_connection,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -763,23 +684,27 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAuthenticatorConnectionRequest($authenticator_id, $create_authenticator_connection, string $contentType = self::contentTypes['createAuthenticatorConnection'][0])
-    {
-
+    public function createAuthenticatorConnectionRequest(
+        $authenticator_id,
+        $create_authenticator_connection,
+        string $contentType = self::contentTypes['createAuthenticatorConnection'][0],
+    ) {
         // verify the required parameter 'authenticator_id' is set
-        if ($authenticator_id === null || (is_array($authenticator_id) && count($authenticator_id) === 0)) {
+        if ($authenticator_id === null || is_array($authenticator_id) && count($authenticator_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $authenticator_id when calling createAuthenticatorConnection'
+                'Missing the required parameter $authenticator_id when calling createAuthenticatorConnection',
             );
         }
 
         // verify the required parameter 'create_authenticator_connection' is set
-        if ($create_authenticator_connection === null || (is_array($create_authenticator_connection) && count($create_authenticator_connection) === 0)) {
+        if (
+            $create_authenticator_connection === null
+            || is_array($create_authenticator_connection) && count($create_authenticator_connection) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_authenticator_connection when calling createAuthenticatorConnection'
+                'Missing the required parameter $create_authenticator_connection when calling createAuthenticatorConnection',
             );
         }
-
 
         $resourcePath = '/authenticators/{authenticator_id}/connection';
         $formParams = [];
@@ -788,29 +713,24 @@ class AuthenticatorsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($authenticator_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'authenticator_id' . '}',
                 ObjectSerializer::toPathValue($authenticator_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($create_authenticator_connection)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_authenticator_connection));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $create_authenticator_connection,
+                ));
             } else {
                 $httpBody = $create_authenticator_connection;
             }
@@ -822,15 +742,14 @@ class AuthenticatorsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -848,20 +767,11 @@ class AuthenticatorsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -876,8 +786,10 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\ResponseOK|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function deleteAuthenticatorConnection($authenticator_id, string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0])
-    {
+    public function deleteAuthenticatorConnection(
+        $authenticator_id,
+        string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0],
+    ) {
         list($response) = $this->deleteAuthenticatorConnectionWithHttpInfo($authenticator_id, $contentType);
         return $response;
     }
@@ -894,8 +806,10 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\ResponseOK|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteAuthenticatorConnectionWithHttpInfo($authenticator_id, string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0])
-    {
+    public function deleteAuthenticatorConnectionWithHttpInfo(
+        $authenticator_id,
+        string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0],
+    ) {
         $request = $this->deleteAuthenticatorConnectionRequest($authenticator_id, $contentType);
 
         try {
@@ -907,57 +821,27 @@ class AuthenticatorsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ResponseOK',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ResponseOK', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -966,33 +850,23 @@ class AuthenticatorsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\ResponseOK',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\ResponseOK', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ResponseOK',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1000,7 +874,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1008,7 +882,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1016,7 +890,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1024,7 +898,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1032,7 +906,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1040,12 +914,11 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1062,14 +935,16 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteAuthenticatorConnectionAsync($authenticator_id, string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0])
-    {
-        return $this->deleteAuthenticatorConnectionAsyncWithHttpInfo($authenticator_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function deleteAuthenticatorConnectionAsync(
+        $authenticator_id,
+        string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0],
+    ) {
+        return $this->deleteAuthenticatorConnectionAsyncWithHttpInfo(
+            $authenticator_id,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1083,45 +958,41 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteAuthenticatorConnectionAsyncWithHttpInfo($authenticator_id, string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0])
-    {
+    public function deleteAuthenticatorConnectionAsyncWithHttpInfo(
+        $authenticator_id,
+        string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\ResponseOK';
         $request = $this->deleteAuthenticatorConnectionRequest($authenticator_id, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1133,16 +1004,16 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteAuthenticatorConnectionRequest($authenticator_id, string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0])
-    {
-
+    public function deleteAuthenticatorConnectionRequest(
+        $authenticator_id,
+        string $contentType = self::contentTypes['deleteAuthenticatorConnection'][0],
+    ) {
         // verify the required parameter 'authenticator_id' is set
-        if ($authenticator_id === null || (is_array($authenticator_id) && count($authenticator_id) === 0)) {
+        if ($authenticator_id === null || is_array($authenticator_id) && count($authenticator_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $authenticator_id when calling deleteAuthenticatorConnection'
+                'Missing the required parameter $authenticator_id when calling deleteAuthenticatorConnection',
             );
         }
-
 
         $resourcePath = '/authenticators/{authenticator_id}';
         $formParams = [];
@@ -1151,23 +1022,16 @@ class AuthenticatorsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($authenticator_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'authenticator_id' . '}',
                 ObjectSerializer::toPathValue($authenticator_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1178,15 +1042,14 @@ class AuthenticatorsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1204,20 +1067,11 @@ class AuthenticatorsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('DELETE', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1233,8 +1087,11 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\AuthenticatorList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function listAuthenticators($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listAuthenticators'][0])
-    {
+    public function listAuthenticators(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listAuthenticators'][0],
+    ) {
         list($response) = $this->listAuthenticatorsWithHttpInfo($cursor, $page_size, $contentType);
         return $response;
     }
@@ -1252,8 +1109,11 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\AuthenticatorList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listAuthenticatorsWithHttpInfo($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listAuthenticators'][0])
-    {
+    public function listAuthenticatorsWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listAuthenticators'][0],
+    ) {
         $request = $this->listAuthenticatorsRequest($cursor, $page_size, $contentType);
 
         try {
@@ -1265,57 +1125,27 @@ class AuthenticatorsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\AuthenticatorList',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\AuthenticatorList', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1324,33 +1154,23 @@ class AuthenticatorsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\AuthenticatorList',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\AuthenticatorList', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\AuthenticatorList',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1358,7 +1178,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1366,7 +1186,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1374,7 +1194,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1382,7 +1202,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1390,7 +1210,7 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1398,12 +1218,11 @@ class AuthenticatorsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1421,14 +1240,18 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listAuthenticatorsAsync($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listAuthenticators'][0])
-    {
-        return $this->listAuthenticatorsAsyncWithHttpInfo($cursor, $page_size, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function listAuthenticatorsAsync(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listAuthenticators'][0],
+    ) {
+        return $this->listAuthenticatorsAsyncWithHttpInfo(
+            $cursor,
+            $page_size,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1443,45 +1266,42 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listAuthenticatorsAsyncWithHttpInfo($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listAuthenticators'][0])
-    {
+    public function listAuthenticatorsAsyncWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listAuthenticators'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\AuthenticatorList';
         $request = $this->listAuthenticatorsRequest($cursor, $page_size, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1494,17 +1314,21 @@ class AuthenticatorsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listAuthenticatorsRequest($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listAuthenticators'][0])
-    {
-
-
+    public function listAuthenticatorsRequest(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listAuthenticators'][0],
+    ) {
         if ($page_size !== null && $page_size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling AuthenticatorsApi.listAuthenticators, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling AuthenticatorsApi.listAuthenticators, must be smaller than or equal to 100.',
+            );
         }
         if ($page_size !== null && $page_size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling AuthenticatorsApi.listAuthenticators, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling AuthenticatorsApi.listAuthenticators, must be bigger than or equal to 1.',
+            );
         }
-        
 
         $resourcePath = '/authenticators';
         $formParams = [];
@@ -1514,32 +1338,31 @@ class AuthenticatorsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cursor,
-            'cursor', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $page_size,
-            'page_size', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $cursor,
+                'cursor', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
         );
+        // query params
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $page_size,
+                'page_size', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
+
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1550,15 +1373,14 @@ class AuthenticatorsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1576,20 +1398,11 @@ class AuthenticatorsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1614,7 +1427,7 @@ class AuthenticatorsApi
     private function handleResponseWithDataType(
         string $dataType,
         RequestInterface $request,
-        ResponseInterface $response
+        ResponseInterface $response,
     ): array {
         if ($dataType === '\SplFileObject') {
             $content = $response->getBody(); //stream goes to serializer
@@ -1625,13 +1438,10 @@ class AuthenticatorsApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        sprintf('Error JSON decoding server response (%s)', $request->getUri()),
                         $response->getStatusCode(),
                         $response->getHeaders(),
-                        $content
+                        $content,
                     );
                 }
             }
@@ -1640,16 +1450,14 @@ class AuthenticatorsApi
         return [
             ObjectSerializer::deserialize($content, $dataType, []),
             $response->getStatusCode(),
-            $response->getHeaders()
+            $response->getHeaders(),
         ];
     }
 
-    private function responseWithinRangeCode(
-        string $rangeCode,
-        int $statusCode
-    ): bool {
-        $left = (int) ($rangeCode[0].'00');
-        $right = (int) ($rangeCode[0].'99');
+    private function responseWithinRangeCode(string $rangeCode, int $statusCode): bool
+    {
+        $left = (int) ($rangeCode[0] . '00');
+        $right = (int) ($rangeCode[0] . '99');
 
         return $statusCode >= $left && $statusCode <= $right;
     }

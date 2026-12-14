@@ -27,8 +27,8 @@ A grounded, accurate answer
 ```
 
 1. **Retrieve** — Your documents are pre-indexed as vector embeddings (numeric representations of meaning). When a question arrives, the same technique is applied to find the most semantically similar passages in milliseconds.
-2. **Augment** — The retrieved passages are inserted into the LLM prompt alongside the original question.
-3. **Generate** — The LLM produces an answer that is grounded in real content from your documents, not its training data.
+1. **Augment** — The retrieved passages are inserted into the LLM prompt alongside the original question.
+1. **Generate** — The LLM produces an answer that is grounded in real content from your documents, not its training data.
 
 ## What Ragie does
 
@@ -60,23 +60,23 @@ foreach ($result->getChunks() as $chunk) {
 
 The library adds practical production concerns on top:
 
-| Feature | Why it matters |
-|---|---|
-| **Caching** | Avoid repeat API calls for identical questions |
+| Feature                | Why it matters                                  |
+| ---------------------- | ----------------------------------------------- |
+| **Caching**            | Avoid repeat API calls for identical questions  |
 | **Retry with backoff** | Survive transient network and rate-limit errors |
-| **Batch retrieval** | Fetch answers for many questions in one go |
-| **Metrics** | Track query volume and cache hit rate |
-| **Debug mode** | See exactly what is sent and received |
+| **Batch retrieval**    | Fetch answers for many questions in one go      |
+| **Metrics**            | Track query volume and cache hit rate           |
+| **Debug mode**         | See exactly what is sent and received           |
 
 ## Key terms
 
-| Term | Plain-language meaning |
-|---|---|
-| **Embedding** | A list of numbers that captures the *meaning* of a piece of text |
-| **Vector search** | Finding passages whose meaning is closest to your query |
-| **Chunk** | A short passage of text extracted from a document |
-| **Reranking** | A second pass that re-orders results by relevance |
-| **Top-K** | How many chunks to return (e.g. top 10) |
+| Term              | Plain-language meaning                                           |
+| ----------------- | ---------------------------------------------------------------- |
+| **Embedding**     | A list of numbers that captures the *meaning* of a piece of text |
+| **Vector search** | Finding passages whose meaning is closest to your query          |
+| **Chunk**         | A short passage of text extracted from a document                |
+| **Reranking**     | A second pass that re-orders results by relevance                |
+| **Top-K**         | How many chunks to return (e.g. top 10)                          |
 
 ## Next step
 

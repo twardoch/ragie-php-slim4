@@ -29,24 +29,22 @@ $queries = [
     'Summarize Ragie client best practices',
 ];
 
-$options = RetrievalOptions::create()
-    ->withTopK(5)
-    ->withRerank(true);
+$options = RetrievalOptions::create()->withTopK(5)->withRerank(true);
 
-$ragie = (new Client($apiKey))
+$ragie = new Client($apiKey)
     ->withDefaultTopK(5)
     ->withDefaultRerank(true);
 
 try {
     echo "Running sequential batch retrieval...\n";
-    $sequential = timeOperation(fn (): array => $ragie->retrieveBatch($queries, $options));
+    $sequential = timeOperation(fn(): array => $ragie->retrieveBatch($queries, $options));
 
     echo "\nRunning concurrent retrieval...\n";
-    $concurrent = timeOperation(fn (): array => $ragie->retrieveConcurrent($queries, $options));
+    $concurrent = timeOperation(fn(): array => $ragie->retrieveConcurrent($queries, $options));
 
     echo "\nSequential duration: {$sequential['duration_ms']} ms\n";
     echo "Concurrent duration: {$concurrent['duration_ms']} ms\n";
-    echo "Queries executed: " . count($queries) . "\n";
+    echo 'Queries executed: ' . count($queries) . "\n";
 
     echo "\nTop chunk previews:\n";
     foreach ($concurrent['results'] as $index => $result) {
@@ -56,7 +54,7 @@ try {
             $index + 1,
             $queries[$index],
             $top?->getDocumentName() ?? 'no chunks',
-            $top?->getScore() ?? 0.0
+            $top?->getScore() ?? 0.0,
         );
     }
 

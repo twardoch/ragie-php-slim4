@@ -16,8 +16,11 @@ final class ChunkFormatter
     private const DEFAULT_MAX_LENGTH = 180;
     private const MIN_LENGTH = 10;
 
-    public static function formatChunk(ScoredChunk $chunk, int $index, int $maxLength = self::DEFAULT_MAX_LENGTH): string
-    {
+    public static function formatChunk(
+        ScoredChunk $chunk,
+        int $index,
+        int $maxLength = self::DEFAULT_MAX_LENGTH,
+    ): string {
         $normalizedIndex = max(1, $index);
         $effectiveLength = $maxLength >= self::MIN_LENGTH ? $maxLength : self::DEFAULT_MAX_LENGTH;
 
@@ -31,7 +34,7 @@ final class ChunkFormatter
         }
 
         $document = $chunk->getDocumentName();
-        $documentLabel = ($document !== null && trim($document) !== '') ? $document : 'Unknown document';
+        $documentLabel = $document !== null && trim($document) !== '' ? $document : 'Unknown document';
 
         /** @var float|null $score */
         $score = $chunk->getScore();
@@ -46,7 +49,7 @@ final class ChunkFormatter
             $documentLabel,
             $scoreText,
             $documentIdLine,
-            $text
+            $text,
         );
     }
 }

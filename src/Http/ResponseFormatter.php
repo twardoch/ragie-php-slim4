@@ -62,7 +62,7 @@ final class ResponseFormatter
         string $message,
         int $httpCode = 500,
         string $format = 'json',
-        ?array $details = null
+        ?array $details = null,
     ): string {
         $output = self::formatError($message, $format, $details);
 
@@ -106,11 +106,8 @@ final class ResponseFormatter
      * @return string Formatted output
      * @internal
      */
-    public static function formatError(
-        string $message,
-        string $format = 'json',
-        ?array $details = null
-    ): string {
+    public static function formatError(string $message, string $format = 'json', ?array $details = null): string
+    {
         if ($format === 'json') {
             $response = [
                 'success' => false,

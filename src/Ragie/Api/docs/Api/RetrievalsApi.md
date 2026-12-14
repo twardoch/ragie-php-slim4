@@ -1,11 +1,10 @@
-# OpenAPI\Client\RetrievalsApi
+# OpenAPI\\Client\\RetrievalsApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**retrieve()**](RetrievalsApi.md#retrieve) | **POST** /retrievals | Retrieve |
-
+| Method                                      | HTTP request         | Description |
+| ------------------------------------------- | -------------------- | ----------- |
+| [**retrieve()**](RetrievalsApi.md#retrieve) | **POST** /retrievals | Retrieve    |
 
 ## `retrieve()`
 
@@ -44,13 +43,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **retrieve_params** | [**\OpenAPI\Client\Model\RetrieveParams**](../Model/RetrieveParams.md)|  | |
+| Name                | Type                                                                       | Description | Notes |
+| ------------------- | -------------------------------------------------------------------------- | ----------- | ----- |
+| **retrieve_params** | [**\\OpenAPI\\Client\\Model\\RetrieveParams**](../Model/RetrieveParams.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Retrieval**](../Model/Retrieval.md)
+[**\\OpenAPI\\Client\\Model\\Retrieval**](../Model/Retrieval.md)
 
 ### Authorization
 

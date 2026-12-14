@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConnectionSyncStartedWebhook
  *
@@ -45,52 +46,52 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ConnectionSyncStartedWebhook';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'nonce' => 'string',
         'type' => 'string',
-        'payload' => '\Ragie\Api\Model\ConnectionSyncStartedWebhookPayload'
+        'payload' => '\Ragie\Api\Model\ConnectionSyncStartedWebhookPayload',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'nonce' => null,
         'type' => null,
-        'payload' => null
+        'payload' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'nonce' => false,
         'type' => false,
-        'payload' => false
+        'payload' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -174,7 +175,7 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
     protected static $attributeMap = [
         'nonce' => 'nonce',
         'type' => 'type',
-        'payload' => 'payload'
+        'payload' => 'payload',
     ];
 
     /**
@@ -185,7 +186,7 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
     protected static $setters = [
         'nonce' => 'setNonce',
         'type' => 'setType',
-        'payload' => 'setPayload'
+        'payload' => 'setPayload',
     ];
 
     /**
@@ -196,7 +197,7 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
     protected static $getters = [
         'nonce' => 'getNonce',
         'type' => 'getType',
-        'payload' => 'getPayload'
+        'payload' => 'getPayload',
     ];
 
     /**
@@ -275,17 +276,21 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -312,7 +317,7 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'type', must be one of '%s'",
                 $this->container['type'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -332,7 +337,6 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets nonce
@@ -385,13 +389,11 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
         }
         $allowedValues = $this->getTypeAllowableValues();
         if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'type', must be one of '%s'",
+                $type,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['type'] = $type;
 
@@ -424,6 +426,7 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -488,7 +491,7 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -498,10 +501,7 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -514,5 +514,3 @@ class ConnectionSyncStartedWebhook implements ModelInterface, ArrayAccess, \Json
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

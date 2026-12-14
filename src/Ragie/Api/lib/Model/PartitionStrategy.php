@@ -1,4 +1,5 @@
 <?php
+
 /**
  * PartitionStrategy
  *
@@ -45,52 +46,52 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'Partition_Strategy';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'static' => 'string',
         'audio' => 'bool',
-        'video' => 'string'
+        'video' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'static' => null,
         'audio' => null,
-        'video' => null
+        'video' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'static' => false,
         'audio' => false,
-        'video' => false
+        'video' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -174,7 +175,7 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $attributeMap = [
         'static' => 'static',
         'audio' => 'audio',
-        'video' => 'video'
+        'video' => 'video',
     ];
 
     /**
@@ -185,7 +186,7 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $setters = [
         'static' => 'setStatic',
         'audio' => 'setAudio',
-        'video' => 'setVideo'
+        'video' => 'setVideo',
     ];
 
     /**
@@ -196,7 +197,7 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $getters = [
         'static' => 'getStatic',
         'audio' => 'getAudio',
-        'video' => 'getVideo'
+        'video' => 'getVideo',
     ];
 
     /**
@@ -294,17 +295,21 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -325,7 +330,7 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'static', must be one of '%s'",
                 $this->container['static'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -334,7 +339,7 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'video', must be one of '%s'",
                 $this->container['video'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -351,7 +356,6 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets static
@@ -377,13 +381,11 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         $allowedValues = $this->getStaticAllowableValues();
         if (!in_array($static, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'static', must be one of '%s'",
-                    $static,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'static', must be one of '%s'",
+                $static,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['static'] = $static;
 
@@ -441,18 +443,17 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         $allowedValues = $this->getVideoAllowableValues();
         if (!in_array($video, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'video', must be one of '%s'",
-                    $video,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'video', must be one of '%s'",
+                $video,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['video'] = $video;
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -517,7 +518,7 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -527,10 +528,7 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -543,5 +541,3 @@ class PartitionStrategy implements ModelInterface, ArrayAccess, \JsonSerializabl
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

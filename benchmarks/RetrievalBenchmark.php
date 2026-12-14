@@ -10,25 +10,22 @@ use Ragie\Client;
 
 require __DIR__ . '/../vendor/autoload.php';
 
-$apiKey = getenv('RAGIE_API_KEY') ?: ($_ENV['RAGIE_API_KEY'] ?? null);
+$apiKey = getenv('RAGIE_API_KEY') ?: $_ENV['RAGIE_API_KEY'] ?? null;
 
 if ($apiKey === null) {
-    fwrite(
-        STDERR,
-        "Missing RAGIE_API_KEY. Set the variable before running the benchmark.\n"
-    );
+    fwrite(STDERR, "Missing RAGIE_API_KEY. Set the variable before running the benchmark.\n");
     exit(1);
 }
 
-$iterations = (int) (getenv('RAGIE_BENCH_ITERATIONS') ?? ($_ENV['RAGIE_BENCH_ITERATIONS'] ?? 3));
+$iterations = (int) (getenv('RAGIE_BENCH_ITERATIONS') ?? $_ENV['RAGIE_BENCH_ITERATIONS'] ?? 3);
 
 if ($iterations < 1) {
     $iterations = 3;
 }
 
-$delaySeconds = (float) (getenv('RAGIE_BENCH_DELAY') ?? ($_ENV['RAGIE_BENCH_DELAY'] ?? 0));
+$delaySeconds = (float) (getenv('RAGIE_BENCH_DELAY') ?? $_ENV['RAGIE_BENCH_DELAY'] ?? 0);
 
-$queriesEnv = getenv('RAGIE_BENCH_QUERIES') ?? ($_ENV['RAGIE_BENCH_QUERIES'] ?? '');
+$queriesEnv = getenv('RAGIE_BENCH_QUERIES') ?? $_ENV['RAGIE_BENCH_QUERIES'] ?? '';
 $queries = array_values(array_filter(array_map('trim', explode('|', $queriesEnv))));
 
 if ($queries === []) {
@@ -39,10 +36,7 @@ if ($queries === []) {
     ];
 }
 
-printf(
-    "\nRunning Ragie retrieval benchmark with %d iteration(s) per query...\n\n",
-    $iterations
-);
+printf("\nRunning Ragie retrieval benchmark with %d iteration(s) per query...\n\n", $iterations);
 
 $client = new Client($apiKey);
 $overallSuccess = true;
@@ -63,12 +57,7 @@ foreach ($queries as $query) {
             $timings[] = $duration;
             $chunkCounts[] = count($result->getChunks());
 
-            printf(
-                "  #%d success in %6.1f ms (%d chunks)\n",
-                $i,
-                $duration,
-                end($chunkCounts)
-            );
+            printf("  #%d success in %6.1f ms (%d chunks)\n", $i, $duration, end($chunkCounts));
         } catch (Throwable $exception) {
             $duration = (microtime(true) - $start) * 1000;
             $errors[] = [
@@ -78,12 +67,7 @@ foreach ($queries as $query) {
                 'duration' => $duration,
             ];
 
-            printf(
-                "  #%d error after %6.1f ms: %s\n",
-                $i,
-                $duration,
-                $exception->getMessage()
-            );
+            printf("  #%d error after %6.1f ms: %s\n", $i, $duration, $exception->getMessage());
         }
 
         if ($delaySeconds > 0 && $i < $iterations) {
@@ -103,7 +87,7 @@ foreach ($queries as $query) {
             $summary->getMaxMs(),
             count($timings),
             $iterations,
-            $avgChunks
+            $avgChunks,
         );
     } else {
         $overallSuccess = false;
@@ -118,7 +102,7 @@ foreach ($queries as $query) {
                 $error['iteration'],
                 (string) $error['code'],
                 $error['duration'],
-                $error['message']
+                $error['message'],
             );
         }
     }

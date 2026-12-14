@@ -3,6 +3,7 @@
 Short recipes for common Ragie tasks. These snippets assume you already set `RAGIE_API_KEY`.
 
 ## Minimal CLI search
+
 ```php
 use Ragie\Client;
 
@@ -24,6 +25,7 @@ foreach ($result->getChunks() as $i => $chunk) {
 ```
 
 ## Cache expensive queries
+
 ```php
 use Ragie\Cache\InMemoryCache;
 use Ragie\Client;
@@ -38,6 +40,7 @@ $result = $client->retrieve('How do I reset MFA tokens?');
 Replace `InMemoryCache` with `SimpleCacheQueryCache` + Redis/Memcached to stretch rate limits and speed up popular FAQs.
 
 ## Custom error handling
+
 ```php
 use Ragie\Client;
 use Ragie\Exception\InvalidQueryException;
@@ -59,6 +62,7 @@ try {
 ```
 
 ## Batch + concurrency
+
 ```php
 use Ragie\Client;
 
@@ -80,6 +84,7 @@ foreach ($results as $i => $result) {
 `retrieveBatch()` executes sequentially, but you can upgrade to `retrieveAsync()` / `retrieveConcurrent()` later without touching business logic.
 
 ## Production checklist
+
 - **Moderation / LLM flows:** Keep them in ParaGra or your orchestrator; ragie-php only retrieves.
 - **Benchmarking:** `php benchmarks/RetrievalBenchmark.php` records min/max/p95 latency per query once `RAGIE_BENCH_*` variables are set.
 - **Debug logging:** `(new Client($apiKey))->enableDebug()` writes payloads and chunk counts to `error_log` for staging rollouts.

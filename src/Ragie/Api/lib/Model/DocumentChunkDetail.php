@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DocumentChunkDetail
  *
@@ -45,61 +46,61 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'DocumentChunkDetail';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'id' => 'string',
         'index' => 'int',
         'text' => 'string',
         'metadata' => 'array<string,mixed>',
         'links' => 'array<string,\Ragie\Api\Model\Link>',
-        'modality_data' => '\Ragie\Api\Model\DocumentChunkDetailModalityData'
+        'modality_data' => '\Ragie\Api\Model\DocumentChunkDetailModalityData',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'id' => 'uuid',
         'index' => null,
         'text' => null,
         'metadata' => null,
         'links' => null,
-        'modality_data' => null
+        'modality_data' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'id' => false,
         'index' => false,
         'text' => false,
         'metadata' => false,
         'links' => false,
-        'modality_data' => true
+        'modality_data' => true,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -186,7 +187,7 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
         'text' => 'text',
         'metadata' => 'metadata',
         'links' => 'links',
-        'modality_data' => 'modality_data'
+        'modality_data' => 'modality_data',
     ];
 
     /**
@@ -200,7 +201,7 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
         'text' => 'setText',
         'metadata' => 'setMetadata',
         'links' => 'setLinks',
-        'modality_data' => 'setModalityData'
+        'modality_data' => 'setModalityData',
     ];
 
     /**
@@ -214,7 +215,7 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
         'text' => 'getText',
         'metadata' => 'getMetadata',
         'links' => 'getLinks',
-        'modality_data' => 'getModalityData'
+        'modality_data' => 'getModalityData',
     ];
 
     /**
@@ -258,7 +259,6 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -283,17 +283,21 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -331,7 +335,6 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets id
@@ -492,7 +495,7 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('modality_data', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -501,6 +504,7 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -565,7 +569,7 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -575,10 +579,7 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -591,5 +592,3 @@ class DocumentChunkDetail implements ModelInterface, ArrayAccess, \JsonSerializa
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

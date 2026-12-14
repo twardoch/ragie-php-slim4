@@ -1,4 +1,5 @@
 <?php
+
 /**
  * PartitionLimits
  *
@@ -45,17 +46,17 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'PartitionLimits';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'pages_processed_limit_monthly' => 'int',
         'pages_hosted_limit_monthly' => 'int',
@@ -68,16 +69,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         'media_streamed_limit_monthly' => 'int',
         'media_streamed_limit_max' => 'int',
         'media_hosted_limit_monthly' => 'int',
-        'media_hosted_limit_max' => 'int'
+        'media_hosted_limit_max' => 'int',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'pages_processed_limit_monthly' => null,
         'pages_hosted_limit_monthly' => null,
@@ -90,14 +91,14 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         'media_streamed_limit_monthly' => null,
         'media_streamed_limit_max' => null,
         'media_hosted_limit_monthly' => null,
-        'media_hosted_limit_max' => null
+        'media_hosted_limit_max' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'pages_processed_limit_monthly' => true,
         'pages_hosted_limit_monthly' => true,
@@ -110,14 +111,14 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         'media_streamed_limit_monthly' => true,
         'media_streamed_limit_max' => true,
         'media_hosted_limit_monthly' => true,
-        'media_hosted_limit_max' => true
+        'media_hosted_limit_max' => true,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -210,7 +211,7 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         'media_streamed_limit_monthly' => 'media_streamed_limit_monthly',
         'media_streamed_limit_max' => 'media_streamed_limit_max',
         'media_hosted_limit_monthly' => 'media_hosted_limit_monthly',
-        'media_hosted_limit_max' => 'media_hosted_limit_max'
+        'media_hosted_limit_max' => 'media_hosted_limit_max',
     ];
 
     /**
@@ -230,7 +231,7 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         'media_streamed_limit_monthly' => 'setMediaStreamedLimitMonthly',
         'media_streamed_limit_max' => 'setMediaStreamedLimitMax',
         'media_hosted_limit_monthly' => 'setMediaHostedLimitMonthly',
-        'media_hosted_limit_max' => 'setMediaHostedLimitMax'
+        'media_hosted_limit_max' => 'setMediaHostedLimitMax',
     ];
 
     /**
@@ -250,7 +251,7 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         'media_streamed_limit_monthly' => 'getMediaStreamedLimitMonthly',
         'media_streamed_limit_max' => 'getMediaStreamedLimitMax',
         'media_hosted_limit_monthly' => 'getMediaHostedLimitMonthly',
-        'media_hosted_limit_max' => 'getMediaHostedLimitMax'
+        'media_hosted_limit_max' => 'getMediaHostedLimitMax',
     ];
 
     /**
@@ -294,7 +295,6 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -325,17 +325,21 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -351,51 +355,81 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['pages_processed_limit_monthly']) && ($this->container['pages_processed_limit_monthly'] < 0)) {
+        if (
+            !is_null($this->container['pages_processed_limit_monthly'])
+            && $this->container['pages_processed_limit_monthly'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'pages_processed_limit_monthly', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['pages_hosted_limit_monthly']) && ($this->container['pages_hosted_limit_monthly'] < 0)) {
+        if (
+            !is_null($this->container['pages_hosted_limit_monthly'])
+            && $this->container['pages_hosted_limit_monthly'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'pages_hosted_limit_monthly', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['pages_processed_limit_max']) && ($this->container['pages_processed_limit_max'] < 0)) {
+        if (
+            !is_null($this->container['pages_processed_limit_max'])
+            && $this->container['pages_processed_limit_max'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'pages_processed_limit_max', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['pages_hosted_limit_max']) && ($this->container['pages_hosted_limit_max'] < 0)) {
+        if (!is_null($this->container['pages_hosted_limit_max']) && $this->container['pages_hosted_limit_max'] < 0) {
             $invalidProperties[] = "invalid value for 'pages_hosted_limit_max', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['video_processed_limit_monthly']) && ($this->container['video_processed_limit_monthly'] < 0)) {
+        if (
+            !is_null($this->container['video_processed_limit_monthly'])
+            && $this->container['video_processed_limit_monthly'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'video_processed_limit_monthly', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['video_processed_limit_max']) && ($this->container['video_processed_limit_max'] < 0)) {
+        if (
+            !is_null($this->container['video_processed_limit_max'])
+            && $this->container['video_processed_limit_max'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'video_processed_limit_max', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['audio_processed_limit_monthly']) && ($this->container['audio_processed_limit_monthly'] < 0)) {
+        if (
+            !is_null($this->container['audio_processed_limit_monthly'])
+            && $this->container['audio_processed_limit_monthly'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'audio_processed_limit_monthly', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['audio_processed_limit_max']) && ($this->container['audio_processed_limit_max'] < 0)) {
+        if (
+            !is_null($this->container['audio_processed_limit_max'])
+            && $this->container['audio_processed_limit_max'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'audio_processed_limit_max', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['media_streamed_limit_monthly']) && ($this->container['media_streamed_limit_monthly'] < 0)) {
+        if (
+            !is_null($this->container['media_streamed_limit_monthly'])
+            && $this->container['media_streamed_limit_monthly'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'media_streamed_limit_monthly', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['media_streamed_limit_max']) && ($this->container['media_streamed_limit_max'] < 0)) {
+        if (
+            !is_null($this->container['media_streamed_limit_max'])
+            && $this->container['media_streamed_limit_max'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'media_streamed_limit_max', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['media_hosted_limit_monthly']) && ($this->container['media_hosted_limit_monthly'] < 0)) {
+        if (
+            !is_null($this->container['media_hosted_limit_monthly'])
+            && $this->container['media_hosted_limit_monthly'] < 0
+        ) {
             $invalidProperties[] = "invalid value for 'media_hosted_limit_monthly', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['media_hosted_limit_max']) && ($this->container['media_hosted_limit_max'] < 0)) {
+        if (!is_null($this->container['media_hosted_limit_max']) && $this->container['media_hosted_limit_max'] < 0) {
             $invalidProperties[] = "invalid value for 'media_hosted_limit_max', must be bigger than or equal to 0.";
         }
 
@@ -412,7 +446,6 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets pages_processed_limit_monthly
@@ -438,14 +471,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('pages_processed_limit_monthly', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($pages_processed_limit_monthly) && ($pages_processed_limit_monthly < 0)) {
-            throw new \InvalidArgumentException('invalid value for $pages_processed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($pages_processed_limit_monthly) && $pages_processed_limit_monthly < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $pages_processed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['pages_processed_limit_monthly'] = $pages_processed_limit_monthly;
@@ -477,14 +512,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('pages_hosted_limit_monthly', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($pages_hosted_limit_monthly) && ($pages_hosted_limit_monthly < 0)) {
-            throw new \InvalidArgumentException('invalid value for $pages_hosted_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($pages_hosted_limit_monthly) && $pages_hosted_limit_monthly < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $pages_hosted_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['pages_hosted_limit_monthly'] = $pages_hosted_limit_monthly;
@@ -516,14 +553,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('pages_processed_limit_max', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($pages_processed_limit_max) && ($pages_processed_limit_max < 0)) {
-            throw new \InvalidArgumentException('invalid value for $pages_processed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($pages_processed_limit_max) && $pages_processed_limit_max < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $pages_processed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['pages_processed_limit_max'] = $pages_processed_limit_max;
@@ -555,14 +594,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('pages_hosted_limit_max', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($pages_hosted_limit_max) && ($pages_hosted_limit_max < 0)) {
-            throw new \InvalidArgumentException('invalid value for $pages_hosted_limit_max when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($pages_hosted_limit_max) && $pages_hosted_limit_max < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $pages_hosted_limit_max when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['pages_hosted_limit_max'] = $pages_hosted_limit_max;
@@ -594,14 +635,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('video_processed_limit_monthly', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($video_processed_limit_monthly) && ($video_processed_limit_monthly < 0)) {
-            throw new \InvalidArgumentException('invalid value for $video_processed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($video_processed_limit_monthly) && $video_processed_limit_monthly < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $video_processed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['video_processed_limit_monthly'] = $video_processed_limit_monthly;
@@ -633,14 +676,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('video_processed_limit_max', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($video_processed_limit_max) && ($video_processed_limit_max < 0)) {
-            throw new \InvalidArgumentException('invalid value for $video_processed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($video_processed_limit_max) && $video_processed_limit_max < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $video_processed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['video_processed_limit_max'] = $video_processed_limit_max;
@@ -672,14 +717,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('audio_processed_limit_monthly', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($audio_processed_limit_monthly) && ($audio_processed_limit_monthly < 0)) {
-            throw new \InvalidArgumentException('invalid value for $audio_processed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($audio_processed_limit_monthly) && $audio_processed_limit_monthly < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $audio_processed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['audio_processed_limit_monthly'] = $audio_processed_limit_monthly;
@@ -711,14 +758,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('audio_processed_limit_max', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($audio_processed_limit_max) && ($audio_processed_limit_max < 0)) {
-            throw new \InvalidArgumentException('invalid value for $audio_processed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($audio_processed_limit_max) && $audio_processed_limit_max < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $audio_processed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['audio_processed_limit_max'] = $audio_processed_limit_max;
@@ -750,14 +799,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('media_streamed_limit_monthly', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($media_streamed_limit_monthly) && ($media_streamed_limit_monthly < 0)) {
-            throw new \InvalidArgumentException('invalid value for $media_streamed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($media_streamed_limit_monthly) && $media_streamed_limit_monthly < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $media_streamed_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['media_streamed_limit_monthly'] = $media_streamed_limit_monthly;
@@ -789,14 +840,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('media_streamed_limit_max', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($media_streamed_limit_max) && ($media_streamed_limit_max < 0)) {
-            throw new \InvalidArgumentException('invalid value for $media_streamed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($media_streamed_limit_max) && $media_streamed_limit_max < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $media_streamed_limit_max when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['media_streamed_limit_max'] = $media_streamed_limit_max;
@@ -828,14 +881,16 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('media_hosted_limit_monthly', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($media_hosted_limit_monthly) && ($media_hosted_limit_monthly < 0)) {
-            throw new \InvalidArgumentException('invalid value for $media_hosted_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($media_hosted_limit_monthly) && $media_hosted_limit_monthly < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $media_hosted_limit_monthly when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['media_hosted_limit_monthly'] = $media_hosted_limit_monthly;
@@ -867,20 +922,23 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('media_hosted_limit_max', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($media_hosted_limit_max) && ($media_hosted_limit_max < 0)) {
-            throw new \InvalidArgumentException('invalid value for $media_hosted_limit_max when calling PartitionLimits., must be bigger than or equal to 0.');
+        if (!is_null($media_hosted_limit_max) && $media_hosted_limit_max < 0) {
+            throw new \InvalidArgumentException(
+                'invalid value for $media_hosted_limit_max when calling PartitionLimits., must be bigger than or equal to 0.',
+            );
         }
 
         $this->container['media_hosted_limit_max'] = $media_hosted_limit_max;
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -945,7 +1003,7 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -955,10 +1013,7 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -971,5 +1026,3 @@ class PartitionLimits implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

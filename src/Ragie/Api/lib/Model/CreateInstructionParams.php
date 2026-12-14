@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CreateInstructionParams
  *
@@ -45,17 +46,17 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'CreateInstructionParams';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'name' => 'string',
         'active' => 'bool',
@@ -63,16 +64,16 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         'prompt' => 'string',
         'entity_schema' => 'array<string,mixed>',
         'filter' => 'array<string,mixed>',
-        'partition' => 'string'
+        'partition' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'name' => null,
         'active' => null,
@@ -80,14 +81,14 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         'prompt' => null,
         'entity_schema' => null,
         'filter' => null,
-        'partition' => null
+        'partition' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'name' => false,
         'active' => false,
@@ -95,14 +96,14 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         'prompt' => false,
         'entity_schema' => false,
         'filter' => false,
-        'partition' => false
+        'partition' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -190,7 +191,7 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         'prompt' => 'prompt',
         'entity_schema' => 'entity_schema',
         'filter' => 'filter',
-        'partition' => 'partition'
+        'partition' => 'partition',
     ];
 
     /**
@@ -205,7 +206,7 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         'prompt' => 'setPrompt',
         'entity_schema' => 'setEntitySchema',
         'filter' => 'setFilter',
-        'partition' => 'setPartition'
+        'partition' => 'setPartition',
     ];
 
     /**
@@ -220,7 +221,7 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         'prompt' => 'getPrompt',
         'entity_schema' => 'getEntitySchema',
         'filter' => 'getFilter',
-        'partition' => 'getPartition'
+        'partition' => 'getPartition',
     ];
 
     /**
@@ -305,17 +306,21 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -339,7 +344,7 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'scope', must be one of '%s'",
                 $this->container['scope'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -362,7 +367,6 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets name
@@ -442,13 +446,11 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         }
         $allowedValues = $this->getScopeAllowableValues();
         if (!in_array($scope, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'scope', must be one of '%s'",
-                    $scope,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'scope', must be one of '%s'",
+                $scope,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['scope'] = $scope;
 
@@ -562,6 +564,7 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -626,7 +629,7 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -636,10 +639,7 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -652,5 +652,3 @@ class CreateInstructionParams implements ModelInterface, ArrayAccess, \JsonSeria
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

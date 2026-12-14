@@ -1,4 +1,5 @@
 <?php
+
 /**
  * SearchEffort
  *
@@ -27,6 +28,7 @@
  */
 
 namespace Ragie\Api\Model;
+
 use \Ragie\Api\ObjectSerializer;
 
 /**
@@ -57,9 +59,7 @@ class SearchEffort
         return [
             self::LOW,
             self::MEDIUM,
-            self::HIGH
+            self::HIGH,
         ];
     }
 }
-
-

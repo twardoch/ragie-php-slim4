@@ -22,9 +22,7 @@ final class ClientLoggingTest extends TestCase
         ]);
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->once())->method('retrieve')->willReturn($retrieval);
 
         $spy = new SpyLogger();
         $client = $this->clientWithMockApi($mockApi);
@@ -41,7 +39,8 @@ final class ClientLoggingTest extends TestCase
     public function testRetrieveFailureIsLogged(): void
     {
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->willThrowException(new \RuntimeException('boom'));
 
@@ -61,7 +60,7 @@ final class ClientLoggingTest extends TestCase
 
     private function clientWithMockApi(RetrievalsApi $api): Client
     {
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void

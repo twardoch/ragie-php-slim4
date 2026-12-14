@@ -1,11 +1,10 @@
-# OpenAPI\Client\DefaultApi
+# OpenAPI\\Client\\DefaultApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**eventeventPost()**](DefaultApi.md#eventeventPost) | **POST** /event | Event |
-
+| Method                                               | HTTP request    | Description |
+| ---------------------------------------------------- | --------------- | ----------- |
+| [**eventeventPost()**](DefaultApi.md#eventeventPost) | **POST** /event | Event       |
 
 ## `eventeventPost()`
 
@@ -46,9 +45,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **body** | [**\OpenAPI\Client\Model\Body**](../Model/Body.md)|  | |
+| Name     | Type                                                   | Description | Notes |
+| -------- | ------------------------------------------------------ | ----------- | ----- |
+| **body** | [**\\OpenAPI\\Client\\Model\\Body**](../Model/Body.md) |             |       |
 
 ### Return type
 

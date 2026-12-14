@@ -153,8 +153,7 @@ final class RetrievalOptionsTest extends TestCase
 
     public function testToRetrieveParamsWithRerankFalse(): void
     {
-        $options = RetrievalOptions::create()
-            ->withRerank(false);
+        $options = RetrievalOptions::create()->withRerank(false);
 
         $params = $options->toRetrieveParams('query');
 
@@ -163,8 +162,7 @@ final class RetrievalOptionsTest extends TestCase
 
     public function testToRetrieveParamsWithRecencyBiasFalse(): void
     {
-        $options = RetrievalOptions::create()
-            ->withRecencyBias(false);
+        $options = RetrievalOptions::create()->withRecencyBias(false);
 
         $params = $options->toRetrieveParams('query');
 

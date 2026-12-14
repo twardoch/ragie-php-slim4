@@ -1,4 +1,5 @@
 <?php
+
 /**
  * PartitionDetail
  *
@@ -45,17 +46,17 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'PartitionDetail';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'name' => 'string',
         'is_default' => 'bool',
@@ -64,16 +65,16 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'context_aware' => 'bool',
         'metadata_schema' => 'array<string,\Ragie\Api\Model\CreatePartitionParamsMetadataSchemaValue>',
         'limits' => '\Ragie\Api\Model\PartitionLimits',
-        'stats' => '\Ragie\Api\Model\PartitionStats'
+        'stats' => '\Ragie\Api\Model\PartitionStats',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'name' => null,
         'is_default' => null,
@@ -82,14 +83,14 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'context_aware' => null,
         'metadata_schema' => null,
         'limits' => null,
-        'stats' => null
+        'stats' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'name' => false,
         'is_default' => false,
@@ -98,14 +99,14 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'context_aware' => false,
         'metadata_schema' => true,
         'limits' => false,
-        'stats' => false
+        'stats' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -194,7 +195,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'context_aware' => 'context_aware',
         'metadata_schema' => 'metadata_schema',
         'limits' => 'limits',
-        'stats' => 'stats'
+        'stats' => 'stats',
     ];
 
     /**
@@ -210,7 +211,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'context_aware' => 'setContextAware',
         'metadata_schema' => 'setMetadataSchema',
         'limits' => 'setLimits',
-        'stats' => 'setStats'
+        'stats' => 'setStats',
     ];
 
     /**
@@ -226,7 +227,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'context_aware' => 'getContextAware',
         'metadata_schema' => 'getMetadataSchema',
         'limits' => 'getLimits',
-        'stats' => 'getStats'
+        'stats' => 'getStats',
     ];
 
     /**
@@ -270,7 +271,6 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -297,17 +297,21 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -357,7 +361,6 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets name
@@ -437,7 +440,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('limit_exceeded_at', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -471,7 +474,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('description', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -532,7 +535,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('metadata_schema', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -595,6 +598,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -659,7 +663,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -669,10 +673,7 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -685,5 +686,3 @@ class PartitionDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

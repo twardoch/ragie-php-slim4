@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CodeInterpreterOutput
  *
@@ -45,61 +46,61 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'CodeInterpreterOutput';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'id' => 'string',
         'code' => 'string',
         'container_id' => 'string',
         'outputs' => '\Ragie\Api\Model\CodeInterpreterOutputLogs[]',
         'type' => 'string',
-        'status' => 'string'
+        'status' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'id' => null,
         'code' => null,
         'container_id' => null,
         'outputs' => null,
         'type' => null,
-        'status' => null
+        'status' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'id' => false,
         'code' => false,
         'container_id' => false,
         'outputs' => false,
         'type' => false,
-        'status' => false
+        'status' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -186,7 +187,7 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
         'container_id' => 'container_id',
         'outputs' => 'outputs',
         'type' => 'type',
-        'status' => 'status'
+        'status' => 'status',
     ];
 
     /**
@@ -200,7 +201,7 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
         'container_id' => 'setContainerId',
         'outputs' => 'setOutputs',
         'type' => 'setType',
-        'status' => 'setStatus'
+        'status' => 'setStatus',
     ];
 
     /**
@@ -214,7 +215,7 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
         'container_id' => 'getContainerId',
         'outputs' => 'getOutputs',
         'type' => 'getType',
-        'status' => 'getStatus'
+        'status' => 'getStatus',
     ];
 
     /**
@@ -317,17 +318,21 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -360,7 +365,7 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'type', must be one of '%s'",
                 $this->container['type'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -369,7 +374,7 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -386,7 +391,6 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets id
@@ -520,13 +524,11 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         $allowedValues = $this->getTypeAllowableValues();
         if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'type', must be one of '%s'",
+                $type,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['type'] = $type;
 
@@ -557,18 +559,17 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         $allowedValues = $this->getStatusAllowableValues();
         if (!in_array($status, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status', must be one of '%s'",
-                    $status,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'status', must be one of '%s'",
+                $status,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['status'] = $status;
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -633,7 +634,7 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -643,10 +644,7 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -659,5 +657,3 @@ class CodeInterpreterOutput implements ModelInterface, ArrayAccess, \JsonSeriali
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

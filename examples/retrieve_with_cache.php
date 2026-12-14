@@ -28,7 +28,7 @@ $cacheTtlSeconds = (int) (getenv('RAGIE_CACHE_TTL') ?: 600);
 $query = $argv[1] ?? 'How does Ragie index my documents?';
 
 // Configure the client with fluent defaults plus cache wiring.
-$ragie = (new Client($apiKey))
+$ragie = new Client($apiKey)
     ->withDefaultTopK(5)
     ->withCache(new InMemoryCache(), $cacheTtlSeconds);
 

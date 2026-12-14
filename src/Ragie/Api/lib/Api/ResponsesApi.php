@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ResponsesApi
  * PHP version 8.1
@@ -92,7 +93,7 @@ class ResponsesApi
         ?ClientInterface $client = null,
         ?Configuration $config = null,
         ?HeaderSelector $selector = null,
-        int $hostIndex = 0
+        int $hostIndex = 0,
     ) {
         $this->client = $client ?: new Client();
         $this->config = $config ?: Configuration::getDefaultConfiguration();
@@ -140,8 +141,10 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Response|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createResponseResponsesPost($request, string $contentType = self::contentTypes['createResponseResponsesPost'][0])
-    {
+    public function createResponseResponsesPost(
+        $request,
+        string $contentType = self::contentTypes['createResponseResponsesPost'][0],
+    ) {
         list($response) = $this->createResponseResponsesPostWithHttpInfo($request, $contentType);
         return $response;
     }
@@ -158,8 +161,10 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Response|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createResponseResponsesPostWithHttpInfo($request, string $contentType = self::contentTypes['createResponseResponsesPost'][0])
-    {
+    public function createResponseResponsesPostWithHttpInfo(
+        $request,
+        string $contentType = self::contentTypes['createResponseResponsesPost'][0],
+    ) {
         $request = $this->createResponseResponsesPostRequest($request, $contentType);
 
         try {
@@ -171,51 +176,25 @@ class ResponsesApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Response',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Response', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -224,33 +203,23 @@ class ResponsesApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Response',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Response', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Response',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -258,7 +227,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -266,7 +235,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -274,7 +243,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -282,7 +251,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -290,12 +259,11 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -312,14 +280,13 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createResponseResponsesPostAsync($request, string $contentType = self::contentTypes['createResponseResponsesPost'][0])
-    {
-        return $this->createResponseResponsesPostAsyncWithHttpInfo($request, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createResponseResponsesPostAsync(
+        $request,
+        string $contentType = self::contentTypes['createResponseResponsesPost'][0],
+    ) {
+        return $this->createResponseResponsesPostAsyncWithHttpInfo($request, $contentType)->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -333,45 +300,41 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createResponseResponsesPostAsyncWithHttpInfo($request, string $contentType = self::contentTypes['createResponseResponsesPost'][0])
-    {
+    public function createResponseResponsesPostAsyncWithHttpInfo(
+        $request,
+        string $contentType = self::contentTypes['createResponseResponsesPost'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Response';
         $request = $this->createResponseResponsesPostRequest($request, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -383,16 +346,16 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createResponseResponsesPostRequest($request, string $contentType = self::contentTypes['createResponseResponsesPost'][0])
-    {
-
+    public function createResponseResponsesPostRequest(
+        $request,
+        string $contentType = self::contentTypes['createResponseResponsesPost'][0],
+    ) {
         // verify the required parameter 'request' is set
-        if ($request === null || (is_array($request) && count($request) === 0)) {
+        if ($request === null || is_array($request) && count($request) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request when calling createResponseResponsesPost'
+                'Missing the required parameter $request when calling createResponseResponsesPost',
             );
         }
-
 
         $resourcePath = '/responses';
         $formParams = [];
@@ -401,20 +364,12 @@ class ResponsesApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
+                // if Content-Type contains "application/json", json_encode the body
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($request));
             } else {
                 $httpBody = $request;
@@ -427,15 +382,14 @@ class ResponsesApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -453,20 +407,11 @@ class ResponsesApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -481,8 +426,10 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Response|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getResponseResponsesResponseIdGet($response_id, string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0])
-    {
+    public function getResponseResponsesResponseIdGet(
+        $response_id,
+        string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0],
+    ) {
         list($response) = $this->getResponseResponsesResponseIdGetWithHttpInfo($response_id, $contentType);
         return $response;
     }
@@ -499,8 +446,10 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Response|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getResponseResponsesResponseIdGetWithHttpInfo($response_id, string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0])
-    {
+    public function getResponseResponsesResponseIdGetWithHttpInfo(
+        $response_id,
+        string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0],
+    ) {
         $request = $this->getResponseResponsesResponseIdGetRequest($response_id, $contentType);
 
         try {
@@ -512,51 +461,25 @@ class ResponsesApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Response',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Response', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -565,33 +488,23 @@ class ResponsesApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Response',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Response', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Response',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -599,7 +512,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -607,7 +520,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -615,7 +528,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -623,7 +536,7 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -631,12 +544,11 @@ class ResponsesApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -653,14 +565,16 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getResponseResponsesResponseIdGetAsync($response_id, string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0])
-    {
-        return $this->getResponseResponsesResponseIdGetAsyncWithHttpInfo($response_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getResponseResponsesResponseIdGetAsync(
+        $response_id,
+        string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0],
+    ) {
+        return $this->getResponseResponsesResponseIdGetAsyncWithHttpInfo(
+            $response_id,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -674,45 +588,41 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getResponseResponsesResponseIdGetAsyncWithHttpInfo($response_id, string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0])
-    {
+    public function getResponseResponsesResponseIdGetAsyncWithHttpInfo(
+        $response_id,
+        string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Response';
         $request = $this->getResponseResponsesResponseIdGetRequest($response_id, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -724,16 +634,16 @@ class ResponsesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getResponseResponsesResponseIdGetRequest($response_id, string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0])
-    {
-
+    public function getResponseResponsesResponseIdGetRequest(
+        $response_id,
+        string $contentType = self::contentTypes['getResponseResponsesResponseIdGet'][0],
+    ) {
         // verify the required parameter 'response_id' is set
-        if ($response_id === null || (is_array($response_id) && count($response_id) === 0)) {
+        if ($response_id === null || is_array($response_id) && count($response_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $response_id when calling getResponseResponsesResponseIdGet'
+                'Missing the required parameter $response_id when calling getResponseResponsesResponseIdGet',
             );
         }
-
 
         $resourcePath = '/responses/{response_id}';
         $formParams = [];
@@ -742,23 +652,16 @@ class ResponsesApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($response_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'response_id' . '}',
                 ObjectSerializer::toPathValue($response_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -769,15 +672,14 @@ class ResponsesApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -795,20 +697,11 @@ class ResponsesApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -833,7 +726,7 @@ class ResponsesApi
     private function handleResponseWithDataType(
         string $dataType,
         RequestInterface $request,
-        ResponseInterface $response
+        ResponseInterface $response,
     ): array {
         if ($dataType === '\SplFileObject') {
             $content = $response->getBody(); //stream goes to serializer
@@ -844,13 +737,10 @@ class ResponsesApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        sprintf('Error JSON decoding server response (%s)', $request->getUri()),
                         $response->getStatusCode(),
                         $response->getHeaders(),
-                        $content
+                        $content,
                     );
                 }
             }
@@ -859,16 +749,14 @@ class ResponsesApi
         return [
             ObjectSerializer::deserialize($content, $dataType, []),
             $response->getStatusCode(),
-            $response->getHeaders()
+            $response->getHeaders(),
         ];
     }
 
-    private function responseWithinRangeCode(
-        string $rangeCode,
-        int $statusCode
-    ): bool {
-        $left = (int) ($rangeCode[0].'00');
-        $right = (int) ($rangeCode[0].'99');
+    private function responseWithinRangeCode(string $rangeCode, int $statusCode): bool
+    {
+        $left = (int) ($rangeCode[0] . '00');
+        $right = (int) ($rangeCode[0] . '99');
 
         return $statusCode >= $left && $statusCode <= $right;
     }

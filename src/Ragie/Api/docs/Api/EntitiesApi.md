@@ -1,16 +1,15 @@
-# OpenAPI\Client\EntitiesApi
+# OpenAPI\\Client\\EntitiesApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**createInstruction()**](EntitiesApi.md#createInstruction) | **POST** /instructions | Create Instruction |
-| [**deleteInstruction()**](EntitiesApi.md#deleteInstruction) | **DELETE** /instructions/{instruction_id} | Delete Instruction |
-| [**listEntitiesByDocument()**](EntitiesApi.md#listEntitiesByDocument) | **GET** /documents/{document_id}/entities | Get Document Extracted Entities |
+| Method                                                                      | HTTP request                                    | Description                        |
+| --------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------- |
+| [**createInstruction()**](EntitiesApi.md#createInstruction)                 | **POST** /instructions                          | Create Instruction                 |
+| [**deleteInstruction()**](EntitiesApi.md#deleteInstruction)                 | **DELETE** /instructions/{instruction_id}       | Delete Instruction                 |
+| [**listEntitiesByDocument()**](EntitiesApi.md#listEntitiesByDocument)       | **GET** /documents/{document_id}/entities       | Get Document Extracted Entities    |
 | [**listEntitiesByInstruction()**](EntitiesApi.md#listEntitiesByInstruction) | **GET** /instructions/{instruction_id}/entities | Get Instruction Extracted Entities |
-| [**listInstructions()**](EntitiesApi.md#listInstructions) | **GET** /instructions | List Instructions |
-| [**updateInstruction()**](EntitiesApi.md#updateInstruction) | **PUT** /instructions/{instruction_id} | Update Instruction |
-
+| [**listInstructions()**](EntitiesApi.md#listInstructions)                   | **GET** /instructions                           | List Instructions                  |
+| [**updateInstruction()**](EntitiesApi.md#updateInstruction)                 | **PUT** /instructions/{instruction_id}          | Update Instruction                 |
 
 ## `createInstruction()`
 
@@ -51,13 +50,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **create_instruction_params** | [**\OpenAPI\Client\Model\CreateInstructionParams**](../Model/CreateInstructionParams.md)|  | |
+| Name                          | Type                                                                                         | Description | Notes |
+| ----------------------------- | -------------------------------------------------------------------------------------------- | ----------- | ----- |
+| **create_instruction_params** | [**\\OpenAPI\\Client\\Model\\CreateInstructionParams**](../Model/CreateInstructionParams.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Instruction**](../Model/Instruction.md)
+[**\\OpenAPI\\Client\\Model\\Instruction**](../Model/Instruction.md)
 
 ### Authorization
 
@@ -111,13 +110,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **instruction_id** | **string**| The ID of the instruction. | |
+| Name               | Type       | Description                | Notes |
+| ------------------ | ---------- | -------------------------- | ----- |
+| **instruction_id** | **string** | The ID of the instruction. |       |
 
 ### Return type
 
-**array<string,string>**
+**array\<string,string>**
 
 ### Authorization
 
@@ -172,16 +171,16 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **document_id** | **string**| The id of the document. | |
-| **cursor** | **string**| An opaque cursor for pagination | [optional] |
-| **page_size** | **int**| The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name            | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes                      |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| **document_id** | **string** | The id of the document.                                                                                                                                                                                                                                                                                                                                                                                                |                            |
+| **cursor**      | **string** | An opaque cursor for pagination                                                                                                                                                                                                                                                                                                                                                                                        | [optional]                 |
+| **page_size**   | **int**    | The number of items per page (must be greater than 0 and less than or equal to 100)                                                                                                                                                                                                                                                                                                                                    | [optional] [default to 10] |
+| **partition**   | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional]                 |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\EntityList**](../Model/EntityList.md)
+[**\\OpenAPI\\Client\\Model\\EntityList**](../Model/EntityList.md)
 
 ### Authorization
 
@@ -236,16 +235,16 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **instruction_id** | **string**| The ID of the instruction. | |
-| **cursor** | **string**| An opaque cursor for pagination | [optional] |
-| **page_size** | **int**| The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
-| **partition** | **string**| An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional] |
+| Name               | Type       | Description                                                                                                                                                                                                                                                                                                                                                                                                            | Notes                      |
+| ------------------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| **instruction_id** | **string** | The ID of the instruction.                                                                                                                                                                                                                                                                                                                                                                                             |                            |
+| **cursor**         | **string** | An opaque cursor for pagination                                                                                                                                                                                                                                                                                                                                                                                        | [optional]                 |
+| **page_size**      | **int**    | The number of items per page (must be greater than 0 and less than or equal to 100)                                                                                                                                                                                                                                                                                                                                    | [optional] [default to 10] |
+| **partition**      | **string** | An optional partition to scope the request to. If omitted, accounts created after 1/9/2025 will have the request scoped to the default partition, while older accounts will have the request scoped to all partitions. Older accounts may opt in to strict partition scoping by contacting support@ragie.ai. Older accounts using the partitions feature are strongly recommended to scope the request to a partition. | [optional]                 |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\EntityList**](../Model/EntityList.md)
+[**\\OpenAPI\\Client\\Model\\EntityList**](../Model/EntityList.md)
 
 ### Authorization
 
@@ -302,7 +301,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Instruction[]**](../Model/Instruction.md)
+[**\\OpenAPI\\Client\\Model\\Instruction[]**](../Model/Instruction.md)
 
 ### Authorization
 
@@ -355,14 +354,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **instruction_id** | **string**| The ID of the instruction. | |
-| **update_instruction_params** | [**\OpenAPI\Client\Model\UpdateInstructionParams**](../Model/UpdateInstructionParams.md)|  | |
+| Name                          | Type                                                                                         | Description                | Notes |
+| ----------------------------- | -------------------------------------------------------------------------------------------- | -------------------------- | ----- |
+| **instruction_id**            | **string**                                                                                   | The ID of the instruction. |       |
+| **update_instruction_params** | [**\\OpenAPI\\Client\\Model\\UpdateInstructionParams**](../Model/UpdateInstructionParams.md) |                            |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Instruction**](../Model/Instruction.md)
+[**\\OpenAPI\\Client\\Model\\Instruction**](../Model/Instruction.md)
 
 ### Authorization
 

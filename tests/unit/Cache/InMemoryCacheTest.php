@@ -69,9 +69,9 @@ final class InMemoryCacheTest extends TestCase
 
 final class MutableClock
 {
-    public function __construct(private int $value)
-    {
-    }
+    public function __construct(
+        private int $value,
+    ) {}
 
     public function __invoke(): int
     {

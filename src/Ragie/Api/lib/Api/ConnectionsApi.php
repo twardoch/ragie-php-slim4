@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConnectionsApi
  * PHP version 8.1
@@ -119,7 +120,7 @@ class ConnectionsApi
         ?ClientInterface $client = null,
         ?Configuration $config = null,
         ?HeaderSelector $selector = null,
-        int $hostIndex = 0
+        int $hostIndex = 0,
     ) {
         $this->client = $client ?: new Client();
         $this->config = $config ?: Configuration::getDefaultConfiguration();
@@ -167,8 +168,10 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createConnection($public_create_connection, string $contentType = self::contentTypes['createConnection'][0])
-    {
+    public function createConnection(
+        $public_create_connection,
+        string $contentType = self::contentTypes['createConnection'][0],
+    ) {
         list($response) = $this->createConnectionWithHttpInfo($public_create_connection, $contentType);
         return $response;
     }
@@ -185,8 +188,10 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createConnectionWithHttpInfo($public_create_connection, string $contentType = self::contentTypes['createConnection'][0])
-    {
+    public function createConnectionWithHttpInfo(
+        $public_create_connection,
+        string $contentType = self::contentTypes['createConnection'][0],
+    ) {
         $request = $this->createConnectionRequest($public_create_connection, $contentType);
 
         try {
@@ -198,57 +203,27 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 201:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Connection',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -257,33 +232,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Connection',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Connection',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -291,7 +256,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -299,7 +264,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -307,7 +272,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -315,7 +280,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -323,7 +288,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -331,12 +296,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -353,14 +317,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createConnectionAsync($public_create_connection, string $contentType = self::contentTypes['createConnection'][0])
-    {
-        return $this->createConnectionAsyncWithHttpInfo($public_create_connection, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createConnectionAsync(
+        $public_create_connection,
+        string $contentType = self::contentTypes['createConnection'][0],
+    ) {
+        return $this->createConnectionAsyncWithHttpInfo(
+            $public_create_connection,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -374,45 +340,41 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createConnectionAsyncWithHttpInfo($public_create_connection, string $contentType = self::contentTypes['createConnection'][0])
-    {
+    public function createConnectionAsyncWithHttpInfo(
+        $public_create_connection,
+        string $contentType = self::contentTypes['createConnection'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Connection';
         $request = $this->createConnectionRequest($public_create_connection, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -424,16 +386,19 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createConnectionRequest($public_create_connection, string $contentType = self::contentTypes['createConnection'][0])
-    {
-
+    public function createConnectionRequest(
+        $public_create_connection,
+        string $contentType = self::contentTypes['createConnection'][0],
+    ) {
         // verify the required parameter 'public_create_connection' is set
-        if ($public_create_connection === null || (is_array($public_create_connection) && count($public_create_connection) === 0)) {
+        if (
+            $public_create_connection === null
+            || is_array($public_create_connection) && count($public_create_connection) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $public_create_connection when calling createConnection'
+                'Missing the required parameter $public_create_connection when calling createConnection',
             );
         }
-
 
         $resourcePath = '/connection';
         $formParams = [];
@@ -442,21 +407,15 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($public_create_connection)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($public_create_connection));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $public_create_connection,
+                ));
             } else {
                 $httpBody = $public_create_connection;
             }
@@ -468,15 +427,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -494,20 +452,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -522,9 +471,14 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\OAuthUrlResponse|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createOauthRedirectUrlConnectionsOauthPost($o_auth_url_create, string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0])
-    {
-        list($response) = $this->createOauthRedirectUrlConnectionsOauthPostWithHttpInfo($o_auth_url_create, $contentType);
+    public function createOauthRedirectUrlConnectionsOauthPost(
+        $o_auth_url_create,
+        string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0],
+    ) {
+        list($response) = $this->createOauthRedirectUrlConnectionsOauthPostWithHttpInfo(
+            $o_auth_url_create,
+            $contentType,
+        );
         return $response;
     }
 
@@ -540,8 +494,10 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\OAuthUrlResponse|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createOauthRedirectUrlConnectionsOauthPostWithHttpInfo($o_auth_url_create, string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0])
-    {
+    public function createOauthRedirectUrlConnectionsOauthPostWithHttpInfo(
+        $o_auth_url_create,
+        string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0],
+    ) {
         $request = $this->createOauthRedirectUrlConnectionsOauthPostRequest($o_auth_url_create, $contentType);
 
         try {
@@ -553,51 +509,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\OAuthUrlResponse',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\OAuthUrlResponse', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -606,33 +536,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\OAuthUrlResponse',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\OAuthUrlResponse', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\OAuthUrlResponse',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -640,7 +560,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -648,7 +568,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -656,7 +576,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -664,7 +584,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -672,12 +592,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -694,14 +613,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOauthRedirectUrlConnectionsOauthPostAsync($o_auth_url_create, string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0])
-    {
-        return $this->createOauthRedirectUrlConnectionsOauthPostAsyncWithHttpInfo($o_auth_url_create, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createOauthRedirectUrlConnectionsOauthPostAsync(
+        $o_auth_url_create,
+        string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0],
+    ) {
+        return $this->createOauthRedirectUrlConnectionsOauthPostAsyncWithHttpInfo(
+            $o_auth_url_create,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -715,45 +636,41 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOauthRedirectUrlConnectionsOauthPostAsyncWithHttpInfo($o_auth_url_create, string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0])
-    {
+    public function createOauthRedirectUrlConnectionsOauthPostAsyncWithHttpInfo(
+        $o_auth_url_create,
+        string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\OAuthUrlResponse';
         $request = $this->createOauthRedirectUrlConnectionsOauthPostRequest($o_auth_url_create, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -765,16 +682,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createOauthRedirectUrlConnectionsOauthPostRequest($o_auth_url_create, string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0])
-    {
-
+    public function createOauthRedirectUrlConnectionsOauthPostRequest(
+        $o_auth_url_create,
+        string $contentType = self::contentTypes['createOauthRedirectUrlConnectionsOauthPost'][0],
+    ) {
         // verify the required parameter 'o_auth_url_create' is set
-        if ($o_auth_url_create === null || (is_array($o_auth_url_create) && count($o_auth_url_create) === 0)) {
+        if ($o_auth_url_create === null || is_array($o_auth_url_create) && count($o_auth_url_create) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $o_auth_url_create when calling createOauthRedirectUrlConnectionsOauthPost'
+                'Missing the required parameter $o_auth_url_create when calling createOauthRedirectUrlConnectionsOauthPost',
             );
         }
-
 
         $resourcePath = '/connections/oauth';
         $formParams = [];
@@ -783,21 +700,15 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($o_auth_url_create)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($o_auth_url_create));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $o_auth_url_create,
+                ));
             } else {
                 $httpBody = $o_auth_url_create;
             }
@@ -809,15 +720,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -835,20 +745,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -864,9 +765,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array<string,string>|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function deleteConnectionConnectionsConnectionIdDeletePost($connection_id, $delete_connection_payload, string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0])
-    {
-        list($response) = $this->deleteConnectionConnectionsConnectionIdDeletePostWithHttpInfo($connection_id, $delete_connection_payload, $contentType);
+    public function deleteConnectionConnectionsConnectionIdDeletePost(
+        $connection_id,
+        $delete_connection_payload,
+        string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0],
+    ) {
+        list($response) = $this->deleteConnectionConnectionsConnectionIdDeletePostWithHttpInfo(
+            $connection_id,
+            $delete_connection_payload,
+            $contentType,
+        );
         return $response;
     }
 
@@ -883,9 +791,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of array<string,string>|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteConnectionConnectionsConnectionIdDeletePostWithHttpInfo($connection_id, $delete_connection_payload, string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0])
-    {
-        $request = $this->deleteConnectionConnectionsConnectionIdDeletePostRequest($connection_id, $delete_connection_payload, $contentType);
+    public function deleteConnectionConnectionsConnectionIdDeletePostWithHttpInfo(
+        $connection_id,
+        $delete_connection_payload,
+        string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0],
+    ) {
+        $request = $this->deleteConnectionConnectionsConnectionIdDeletePostRequest(
+            $connection_id,
+            $delete_connection_payload,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -896,51 +811,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        'array<string,string>',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('array<string,string>', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -949,33 +838,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                'array<string,string>',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('array<string,string>', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,string>',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -983,7 +862,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -991,7 +870,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -999,7 +878,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1007,7 +886,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1015,12 +894,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1038,14 +916,18 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteConnectionConnectionsConnectionIdDeletePostAsync($connection_id, $delete_connection_payload, string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0])
-    {
-        return $this->deleteConnectionConnectionsConnectionIdDeletePostAsyncWithHttpInfo($connection_id, $delete_connection_payload, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function deleteConnectionConnectionsConnectionIdDeletePostAsync(
+        $connection_id,
+        $delete_connection_payload,
+        string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0],
+    ) {
+        return $this->deleteConnectionConnectionsConnectionIdDeletePostAsyncWithHttpInfo(
+            $connection_id,
+            $delete_connection_payload,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1060,45 +942,46 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteConnectionConnectionsConnectionIdDeletePostAsyncWithHttpInfo($connection_id, $delete_connection_payload, string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0])
-    {
+    public function deleteConnectionConnectionsConnectionIdDeletePostAsyncWithHttpInfo(
+        $connection_id,
+        $delete_connection_payload,
+        string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0],
+    ) {
         $returnType = 'array<string,string>';
-        $request = $this->deleteConnectionConnectionsConnectionIdDeletePostRequest($connection_id, $delete_connection_payload, $contentType);
+        $request = $this->deleteConnectionConnectionsConnectionIdDeletePostRequest(
+            $connection_id,
+            $delete_connection_payload,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1111,23 +994,27 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteConnectionConnectionsConnectionIdDeletePostRequest($connection_id, $delete_connection_payload, string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0])
-    {
-
+    public function deleteConnectionConnectionsConnectionIdDeletePostRequest(
+        $connection_id,
+        $delete_connection_payload,
+        string $contentType = self::contentTypes['deleteConnectionConnectionsConnectionIdDeletePost'][0],
+    ) {
         // verify the required parameter 'connection_id' is set
-        if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
+        if ($connection_id === null || is_array($connection_id) && count($connection_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_id when calling deleteConnectionConnectionsConnectionIdDeletePost'
+                'Missing the required parameter $connection_id when calling deleteConnectionConnectionsConnectionIdDeletePost',
             );
         }
 
         // verify the required parameter 'delete_connection_payload' is set
-        if ($delete_connection_payload === null || (is_array($delete_connection_payload) && count($delete_connection_payload) === 0)) {
+        if (
+            $delete_connection_payload === null
+            || is_array($delete_connection_payload) && count($delete_connection_payload) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $delete_connection_payload when calling deleteConnectionConnectionsConnectionIdDeletePost'
+                'Missing the required parameter $delete_connection_payload when calling deleteConnectionConnectionsConnectionIdDeletePost',
             );
         }
-
 
         $resourcePath = '/connections/{connection_id}/delete';
         $formParams = [];
@@ -1136,29 +1023,24 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($connection_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'connection_id' . '}',
                 ObjectSerializer::toPathValue($connection_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($delete_connection_payload)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($delete_connection_payload));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $delete_connection_payload,
+                ));
             } else {
                 $httpBody = $delete_connection_payload;
             }
@@ -1170,15 +1052,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1196,20 +1077,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1224,8 +1096,10 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getConnectionConnectionsConnectionIdGet($connection_id, string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0])
-    {
+    public function getConnectionConnectionsConnectionIdGet(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0],
+    ) {
         list($response) = $this->getConnectionConnectionsConnectionIdGetWithHttpInfo($connection_id, $contentType);
         return $response;
     }
@@ -1242,8 +1116,10 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getConnectionConnectionsConnectionIdGetWithHttpInfo($connection_id, string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0])
-    {
+    public function getConnectionConnectionsConnectionIdGetWithHttpInfo(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0],
+    ) {
         $request = $this->getConnectionConnectionsConnectionIdGetRequest($connection_id, $contentType);
 
         try {
@@ -1255,51 +1131,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Connection',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1308,33 +1158,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Connection',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Connection',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1342,7 +1182,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1350,7 +1190,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1358,7 +1198,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1366,7 +1206,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1374,12 +1214,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1396,14 +1235,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getConnectionConnectionsConnectionIdGetAsync($connection_id, string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0])
-    {
-        return $this->getConnectionConnectionsConnectionIdGetAsyncWithHttpInfo($connection_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getConnectionConnectionsConnectionIdGetAsync(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0],
+    ) {
+        return $this->getConnectionConnectionsConnectionIdGetAsyncWithHttpInfo(
+            $connection_id,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1417,45 +1258,41 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getConnectionConnectionsConnectionIdGetAsyncWithHttpInfo($connection_id, string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0])
-    {
+    public function getConnectionConnectionsConnectionIdGetAsyncWithHttpInfo(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Connection';
         $request = $this->getConnectionConnectionsConnectionIdGetRequest($connection_id, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1467,16 +1304,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getConnectionConnectionsConnectionIdGetRequest($connection_id, string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0])
-    {
-
+    public function getConnectionConnectionsConnectionIdGetRequest(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionConnectionsConnectionIdGet'][0],
+    ) {
         // verify the required parameter 'connection_id' is set
-        if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
+        if ($connection_id === null || is_array($connection_id) && count($connection_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_id when calling getConnectionConnectionsConnectionIdGet'
+                'Missing the required parameter $connection_id when calling getConnectionConnectionsConnectionIdGet',
             );
         }
-
 
         $resourcePath = '/connections/{connection_id}';
         $formParams = [];
@@ -1485,23 +1322,16 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($connection_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'connection_id' . '}',
                 ObjectSerializer::toPathValue($connection_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1512,15 +1342,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1538,20 +1367,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1566,9 +1386,14 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\ConnectionStats|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getConnectionStatsConnectionsConnectionIdStatsGet($connection_id, string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0])
-    {
-        list($response) = $this->getConnectionStatsConnectionsConnectionIdStatsGetWithHttpInfo($connection_id, $contentType);
+    public function getConnectionStatsConnectionsConnectionIdStatsGet(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0],
+    ) {
+        list($response) = $this->getConnectionStatsConnectionsConnectionIdStatsGetWithHttpInfo(
+            $connection_id,
+            $contentType,
+        );
         return $response;
     }
 
@@ -1584,8 +1409,10 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\ConnectionStats|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getConnectionStatsConnectionsConnectionIdStatsGetWithHttpInfo($connection_id, string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0])
-    {
+    public function getConnectionStatsConnectionsConnectionIdStatsGetWithHttpInfo(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0],
+    ) {
         $request = $this->getConnectionStatsConnectionsConnectionIdStatsGetRequest($connection_id, $contentType);
 
         try {
@@ -1597,51 +1424,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ConnectionStats',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ConnectionStats', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1650,33 +1451,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\ConnectionStats',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\ConnectionStats', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ConnectionStats',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1684,7 +1475,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1692,7 +1483,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1700,7 +1491,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1708,7 +1499,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1716,12 +1507,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1738,14 +1528,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getConnectionStatsConnectionsConnectionIdStatsGetAsync($connection_id, string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0])
-    {
-        return $this->getConnectionStatsConnectionsConnectionIdStatsGetAsyncWithHttpInfo($connection_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getConnectionStatsConnectionsConnectionIdStatsGetAsync(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0],
+    ) {
+        return $this->getConnectionStatsConnectionsConnectionIdStatsGetAsyncWithHttpInfo(
+            $connection_id,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1759,45 +1551,41 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getConnectionStatsConnectionsConnectionIdStatsGetAsyncWithHttpInfo($connection_id, string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0])
-    {
+    public function getConnectionStatsConnectionsConnectionIdStatsGetAsyncWithHttpInfo(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\ConnectionStats';
         $request = $this->getConnectionStatsConnectionsConnectionIdStatsGetRequest($connection_id, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1809,16 +1597,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getConnectionStatsConnectionsConnectionIdStatsGetRequest($connection_id, string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0])
-    {
-
+    public function getConnectionStatsConnectionsConnectionIdStatsGetRequest(
+        $connection_id,
+        string $contentType = self::contentTypes['getConnectionStatsConnectionsConnectionIdStatsGet'][0],
+    ) {
         // verify the required parameter 'connection_id' is set
-        if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
+        if ($connection_id === null || is_array($connection_id) && count($connection_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_id when calling getConnectionStatsConnectionsConnectionIdStatsGet'
+                'Missing the required parameter $connection_id when calling getConnectionStatsConnectionsConnectionIdStatsGet',
             );
         }
-
 
         $resourcePath = '/connections/{connection_id}/stats';
         $formParams = [];
@@ -1827,23 +1615,16 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($connection_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'connection_id' . '}',
                 ObjectSerializer::toPathValue($connection_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1854,15 +1635,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1880,20 +1660,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1907,8 +1678,9 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\ListConnectorSourceTypeInfo|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage
      */
-    public function listConnectionSourceTypesConnectionsSourceTypeGet(string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0])
-    {
+    public function listConnectionSourceTypesConnectionsSourceTypeGet(
+        string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0],
+    ) {
         list($response) = $this->listConnectionSourceTypesConnectionsSourceTypeGetWithHttpInfo($contentType);
         return $response;
     }
@@ -1924,8 +1696,9 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\ListConnectorSourceTypeInfo|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listConnectionSourceTypesConnectionsSourceTypeGetWithHttpInfo(string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0])
-    {
+    public function listConnectionSourceTypesConnectionsSourceTypeGetWithHttpInfo(
+        string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0],
+    ) {
         $request = $this->listConnectionSourceTypesConnectionsSourceTypeGetRequest($contentType);
 
         try {
@@ -1937,21 +1710,15 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\ListConnectorSourceTypeInfo',
@@ -1959,43 +1726,21 @@ class ConnectionsApi
                         $response,
                     );
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
             }
-
-            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
@@ -2010,7 +1755,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ListConnectorSourceTypeInfo',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2018,7 +1763,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2026,7 +1771,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2034,7 +1779,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2042,12 +1787,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -2063,14 +1807,14 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listConnectionSourceTypesConnectionsSourceTypeGetAsync(string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0])
-    {
-        return $this->listConnectionSourceTypesConnectionsSourceTypeGetAsyncWithHttpInfo($contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function listConnectionSourceTypesConnectionsSourceTypeGetAsync(
+        string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0],
+    ) {
+        return $this->listConnectionSourceTypesConnectionsSourceTypeGetAsyncWithHttpInfo(
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -2083,45 +1827,40 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listConnectionSourceTypesConnectionsSourceTypeGetAsyncWithHttpInfo(string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0])
-    {
+    public function listConnectionSourceTypesConnectionsSourceTypeGetAsyncWithHttpInfo(
+        string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\ListConnectorSourceTypeInfo';
         $request = $this->listConnectionSourceTypesConnectionsSourceTypeGetRequest($contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -2132,10 +1871,9 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listConnectionSourceTypesConnectionsSourceTypeGetRequest(string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0])
-    {
-
-
+    public function listConnectionSourceTypesConnectionsSourceTypeGetRequest(
+        string $contentType = self::contentTypes['listConnectionSourceTypesConnectionsSourceTypeGet'][0],
+    ) {
         $resourcePath = '/connections/source-type';
         $formParams = [];
         $queryParams = [];
@@ -2143,15 +1881,7 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -2162,15 +1892,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -2188,20 +1917,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -2219,9 +1939,20 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\ConnectionList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function listConnectionsConnectionsGet($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0])
-    {
-        list($response) = $this->listConnectionsConnectionsGetWithHttpInfo($cursor, $page_size, $filter, $partition, $contentType);
+    public function listConnectionsConnectionsGet(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0],
+    ) {
+        list($response) = $this->listConnectionsConnectionsGetWithHttpInfo(
+            $cursor,
+            $page_size,
+            $filter,
+            $partition,
+            $contentType,
+        );
         return $response;
     }
 
@@ -2240,8 +1971,13 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\ConnectionList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listConnectionsConnectionsGetWithHttpInfo($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0])
-    {
+    public function listConnectionsConnectionsGetWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0],
+    ) {
         $request = $this->listConnectionsConnectionsGetRequest($cursor, $page_size, $filter, $partition, $contentType);
 
         try {
@@ -2253,51 +1989,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ConnectionList',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ConnectionList', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -2306,33 +2016,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\ConnectionList',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\ConnectionList', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ConnectionList',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2340,7 +2040,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2348,7 +2048,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2356,7 +2056,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2364,7 +2064,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2372,12 +2072,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -2397,14 +2096,22 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listConnectionsConnectionsGetAsync($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0])
-    {
-        return $this->listConnectionsConnectionsGetAsyncWithHttpInfo($cursor, $page_size, $filter, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function listConnectionsConnectionsGetAsync(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0],
+    ) {
+        return $this->listConnectionsConnectionsGetAsyncWithHttpInfo(
+            $cursor,
+            $page_size,
+            $filter,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -2421,45 +2128,44 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listConnectionsConnectionsGetAsyncWithHttpInfo($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0])
-    {
+    public function listConnectionsConnectionsGetAsyncWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\ConnectionList';
         $request = $this->listConnectionsConnectionsGetRequest($cursor, $page_size, $filter, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -2474,19 +2180,23 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listConnectionsConnectionsGetRequest($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0])
-    {
-
-
+    public function listConnectionsConnectionsGetRequest(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listConnectionsConnectionsGet'][0],
+    ) {
         if ($page_size !== null && $page_size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling ConnectionsApi.listConnectionsConnectionsGet, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling ConnectionsApi.listConnectionsConnectionsGet, must be smaller than or equal to 100.',
+            );
         }
         if ($page_size !== null && $page_size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling ConnectionsApi.listConnectionsConnectionsGet, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling ConnectionsApi.listConnectionsConnectionsGet, must be bigger than or equal to 1.',
+            );
         }
-        
-
-
 
         $resourcePath = '/connections';
         $formParams = [];
@@ -2496,45 +2206,48 @@ class ConnectionsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cursor,
-            'cursor', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $cursor,
+                'cursor', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $page_size,
-            'page_size', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $page_size,
+                'page_size', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $filter,
-            'filter', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $filter,
+                'filter', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
 
         // header params
         if ($partition !== null) {
             $headerParams['partition'] = ObjectSerializer::toHeaderValue($partition);
         }
 
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -2545,15 +2258,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -2571,20 +2283,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -2600,9 +2303,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function setConnectionEnabledConnectionsConnectionIdEnabledPut($connection_id, $set_connection_enabled_payload, string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0])
-    {
-        list($response) = $this->setConnectionEnabledConnectionsConnectionIdEnabledPutWithHttpInfo($connection_id, $set_connection_enabled_payload, $contentType);
+    public function setConnectionEnabledConnectionsConnectionIdEnabledPut(
+        $connection_id,
+        $set_connection_enabled_payload,
+        string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0],
+    ) {
+        list($response) = $this->setConnectionEnabledConnectionsConnectionIdEnabledPutWithHttpInfo(
+            $connection_id,
+            $set_connection_enabled_payload,
+            $contentType,
+        );
         return $response;
     }
 
@@ -2619,9 +2329,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setConnectionEnabledConnectionsConnectionIdEnabledPutWithHttpInfo($connection_id, $set_connection_enabled_payload, string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0])
-    {
-        $request = $this->setConnectionEnabledConnectionsConnectionIdEnabledPutRequest($connection_id, $set_connection_enabled_payload, $contentType);
+    public function setConnectionEnabledConnectionsConnectionIdEnabledPutWithHttpInfo(
+        $connection_id,
+        $set_connection_enabled_payload,
+        string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0],
+    ) {
+        $request = $this->setConnectionEnabledConnectionsConnectionIdEnabledPutRequest(
+            $connection_id,
+            $set_connection_enabled_payload,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -2632,51 +2349,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Connection',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -2685,33 +2376,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Connection',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Connection',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2719,7 +2400,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2727,7 +2408,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2735,7 +2416,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2743,7 +2424,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2751,12 +2432,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -2774,14 +2454,18 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setConnectionEnabledConnectionsConnectionIdEnabledPutAsync($connection_id, $set_connection_enabled_payload, string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0])
-    {
-        return $this->setConnectionEnabledConnectionsConnectionIdEnabledPutAsyncWithHttpInfo($connection_id, $set_connection_enabled_payload, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function setConnectionEnabledConnectionsConnectionIdEnabledPutAsync(
+        $connection_id,
+        $set_connection_enabled_payload,
+        string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0],
+    ) {
+        return $this->setConnectionEnabledConnectionsConnectionIdEnabledPutAsyncWithHttpInfo(
+            $connection_id,
+            $set_connection_enabled_payload,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -2796,45 +2480,46 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setConnectionEnabledConnectionsConnectionIdEnabledPutAsyncWithHttpInfo($connection_id, $set_connection_enabled_payload, string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0])
-    {
+    public function setConnectionEnabledConnectionsConnectionIdEnabledPutAsyncWithHttpInfo(
+        $connection_id,
+        $set_connection_enabled_payload,
+        string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Connection';
-        $request = $this->setConnectionEnabledConnectionsConnectionIdEnabledPutRequest($connection_id, $set_connection_enabled_payload, $contentType);
+        $request = $this->setConnectionEnabledConnectionsConnectionIdEnabledPutRequest(
+            $connection_id,
+            $set_connection_enabled_payload,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -2847,23 +2532,27 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setConnectionEnabledConnectionsConnectionIdEnabledPutRequest($connection_id, $set_connection_enabled_payload, string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0])
-    {
-
+    public function setConnectionEnabledConnectionsConnectionIdEnabledPutRequest(
+        $connection_id,
+        $set_connection_enabled_payload,
+        string $contentType = self::contentTypes['setConnectionEnabledConnectionsConnectionIdEnabledPut'][0],
+    ) {
         // verify the required parameter 'connection_id' is set
-        if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
+        if ($connection_id === null || is_array($connection_id) && count($connection_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_id when calling setConnectionEnabledConnectionsConnectionIdEnabledPut'
+                'Missing the required parameter $connection_id when calling setConnectionEnabledConnectionsConnectionIdEnabledPut',
             );
         }
 
         // verify the required parameter 'set_connection_enabled_payload' is set
-        if ($set_connection_enabled_payload === null || (is_array($set_connection_enabled_payload) && count($set_connection_enabled_payload) === 0)) {
+        if (
+            $set_connection_enabled_payload === null
+            || is_array($set_connection_enabled_payload) && count($set_connection_enabled_payload) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $set_connection_enabled_payload when calling setConnectionEnabledConnectionsConnectionIdEnabledPut'
+                'Missing the required parameter $set_connection_enabled_payload when calling setConnectionEnabledConnectionsConnectionIdEnabledPut',
             );
         }
-
 
         $resourcePath = '/connections/{connection_id}/enabled';
         $formParams = [];
@@ -2872,29 +2561,24 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($connection_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'connection_id' . '}',
                 ObjectSerializer::toPathValue($connection_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($set_connection_enabled_payload)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($set_connection_enabled_payload));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $set_connection_enabled_payload,
+                ));
             } else {
                 $httpBody = $set_connection_enabled_payload;
             }
@@ -2906,15 +2590,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -2932,20 +2615,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PUT', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -2961,9 +2635,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function setConnectionLimitsConnectionsConnectionIdLimitPut($connection_id, $connection_limit_params, string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0])
-    {
-        list($response) = $this->setConnectionLimitsConnectionsConnectionIdLimitPutWithHttpInfo($connection_id, $connection_limit_params, $contentType);
+    public function setConnectionLimitsConnectionsConnectionIdLimitPut(
+        $connection_id,
+        $connection_limit_params,
+        string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0],
+    ) {
+        list($response) = $this->setConnectionLimitsConnectionsConnectionIdLimitPutWithHttpInfo(
+            $connection_id,
+            $connection_limit_params,
+            $contentType,
+        );
         return $response;
     }
 
@@ -2980,9 +2661,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setConnectionLimitsConnectionsConnectionIdLimitPutWithHttpInfo($connection_id, $connection_limit_params, string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0])
-    {
-        $request = $this->setConnectionLimitsConnectionsConnectionIdLimitPutRequest($connection_id, $connection_limit_params, $contentType);
+    public function setConnectionLimitsConnectionsConnectionIdLimitPutWithHttpInfo(
+        $connection_id,
+        $connection_limit_params,
+        string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0],
+    ) {
+        $request = $this->setConnectionLimitsConnectionsConnectionIdLimitPutRequest(
+            $connection_id,
+            $connection_limit_params,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -2993,51 +2681,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Connection',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -3046,33 +2708,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Connection',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Connection',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3080,7 +2732,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3088,7 +2740,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3096,7 +2748,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3104,7 +2756,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3112,12 +2764,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -3135,14 +2786,18 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setConnectionLimitsConnectionsConnectionIdLimitPutAsync($connection_id, $connection_limit_params, string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0])
-    {
-        return $this->setConnectionLimitsConnectionsConnectionIdLimitPutAsyncWithHttpInfo($connection_id, $connection_limit_params, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function setConnectionLimitsConnectionsConnectionIdLimitPutAsync(
+        $connection_id,
+        $connection_limit_params,
+        string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0],
+    ) {
+        return $this->setConnectionLimitsConnectionsConnectionIdLimitPutAsyncWithHttpInfo(
+            $connection_id,
+            $connection_limit_params,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -3157,45 +2812,46 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setConnectionLimitsConnectionsConnectionIdLimitPutAsyncWithHttpInfo($connection_id, $connection_limit_params, string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0])
-    {
+    public function setConnectionLimitsConnectionsConnectionIdLimitPutAsyncWithHttpInfo(
+        $connection_id,
+        $connection_limit_params,
+        string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Connection';
-        $request = $this->setConnectionLimitsConnectionsConnectionIdLimitPutRequest($connection_id, $connection_limit_params, $contentType);
+        $request = $this->setConnectionLimitsConnectionsConnectionIdLimitPutRequest(
+            $connection_id,
+            $connection_limit_params,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -3208,23 +2864,27 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setConnectionLimitsConnectionsConnectionIdLimitPutRequest($connection_id, $connection_limit_params, string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0])
-    {
-
+    public function setConnectionLimitsConnectionsConnectionIdLimitPutRequest(
+        $connection_id,
+        $connection_limit_params,
+        string $contentType = self::contentTypes['setConnectionLimitsConnectionsConnectionIdLimitPut'][0],
+    ) {
         // verify the required parameter 'connection_id' is set
-        if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
+        if ($connection_id === null || is_array($connection_id) && count($connection_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_id when calling setConnectionLimitsConnectionsConnectionIdLimitPut'
+                'Missing the required parameter $connection_id when calling setConnectionLimitsConnectionsConnectionIdLimitPut',
             );
         }
 
         // verify the required parameter 'connection_limit_params' is set
-        if ($connection_limit_params === null || (is_array($connection_limit_params) && count($connection_limit_params) === 0)) {
+        if (
+            $connection_limit_params === null
+            || is_array($connection_limit_params) && count($connection_limit_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_limit_params when calling setConnectionLimitsConnectionsConnectionIdLimitPut'
+                'Missing the required parameter $connection_limit_params when calling setConnectionLimitsConnectionsConnectionIdLimitPut',
             );
         }
-
 
         $resourcePath = '/connections/{connection_id}/limit';
         $formParams = [];
@@ -3233,29 +2893,24 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($connection_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'connection_id' . '}',
                 ObjectSerializer::toPathValue($connection_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($connection_limit_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($connection_limit_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $connection_limit_params,
+                ));
             } else {
                 $httpBody = $connection_limit_params;
             }
@@ -3267,15 +2922,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -3293,20 +2947,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PUT', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -3339,8 +2984,10 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\ResponseOK|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function syncConnectionWithHttpInfo($connection_id, string $contentType = self::contentTypes['syncConnection'][0])
-    {
+    public function syncConnectionWithHttpInfo(
+        $connection_id,
+        string $contentType = self::contentTypes['syncConnection'][0],
+    ) {
         $request = $this->syncConnectionRequest($connection_id, $contentType);
 
         try {
@@ -3352,57 +2999,27 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 201:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ResponseOK',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ResponseOK', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -3411,33 +3028,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\ResponseOK',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\ResponseOK', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ResponseOK',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3445,7 +3052,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3453,7 +3060,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3461,7 +3068,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3469,7 +3076,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3477,7 +3084,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3485,12 +3092,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -3509,12 +3115,9 @@ class ConnectionsApi
      */
     public function syncConnectionAsync($connection_id, string $contentType = self::contentTypes['syncConnection'][0])
     {
-        return $this->syncConnectionAsyncWithHttpInfo($connection_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+        return $this->syncConnectionAsyncWithHttpInfo($connection_id, $contentType)->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -3528,45 +3131,41 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function syncConnectionAsyncWithHttpInfo($connection_id, string $contentType = self::contentTypes['syncConnection'][0])
-    {
+    public function syncConnectionAsyncWithHttpInfo(
+        $connection_id,
+        string $contentType = self::contentTypes['syncConnection'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\ResponseOK';
         $request = $this->syncConnectionRequest($connection_id, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -3580,14 +3179,12 @@ class ConnectionsApi
      */
     public function syncConnectionRequest($connection_id, string $contentType = self::contentTypes['syncConnection'][0])
     {
-
         // verify the required parameter 'connection_id' is set
-        if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
+        if ($connection_id === null || is_array($connection_id) && count($connection_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_id when calling syncConnection'
+                'Missing the required parameter $connection_id when calling syncConnection',
             );
         }
-
 
         $resourcePath = '/connections/{connection_id}/sync';
         $formParams = [];
@@ -3596,23 +3193,16 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($connection_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'connection_id' . '}',
                 ObjectSerializer::toPathValue($connection_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -3623,15 +3213,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -3649,20 +3238,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -3678,9 +3258,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function updateConnectionConnectionsConnectionIdPut($connection_id, $connection_base, string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0])
-    {
-        list($response) = $this->updateConnectionConnectionsConnectionIdPutWithHttpInfo($connection_id, $connection_base, $contentType);
+    public function updateConnectionConnectionsConnectionIdPut(
+        $connection_id,
+        $connection_base,
+        string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0],
+    ) {
+        list($response) = $this->updateConnectionConnectionsConnectionIdPutWithHttpInfo(
+            $connection_id,
+            $connection_base,
+            $contentType,
+        );
         return $response;
     }
 
@@ -3697,9 +3284,16 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Connection|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateConnectionConnectionsConnectionIdPutWithHttpInfo($connection_id, $connection_base, string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0])
-    {
-        $request = $this->updateConnectionConnectionsConnectionIdPutRequest($connection_id, $connection_base, $contentType);
+    public function updateConnectionConnectionsConnectionIdPutWithHttpInfo(
+        $connection_id,
+        $connection_base,
+        string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0],
+    ) {
+        $request = $this->updateConnectionConnectionsConnectionIdPutRequest(
+            $connection_id,
+            $connection_base,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -3710,51 +3304,25 @@ class ConnectionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Connection',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -3763,33 +3331,23 @@ class ConnectionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Connection',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Connection', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Connection',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3797,7 +3355,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3805,7 +3363,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3813,7 +3371,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3821,7 +3379,7 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3829,12 +3387,11 @@ class ConnectionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -3852,14 +3409,18 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateConnectionConnectionsConnectionIdPutAsync($connection_id, $connection_base, string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0])
-    {
-        return $this->updateConnectionConnectionsConnectionIdPutAsyncWithHttpInfo($connection_id, $connection_base, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function updateConnectionConnectionsConnectionIdPutAsync(
+        $connection_id,
+        $connection_base,
+        string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0],
+    ) {
+        return $this->updateConnectionConnectionsConnectionIdPutAsyncWithHttpInfo(
+            $connection_id,
+            $connection_base,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -3874,45 +3435,46 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateConnectionConnectionsConnectionIdPutAsyncWithHttpInfo($connection_id, $connection_base, string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0])
-    {
+    public function updateConnectionConnectionsConnectionIdPutAsyncWithHttpInfo(
+        $connection_id,
+        $connection_base,
+        string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Connection';
-        $request = $this->updateConnectionConnectionsConnectionIdPutRequest($connection_id, $connection_base, $contentType);
+        $request = $this->updateConnectionConnectionsConnectionIdPutRequest(
+            $connection_id,
+            $connection_base,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -3925,23 +3487,24 @@ class ConnectionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateConnectionConnectionsConnectionIdPutRequest($connection_id, $connection_base, string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0])
-    {
-
+    public function updateConnectionConnectionsConnectionIdPutRequest(
+        $connection_id,
+        $connection_base,
+        string $contentType = self::contentTypes['updateConnectionConnectionsConnectionIdPut'][0],
+    ) {
         // verify the required parameter 'connection_id' is set
-        if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
+        if ($connection_id === null || is_array($connection_id) && count($connection_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_id when calling updateConnectionConnectionsConnectionIdPut'
+                'Missing the required parameter $connection_id when calling updateConnectionConnectionsConnectionIdPut',
             );
         }
 
         // verify the required parameter 'connection_base' is set
-        if ($connection_base === null || (is_array($connection_base) && count($connection_base) === 0)) {
+        if ($connection_base === null || is_array($connection_base) && count($connection_base) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $connection_base when calling updateConnectionConnectionsConnectionIdPut'
+                'Missing the required parameter $connection_base when calling updateConnectionConnectionsConnectionIdPut',
             );
         }
-
 
         $resourcePath = '/connections/{connection_id}';
         $formParams = [];
@@ -3950,28 +3513,21 @@ class ConnectionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($connection_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'connection_id' . '}',
                 ObjectSerializer::toPathValue($connection_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($connection_base)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
+                // if Content-Type contains "application/json", json_encode the body
                 $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($connection_base));
             } else {
                 $httpBody = $connection_base;
@@ -3984,15 +3540,14 @@ class ConnectionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -4010,20 +3565,11 @@ class ConnectionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PUT', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -4048,7 +3594,7 @@ class ConnectionsApi
     private function handleResponseWithDataType(
         string $dataType,
         RequestInterface $request,
-        ResponseInterface $response
+        ResponseInterface $response,
     ): array {
         if ($dataType === '\SplFileObject') {
             $content = $response->getBody(); //stream goes to serializer
@@ -4059,13 +3605,10 @@ class ConnectionsApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        sprintf('Error JSON decoding server response (%s)', $request->getUri()),
                         $response->getStatusCode(),
                         $response->getHeaders(),
-                        $content
+                        $content,
                     );
                 }
             }
@@ -4074,16 +3617,14 @@ class ConnectionsApi
         return [
             ObjectSerializer::deserialize($content, $dataType, []),
             $response->getStatusCode(),
-            $response->getHeaders()
+            $response->getHeaders(),
         ];
     }
 
-    private function responseWithinRangeCode(
-        string $rangeCode,
-        int $statusCode
-    ): bool {
-        $left = (int) ($rangeCode[0].'00');
-        $right = (int) ($rangeCode[0].'99');
+    private function responseWithinRangeCode(string $rangeCode, int $statusCode): bool
+    {
+        $left = (int) ($rangeCode[0] . '00');
+        $right = (int) ($rangeCode[0] . '99');
 
         return $statusCode >= $left && $statusCode <= $right;
     }

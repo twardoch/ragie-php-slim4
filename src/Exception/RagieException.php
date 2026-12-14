@@ -20,6 +20,4 @@ use Throwable;
  * }
  * </code>
  */
-interface RagieException extends Throwable
-{
-}
+interface RagieException extends Throwable {}

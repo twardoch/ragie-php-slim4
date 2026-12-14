@@ -10,8 +10,8 @@ use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Promise\Create;
 use PHPUnit\Framework\TestCase;
 use Ragie\Api\Api\DocumentsApi;
-use Ragie\Api\Api\RetrievalsApi;
 use Ragie\Api\Api\ResponsesApi;
+use Ragie\Api\Api\RetrievalsApi;
 use Ragie\Api\Configuration;
 use Ragie\Api\Model\Retrieval;
 use Ragie\Api\Model\ScoredChunk;
@@ -155,12 +155,10 @@ final class ClientTest extends TestCase
 
         // Create a mock RetrievalsApi
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->once())->method('retrieve')->willReturn($retrieval);
 
         // Create a test double of Client that returns our mock API
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -197,11 +195,9 @@ final class ClientTest extends TestCase
         $retrieval->setScoredChunks([$chunk]);
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->once())->method('retrieve')->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -231,7 +227,8 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->with($this->callback(function ($params) {
                 // Verify it's a valid RetrieveParams with the query
@@ -239,7 +236,7 @@ final class ClientTest extends TestCase
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -277,11 +274,12 @@ final class ClientTest extends TestCase
         $secondRetrieval->setScoredChunks([$secondChunk]);
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->exactly(2))
+        $mockApi
+            ->expects($this->exactly(2))
             ->method('retrieve')
             ->willReturnOnConsecutiveCalls($firstRetrieval, $secondRetrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -296,7 +294,7 @@ final class ClientTest extends TestCase
             }
         };
 
-        $cache = new class () implements QueryCacheInterface {
+        $cache = new class() implements QueryCacheInterface {
             /** @var array<string, RetrievalResult> */
             private array $store = [];
 
@@ -344,11 +342,9 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->once())->method('retrieve')->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -363,7 +359,7 @@ final class ClientTest extends TestCase
             }
         };
 
-        $cache = new class () implements QueryCacheInterface {
+        $cache = new class() implements QueryCacheInterface {
             /** @var array<string, RetrievalResult> */
             private array $store = [];
 
@@ -397,9 +393,7 @@ final class ClientTest extends TestCase
 
         $client->setMockRetrievalsApi($mockApi);
 
-        $client
-            ->withCache($cache, -10)
-            ->retrieve('force default ttl');
+        $client->withCache($cache, -10)->retrieve('force default ttl');
 
         $reflection = new \ReflectionClass(Client::class);
         $expectedTtl = $reflection->getConstant('DEFAULT_CACHE_TTL');
@@ -412,17 +406,20 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->with($this->callback(function ($params) {
                 // Verify options were applied
-                return $params->getQuery() === 'test query'
+                return (
+                    $params->getQuery() === 'test query'
                     && $params->getTopK() === 20
-                    && $params->getRerank() === true;
+                    && $params->getRerank() === true
+                );
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -439,9 +436,7 @@ final class ClientTest extends TestCase
 
         $client->setMockRetrievalsApi($mockApi);
 
-        $options = RetrievalOptions::create()
-            ->withTopK(20)
-            ->withRerank();
+        $options = RetrievalOptions::create()->withTopK(20)->withRerank();
 
         $result = $client->retrieve('test query', $options);
 
@@ -485,9 +480,7 @@ final class ClientTest extends TestCase
     public function testFluentConfigurationChaining(): void
     {
         $client = new Client('test-key');
-        $result = $client
-            ->withDefaultTopK(15)
-            ->withDefaultRerank(false);
+        $result = $client->withDefaultTopK(15)->withDefaultRerank(false);
 
         $this->assertSame($client, $result, 'Should support method chaining');
     }
@@ -497,15 +490,15 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->with($this->callback(function ($params) {
-                return $params->getQuery() === 'test query'
-                    && $params->getTopK() === 25;
+                return $params->getQuery() === 'test query' && $params->getTopK() === 25;
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -532,15 +525,15 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->with($this->callback(function ($params) {
-                return $params->getQuery() === 'test query'
-                    && $params->getRerank() === true;
+                return $params->getQuery() === 'test query' && $params->getRerank() === true;
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -567,16 +560,19 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->with($this->callback(function ($params) {
-                return $params->getQuery() === 'test query'
+                return (
+                    $params->getQuery() === 'test query'
                     && $params->getTopK() === 30
-                    && $params->getRerank() === false;
+                    && $params->getRerank() === false
+                );
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -592,9 +588,7 @@ final class ClientTest extends TestCase
         };
 
         $client->setMockRetrievalsApi($mockApi);
-        $client
-            ->withDefaultTopK(30)
-            ->withDefaultRerank(false);
+        $client->withDefaultTopK(30)->withDefaultRerank(false);
         $result = $client->retrieve('test query');
 
         $this->assertInstanceOf(RetrievalResult::class, $result);
@@ -605,17 +599,20 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->with($this->callback(function ($params) {
                 // Explicit options should override defaults
-                return $params->getQuery() === 'test query'
-                    && $params->getTopK() === 50  // Explicit, not default 30
-                    && $params->getRerank() === true; // Explicit, not default false
+                return (
+                    $params->getQuery() === 'test query'
+                    && $params->getTopK() === 50 // Explicit, not default 30
+                    && $params->getRerank() === true
+                ); // Explicit, not default false
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -631,14 +628,10 @@ final class ClientTest extends TestCase
         };
 
         $client->setMockRetrievalsApi($mockApi);
-        $client
-            ->withDefaultTopK(30)
-            ->withDefaultRerank(false);
+        $client->withDefaultTopK(30)->withDefaultRerank(false);
 
         // Explicit options should override defaults
-        $options = RetrievalOptions::create()
-            ->withTopK(50)
-            ->withRerank(true);
+        $options = RetrievalOptions::create()->withTopK(50)->withRerank(true);
 
         $result = $client->retrieve('test query', $options);
 
@@ -660,11 +653,9 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->once())->method('retrieve')->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -691,11 +682,9 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->exactly(3))
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->exactly(3))->method('retrieve')->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -714,7 +703,7 @@ final class ClientTest extends TestCase
         $results = $client->retrieveBatch([
             'What is machine learning?',
             'Explain neural networks',
-            'How does gradient descent work?'
+            'How does gradient descent work?',
         ]);
 
         $this->assertCount(3, $results);
@@ -728,16 +717,16 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->exactly(2))
+        $mockApi
+            ->expects($this->exactly(2))
             ->method('retrieve')
             ->with($this->callback(function ($params) {
                 // All queries should have the same options applied
-                return $params->getTopK() === 15
-                    && $params->getRerank() === true;
+                return $params->getTopK() === 15 && $params->getRerank() === true;
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -754,14 +743,15 @@ final class ClientTest extends TestCase
 
         $client->setMockRetrievalsApi($mockApi);
 
-        $options = RetrievalOptions::create()
-            ->withTopK(15)
-            ->withRerank(true);
+        $options = RetrievalOptions::create()->withTopK(15)->withRerank(true);
 
-        $results = $client->retrieveBatch([
-            'Query 1',
-            'Query 2'
-        ], $options);
+        $results = $client->retrieveBatch(
+            [
+                'Query 1',
+                'Query 2',
+            ],
+            $options,
+        );
 
         $this->assertCount(2, $results);
     }
@@ -771,16 +761,16 @@ final class ClientTest extends TestCase
         $retrieval = new Retrieval();
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->exactly(2))
+        $mockApi
+            ->expects($this->exactly(2))
             ->method('retrieve')
             ->with($this->callback(function ($params) {
                 // Defaults should be applied to batch queries
-                return $params->getTopK() === 40
-                    && $params->getRerank() === true;
+                return $params->getTopK() === 40 && $params->getRerank() === true;
             }))
             ->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -796,13 +786,11 @@ final class ClientTest extends TestCase
         };
 
         $client->setMockRetrievalsApi($mockApi);
-        $client
-            ->withDefaultTopK(40)
-            ->withDefaultRerank(true);
+        $client->withDefaultTopK(40)->withDefaultRerank(true);
 
         $results = $client->retrieveBatch([
             'Query 1',
-            'Query 2'
+            'Query 2',
         ]);
 
         $this->assertCount(2, $results);
@@ -817,11 +805,9 @@ final class ClientTest extends TestCase
 
         $mockApi = $this->createMock(RetrievalsApi::class);
         // First query succeeds, second query should fail validation
-        $mockApi->expects($this->once())
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->once())->method('retrieve')->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -839,7 +825,7 @@ final class ClientTest extends TestCase
         $client->setMockRetrievalsApi($mockApi);
         $client->retrieveBatch([
             'Valid query',
-            '',  // Empty query should throw during validation
+            '', // Empty query should throw during validation
         ]);
     }
 
@@ -862,11 +848,12 @@ final class ClientTest extends TestCase
         $retrieval3->setScoredChunks([$chunk3]);
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->exactly(3))
+        $mockApi
+            ->expects($this->exactly(3))
             ->method('retrieve')
             ->willReturnOnConsecutiveCalls($retrieval1, $retrieval2, $retrieval3);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -885,7 +872,7 @@ final class ClientTest extends TestCase
         $results = $client->retrieveBatch([
             'Query 1',
             'Query 2',
-            'Query 3'
+            'Query 3',
         ]);
 
         $this->assertCount(3, $results);
@@ -904,11 +891,9 @@ final class ClientTest extends TestCase
         $retrieval->setScoredChunks([$chunk]);
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieve')
-            ->willReturn($retrieval);
+        $mockApi->expects($this->once())->method('retrieve')->willReturn($retrieval);
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -943,11 +928,12 @@ final class ClientTest extends TestCase
     public function testRetrieveEmitsFailureMetricWhenExceptionThrown(): void
     {
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieve')
             ->willThrowException(new \RuntimeException('boom'));
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -991,11 +977,9 @@ final class ClientTest extends TestCase
         $retrieval->setScoredChunks([$chunk]);
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieveAsync')
-            ->willReturn(Create::promiseFor($retrieval));
+        $mockApi->expects($this->once())->method('retrieveAsync')->willReturn(Create::promiseFor($retrieval));
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -1028,11 +1012,9 @@ final class ClientTest extends TestCase
         $retrieval->setScoredChunks([$chunk]);
 
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
-            ->method('retrieveAsync')
-            ->willReturn(Create::promiseFor($retrieval));
+        $mockApi->expects($this->once())->method('retrieveAsync')->willReturn(Create::promiseFor($retrieval));
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -1060,11 +1042,12 @@ final class ClientTest extends TestCase
     public function testRetrieveAsyncPropagatesExceptions(): void
     {
         $mockApi = $this->createMock(RetrievalsApi::class);
-        $mockApi->expects($this->once())
+        $mockApi
+            ->expects($this->once())
             ->method('retrieveAsync')
             ->willReturn(Create::rejectionFor(new \RuntimeException('async boom')));
 
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             private ?RetrievalsApi $mockApi = null;
 
             public function setMockRetrievalsApi(RetrievalsApi $api): void
@@ -1089,10 +1072,12 @@ final class ClientTest extends TestCase
 
     public function testRetrieveConcurrentReturnsResultsInOriginalOrder(): void
     {
-        $client = new class ('test-key') extends Client {
+        $client = new class('test-key') extends Client {
             #[\Override]
-            public function retrieveAsync(string $query, ?RetrievalOptions $options = null): \GuzzleHttp\Promise\PromiseInterface
-            {
+            public function retrieveAsync(
+                string $query,
+                ?RetrievalOptions $options = null,
+            ): \GuzzleHttp\Promise\PromiseInterface {
                 $chunk = new ScoredChunk();
                 $chunk->setText($query);
                 $retrieval = new Retrieval();

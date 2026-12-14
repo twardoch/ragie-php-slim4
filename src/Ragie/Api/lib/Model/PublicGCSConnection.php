@@ -1,4 +1,5 @@
 <?php
+
 /**
  * PublicGCSConnection
  *
@@ -45,52 +46,52 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'PublicGCSConnection';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'provider' => 'string',
         'data' => '\Ragie\Api\Model\BucketData',
-        'credentials' => 'array<string,mixed>'
+        'credentials' => 'array<string,mixed>',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'provider' => null,
         'data' => null,
-        'credentials' => null
+        'credentials' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'provider' => false,
         'data' => false,
-        'credentials' => false
+        'credentials' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -174,7 +175,7 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $attributeMap = [
         'provider' => 'provider',
         'data' => 'data',
-        'credentials' => 'credentials'
+        'credentials' => 'credentials',
     ];
 
     /**
@@ -185,7 +186,7 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $setters = [
         'provider' => 'setProvider',
         'data' => 'setData',
-        'credentials' => 'setCredentials'
+        'credentials' => 'setCredentials',
     ];
 
     /**
@@ -196,7 +197,7 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $getters = [
         'provider' => 'getProvider',
         'data' => 'getData',
-        'credentials' => 'getCredentials'
+        'credentials' => 'getCredentials',
     ];
 
     /**
@@ -275,17 +276,21 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -309,7 +314,7 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'provider', must be one of '%s'",
                 $this->container['provider'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -332,7 +337,6 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets provider
@@ -358,13 +362,11 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         $allowedValues = $this->getProviderAllowableValues();
         if (!in_array($provider, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'provider', must be one of '%s'",
-                    $provider,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'provider', must be one of '%s'",
+                $provider,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['provider'] = $provider;
 
@@ -424,6 +426,7 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -488,7 +491,7 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -498,10 +501,7 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -514,5 +514,3 @@ class PublicGCSConnection implements ModelInterface, ArrayAccess, \JsonSerializa
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

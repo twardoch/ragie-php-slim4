@@ -1,17 +1,16 @@
-# OpenAPI\Client\PartitionsApi
+# OpenAPI\\Client\\PartitionsApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**createPartitionPartitionsPost()**](PartitionsApi.md#createPartitionPartitionsPost) | **POST** /partitions | Create Partition |
-| [**deletePartitionPartitionsPartitionIdDelete()**](PartitionsApi.md#deletePartitionPartitionsPartitionIdDelete) | **DELETE** /partitions/{partition_id} | Delete Partition |
-| [**disableMcpPartitionsPartitionIdMcpDelete()**](PartitionsApi.md#disableMcpPartitionsPartitionIdMcpDelete) | **DELETE** /partitions/{partition_id}/mcp | Disable Mcp |
-| [**enableMcpPartitionsPartitionIdMcpPost()**](PartitionsApi.md#enableMcpPartitionsPartitionIdMcpPost) | **POST** /partitions/{partition_id}/mcp | Enable Mcp |
-| [**getPartitionPartitionsPartitionIdGet()**](PartitionsApi.md#getPartitionPartitionsPartitionIdGet) | **GET** /partitions/{partition_id} | Get Partition |
-| [**listPartitionsPartitionsGet()**](PartitionsApi.md#listPartitionsPartitionsGet) | **GET** /partitions | List Partitions |
+| Method                                                                                                                      | HTTP request                              | Description          |
+| --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------- |
+| [**createPartitionPartitionsPost()**](PartitionsApi.md#createPartitionPartitionsPost)                                       | **POST** /partitions                      | Create Partition     |
+| [**deletePartitionPartitionsPartitionIdDelete()**](PartitionsApi.md#deletePartitionPartitionsPartitionIdDelete)             | **DELETE** /partitions/{partition_id}     | Delete Partition     |
+| [**disableMcpPartitionsPartitionIdMcpDelete()**](PartitionsApi.md#disableMcpPartitionsPartitionIdMcpDelete)                 | **DELETE** /partitions/{partition_id}/mcp | Disable Mcp          |
+| [**enableMcpPartitionsPartitionIdMcpPost()**](PartitionsApi.md#enableMcpPartitionsPartitionIdMcpPost)                       | **POST** /partitions/{partition_id}/mcp   | Enable Mcp           |
+| [**getPartitionPartitionsPartitionIdGet()**](PartitionsApi.md#getPartitionPartitionsPartitionIdGet)                         | **GET** /partitions/{partition_id}        | Get Partition        |
+| [**listPartitionsPartitionsGet()**](PartitionsApi.md#listPartitionsPartitionsGet)                                           | **GET** /partitions                       | List Partitions      |
 | [**setPartitionLimitsPartitionsPartitionIdLimitsPut()**](PartitionsApi.md#setPartitionLimitsPartitionsPartitionIdLimitsPut) | **PUT** /partitions/{partition_id}/limits | Set Partition Limits |
-
 
 ## `createPartitionPartitionsPost()`
 
@@ -52,13 +51,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **create_partition_params** | [**\OpenAPI\Client\Model\CreatePartitionParams**](../Model/CreatePartitionParams.md)|  | |
+| Name                        | Type                                                                                     | Description | Notes |
+| --------------------------- | ---------------------------------------------------------------------------------------- | ----------- | ----- |
+| **create_partition_params** | [**\\OpenAPI\\Client\\Model\\CreatePartitionParams**](../Model/CreatePartitionParams.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Partition**](../Model/Partition.md)
+[**\\OpenAPI\\Client\\Model\\Partition**](../Model/Partition.md)
 
 ### Authorization
 
@@ -112,13 +111,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **partition_id** | **string**|  | |
+| Name             | Type       | Description | Notes |
+| ---------------- | ---------- | ----------- | ----- |
+| **partition_id** | **string** |             |       |
 
 ### Return type
 
-**array<string,string>**
+**array\<string,string>**
 
 ### Authorization
 
@@ -172,9 +171,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **partition_id** | **string**|  | |
+| Name             | Type       | Description | Notes |
+| ---------------- | ---------- | ----------- | ----- |
+| **partition_id** | **string** |             |       |
 
 ### Return type
 
@@ -232,9 +231,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **partition_id** | **string**|  | |
+| Name             | Type       | Description | Notes |
+| ---------------- | ---------- | ----------- | ----- |
+| **partition_id** | **string** |             |       |
 
 ### Return type
 
@@ -292,13 +291,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **partition_id** | **string**|  | |
+| Name             | Type       | Description | Notes |
+| ---------------- | ---------- | ----------- | ----- |
+| **partition_id** | **string** |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\PartitionDetail**](../Model/PartitionDetail.md)
+[**\\OpenAPI\\Client\\Model\\PartitionDetail**](../Model/PartitionDetail.md)
 
 ### Authorization
 
@@ -353,14 +352,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **cursor** | **string**| An opaque cursor for pagination | [optional] |
-| **page_size** | **int**| The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
+| Name          | Type       | Description                                                                         | Notes                      |
+| ------------- | ---------- | ----------------------------------------------------------------------------------- | -------------------------- |
+| **cursor**    | **string** | An opaque cursor for pagination                                                     | [optional]                 |
+| **page_size** | **int**    | The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\PartitionList**](../Model/PartitionList.md)
+[**\\OpenAPI\\Client\\Model\\PartitionList**](../Model/PartitionList.md)
 
 ### Authorization
 
@@ -415,14 +414,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **partition_id** | **string**|  | |
-| **partition_limit_params** | [**\OpenAPI\Client\Model\PartitionLimitParams**](../Model/PartitionLimitParams.md)|  | |
+| Name                       | Type                                                                                   | Description | Notes |
+| -------------------------- | -------------------------------------------------------------------------------------- | ----------- | ----- |
+| **partition_id**           | **string**                                                                             |             |       |
+| **partition_limit_params** | [**\\OpenAPI\\Client\\Model\\PartitionLimitParams**](../Model/PartitionLimitParams.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\PartitionDetail**](../Model/PartitionDetail.md)
+[**\\OpenAPI\\Client\\Model\\PartitionDetail**](../Model/PartitionDetail.md)
 
 ### Authorization
 

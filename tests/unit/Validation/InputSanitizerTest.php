@@ -52,7 +52,7 @@ final class InputSanitizerTest extends TestCase
         $this->expectException(InvalidQueryException::class);
         $this->expectExceptionMessage('whitespace');
 
-        InputSanitizer::sanitizeAndValidate("    ");
+        InputSanitizer::sanitizeAndValidate('    ');
     }
 
     public function testSanitizeAndValidateRejectsEmptyInput(): void

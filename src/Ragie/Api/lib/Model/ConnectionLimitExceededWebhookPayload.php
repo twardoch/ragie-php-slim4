@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConnectionLimitExceededWebhookPayload
  *
@@ -45,55 +46,55 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ConnectionLimitExceededWebhookPayload';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'connection_id' => 'string',
         'partition' => 'string',
         'connection_metadata' => 'array<string,mixed>',
-        'limit_type' => 'string'
+        'limit_type' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'connection_id' => null,
         'partition' => null,
         'connection_metadata' => null,
-        'limit_type' => null
+        'limit_type' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'connection_id' => false,
         'partition' => true,
         'connection_metadata' => false,
-        'limit_type' => false
+        'limit_type' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -178,7 +179,7 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
         'connection_id' => 'connection_id',
         'partition' => 'partition',
         'connection_metadata' => 'connection_metadata',
-        'limit_type' => 'limit_type'
+        'limit_type' => 'limit_type',
     ];
 
     /**
@@ -190,7 +191,7 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
         'connection_id' => 'setConnectionId',
         'partition' => 'setPartition',
         'connection_metadata' => 'setConnectionMetadata',
-        'limit_type' => 'setLimitType'
+        'limit_type' => 'setLimitType',
     ];
 
     /**
@@ -202,7 +203,7 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
         'connection_id' => 'getConnectionId',
         'partition' => 'getPartition',
         'connection_metadata' => 'getConnectionMetadata',
-        'limit_type' => 'getLimitType'
+        'limit_type' => 'getLimitType',
     ];
 
     /**
@@ -282,17 +283,21 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -321,11 +326,13 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
             $invalidProperties[] = "'limit_type' can't be null";
         }
         $allowedValues = $this->getLimitTypeAllowableValues();
-        if (!is_null($this->container['limit_type']) && !in_array($this->container['limit_type'], $allowedValues, true)) {
+        if (
+            !is_null($this->container['limit_type']) && !in_array($this->container['limit_type'], $allowedValues, true)
+        ) {
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'limit_type', must be one of '%s'",
                 $this->container['limit_type'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -342,7 +349,6 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets connection_id
@@ -395,7 +401,7 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('partition', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -456,18 +462,17 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
         }
         $allowedValues = $this->getLimitTypeAllowableValues();
         if (!in_array($limit_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'limit_type', must be one of '%s'",
-                    $limit_type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'limit_type', must be one of '%s'",
+                $limit_type,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['limit_type'] = $limit_type;
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -532,7 +537,7 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -542,10 +547,7 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -558,5 +560,3 @@ class ConnectionLimitExceededWebhookPayload implements ModelInterface, ArrayAcce
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

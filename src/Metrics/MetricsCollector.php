@@ -47,20 +47,15 @@ final class MetricsCollector
      */
     public function getSummary(): array
     {
-        $retrievals = array_filter(
-            $this->events,
-            fn (array $event): bool => ($event['type'] ?? '') === 'retrieval'
-        );
+        $retrievals = array_filter($this->events, fn(array $event): bool => ($event['type'] ?? '') === 'retrieval');
 
         $totalRequests = count($retrievals);
-        $successes = count(
-            array_filter($retrievals, fn (array $event): bool => ($event['success'] ?? false) === true)
-        );
+        $successes = count(array_filter($retrievals, fn(array $event): bool => ($event['success'] ?? false) === true));
         $avgDuration = $totalRequests > 0
-            ? (int) round(array_sum(array_map(
-                fn (array $event): int => (int) ($event['duration_ms'] ?? 0),
-                $retrievals
-            )) / $totalRequests)
+            ? (int) round(
+                array_sum(array_map(fn(array $event): int => (int) ($event['duration_ms'] ?? 0), $retrievals))
+                / $totalRequests,
+            )
             : 0;
 
         return [

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DocumentUpdateWebhookPayload
  *
@@ -45,17 +46,17 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'DocumentUpdateWebhookPayload';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'document_id' => 'string',
         'status' => '\Ragie\Api\Model\Status',
@@ -65,16 +66,16 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'name' => 'string',
         'connection_id' => 'string',
         'sync_id' => 'string',
-        'error' => 'string'
+        'error' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'document_id' => null,
         'status' => null,
@@ -84,14 +85,14 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'name' => null,
         'connection_id' => null,
         'sync_id' => null,
-        'error' => null
+        'error' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'document_id' => false,
         'status' => false,
@@ -101,14 +102,14 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'name' => false,
         'connection_id' => true,
         'sync_id' => true,
-        'error' => true
+        'error' => true,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -198,7 +199,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'name' => 'name',
         'connection_id' => 'connection_id',
         'sync_id' => 'sync_id',
-        'error' => 'error'
+        'error' => 'error',
     ];
 
     /**
@@ -215,7 +216,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'name' => 'setName',
         'connection_id' => 'setConnectionId',
         'sync_id' => 'setSyncId',
-        'error' => 'setError'
+        'error' => 'setError',
     ];
 
     /**
@@ -232,7 +233,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'name' => 'getName',
         'connection_id' => 'getConnectionId',
         'sync_id' => 'getSyncId',
-        'error' => 'getError'
+        'error' => 'getError',
     ];
 
     /**
@@ -276,7 +277,6 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -304,17 +304,21 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -370,7 +374,6 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets document_id
@@ -504,7 +507,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('external_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -565,7 +568,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('connection_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -599,7 +602,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('sync_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -633,7 +636,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('error', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -642,6 +645,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -706,7 +710,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -716,10 +720,7 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -732,5 +733,3 @@ class DocumentUpdateWebhookPayload implements ModelInterface, ArrayAccess, \Json
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

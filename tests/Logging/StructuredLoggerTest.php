@@ -42,5 +42,4 @@ final class StructuredLoggerTest extends TestCase
         $this->assertSame('down', $record['context']['error_message']);
         $this->assertSame(75, $record['context']['duration_ms']);
     }
-
 }

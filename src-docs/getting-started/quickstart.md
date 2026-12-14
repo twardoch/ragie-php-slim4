@@ -1,6 +1,7 @@
 # Quickstart
 
 ## Minimal query
+
 ```php
 <?php
 
@@ -17,6 +18,7 @@ foreach ($result->getChunks() as $chunk) {
 ```
 
 ## Batch retrieval
+
 ```php
 $client = (new Client($apiKey))
     ->withDefaultTopK(8)
@@ -29,6 +31,7 @@ $results = $client->retrieveBatch([
 ```
 
 ## Cache popular queries
+
 ```php
 use Ragie\Cache\InMemoryCache;
 
@@ -39,6 +42,7 @@ $client = (new Client($apiKey))
 Swap in `SimpleCacheQueryCache` with Redis or Memcached when you need persistence.
 
 ## Debug requests
+
 ```php
 $client = (new Client($apiKey))->enableDebug();
 ```

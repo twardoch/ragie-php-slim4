@@ -24,8 +24,7 @@ final class TimingSummary
         private readonly float $averageMs,
         private readonly float $minMs,
         private readonly float $maxMs,
-    ) {
-    }
+    ) {}
 
     /**
      * @param array<float|int> $timings Timings in milliseconds
@@ -57,12 +56,7 @@ final class TimingSummary
         $count = count($normalized);
         $sum = array_sum($normalized);
 
-        return new self(
-            $normalized,
-            $sum / (float) $count,
-            $normalized[0],
-            $normalized[$count - 1],
-        );
+        return new self($normalized, $sum / (float) $count, $normalized[0], $normalized[$count - 1]);
     }
 
     public function getAverageMs(): float
@@ -100,7 +94,7 @@ final class TimingSummary
             return $this->timings[0];
         }
 
-        $position = ($percentile / 100.0) * ((float) ($count - 1));
+        $position = ($percentile / 100.0) * (float) ($count - 1);
         $lowerIndex = (int) floor($position);
         $upperIndex = (int) ceil($position);
 

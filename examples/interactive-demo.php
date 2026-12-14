@@ -17,12 +17,19 @@ use Ragie\Exception\InvalidQueryException;
 require __DIR__ . '/../vendor/autoload.php';
 
 const RAGIE_INTERACTIVE_DEFAULT_MAX_CHUNKS = 5;
+
 const RAGIE_INTERACTIVE_DEFAULT_MAX_LENGTH = 220;
 
-$topChunkLimit = (int) ($_ENV['RAGIE_INTERACTIVE_MAX_CHUNKS'] ?? getenv('RAGIE_INTERACTIVE_MAX_CHUNKS') ?: RAGIE_INTERACTIVE_DEFAULT_MAX_CHUNKS);
+$topChunkLimit = (int) (
+    $_ENV['RAGIE_INTERACTIVE_MAX_CHUNKS'] ?? getenv('RAGIE_INTERACTIVE_MAX_CHUNKS')
+    ?: RAGIE_INTERACTIVE_DEFAULT_MAX_CHUNKS
+);
 $topChunkLimit = $topChunkLimit > 0 ? $topChunkLimit : RAGIE_INTERACTIVE_DEFAULT_MAX_CHUNKS;
 
-$maxChunkLength = (int) ($_ENV['RAGIE_INTERACTIVE_MAX_LENGTH'] ?? getenv('RAGIE_INTERACTIVE_MAX_LENGTH') ?: RAGIE_INTERACTIVE_DEFAULT_MAX_LENGTH);
+$maxChunkLength = (int) (
+    $_ENV['RAGIE_INTERACTIVE_MAX_LENGTH'] ?? getenv('RAGIE_INTERACTIVE_MAX_LENGTH')
+    ?: RAGIE_INTERACTIVE_DEFAULT_MAX_LENGTH
+);
 $maxChunkLength = $maxChunkLength >= 40 ? $maxChunkLength : RAGIE_INTERACTIVE_DEFAULT_MAX_LENGTH;
 
 $apiKey = getenv('RAGIE_API_KEY');

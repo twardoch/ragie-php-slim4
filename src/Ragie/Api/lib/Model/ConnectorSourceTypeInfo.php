@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConnectorSourceTypeInfo
  *
@@ -45,55 +46,55 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ConnectorSourceTypeInfo';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'source_type' => '\Ragie\Api\Model\ConnectorSource',
         'display_name' => 'string',
         'icon_url' => 'string',
-        'docs_url' => 'string'
+        'docs_url' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'source_type' => null,
         'display_name' => null,
         'icon_url' => null,
-        'docs_url' => null
+        'docs_url' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'source_type' => false,
         'display_name' => false,
         'icon_url' => false,
-        'docs_url' => false
+        'docs_url' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -178,7 +179,7 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
         'source_type' => 'source_type',
         'display_name' => 'display_name',
         'icon_url' => 'icon_url',
-        'docs_url' => 'docs_url'
+        'docs_url' => 'docs_url',
     ];
 
     /**
@@ -190,7 +191,7 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
         'source_type' => 'setSourceType',
         'display_name' => 'setDisplayName',
         'icon_url' => 'setIconUrl',
-        'docs_url' => 'setDocsUrl'
+        'docs_url' => 'setDocsUrl',
     ];
 
     /**
@@ -202,7 +203,7 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
         'source_type' => 'getSourceType',
         'display_name' => 'getDisplayName',
         'icon_url' => 'getIconUrl',
-        'docs_url' => 'getDocsUrl'
+        'docs_url' => 'getDocsUrl',
     ];
 
     /**
@@ -246,7 +247,6 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -269,17 +269,21 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -320,7 +324,6 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets source_type
@@ -429,6 +432,7 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -493,7 +497,7 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -503,10 +507,7 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -519,5 +520,3 @@ class ConnectorSourceTypeInfo implements ModelInterface, ArrayAccess, \JsonSeria
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

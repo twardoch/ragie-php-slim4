@@ -34,8 +34,7 @@ class RetryIntegrationTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 
-        $client = (new Client('test-key', null, $httpClient))
-            ->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
+        $client = new Client('test-key', null, $httpClient)->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
 
         $result = $client->retrieve('test query');
 
@@ -58,8 +57,7 @@ class RetryIntegrationTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 
-        $client = (new Client('test-key', null, $httpClient))
-            ->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
+        $client = new Client('test-key', null, $httpClient)->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
 
         $result = $client->retrieve('test query');
 
@@ -81,8 +79,7 @@ class RetryIntegrationTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 
-        $client = (new Client('test-key', null, $httpClient))
-            ->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
+        $client = new Client('test-key', null, $httpClient)->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
 
         $result = $client->retrieve('test query');
 
@@ -100,8 +97,7 @@ class RetryIntegrationTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 
-        $client = (new Client('test-key', null, $httpClient))
-            ->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
+        $client = new Client('test-key', null, $httpClient)->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(429);
@@ -123,8 +119,7 @@ class RetryIntegrationTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 
-        $client = (new Client('test-key', null, $httpClient))
-            ->withRetryPolicy(new RetryPolicy(maxAttempts: 2));
+        $client = new Client('test-key', null, $httpClient)->withRetryPolicy(new RetryPolicy(maxAttempts: 2));
 
         $result = $client->retrieve('test query');
 
@@ -140,8 +135,7 @@ class RetryIntegrationTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 
-        $client = (new Client('test-key', null, $httpClient))
-            ->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
+        $client = new Client('test-key', null, $httpClient)->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
 
         $this->expectException(ApiException::class);
 
@@ -180,8 +174,7 @@ class RetryIntegrationTest extends TestCase
         $handlerStack = HandlerStack::create($mock);
         $httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 
-        $client = (new Client('test-key', null, $httpClient))
-            ->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
+        $client = new Client('test-key', null, $httpClient)->withRetryPolicy(new RetryPolicy(maxAttempts: 3));
 
         $this->expectException(ApiException::class);
 

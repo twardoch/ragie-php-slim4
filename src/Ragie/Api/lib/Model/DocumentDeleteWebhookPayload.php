@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DocumentDeleteWebhookPayload
  *
@@ -45,17 +46,17 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'DocumentDeleteWebhookPayload';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'document_id' => 'string',
         'partition' => 'string',
@@ -63,16 +64,16 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'external_id' => 'string',
         'name' => 'string',
         'connection_id' => 'string',
-        'sync_id' => 'string'
+        'sync_id' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'document_id' => null,
         'partition' => null,
@@ -80,14 +81,14 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'external_id' => null,
         'name' => null,
         'connection_id' => null,
-        'sync_id' => null
+        'sync_id' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'document_id' => false,
         'partition' => false,
@@ -95,14 +96,14 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'external_id' => true,
         'name' => false,
         'connection_id' => true,
-        'sync_id' => true
+        'sync_id' => true,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -190,7 +191,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'external_id' => 'external_id',
         'name' => 'name',
         'connection_id' => 'connection_id',
-        'sync_id' => 'sync_id'
+        'sync_id' => 'sync_id',
     ];
 
     /**
@@ -205,7 +206,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'external_id' => 'setExternalId',
         'name' => 'setName',
         'connection_id' => 'setConnectionId',
-        'sync_id' => 'setSyncId'
+        'sync_id' => 'setSyncId',
     ];
 
     /**
@@ -220,7 +221,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         'external_id' => 'getExternalId',
         'name' => 'getName',
         'connection_id' => 'getConnectionId',
-        'sync_id' => 'getSyncId'
+        'sync_id' => 'getSyncId',
     ];
 
     /**
@@ -264,7 +265,6 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -290,17 +290,21 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -350,7 +354,6 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets document_id
@@ -457,7 +460,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('external_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -518,7 +521,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('connection_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -552,7 +555,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('sync_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -561,6 +564,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -625,7 +629,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -635,10 +639,7 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -651,5 +652,3 @@ class DocumentDeleteWebhookPayload implements ModelInterface, ArrayAccess, \Json
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

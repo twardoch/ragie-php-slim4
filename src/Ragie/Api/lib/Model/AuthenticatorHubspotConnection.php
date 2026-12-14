@@ -1,4 +1,5 @@
 <?php
+
 /**
  * AuthenticatorHubspotConnection
  *
@@ -45,58 +46,58 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'AuthenticatorHubspotConnection';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'provider' => 'string',
         'data' => '\Ragie\Api\Model\HubspotData',
         'hub_id' => 'string',
         'hub_domain' => 'string',
-        'credentials' => '\Ragie\Api\Model\OAuthRefreshTokenCredentials'
+        'credentials' => '\Ragie\Api\Model\OAuthRefreshTokenCredentials',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'provider' => null,
         'data' => null,
         'hub_id' => null,
         'hub_domain' => null,
-        'credentials' => null
+        'credentials' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'provider' => false,
         'data' => false,
         'hub_id' => false,
         'hub_domain' => false,
-        'credentials' => false
+        'credentials' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -182,7 +183,7 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
         'data' => 'data',
         'hub_id' => 'hub_id',
         'hub_domain' => 'hub_domain',
-        'credentials' => 'credentials'
+        'credentials' => 'credentials',
     ];
 
     /**
@@ -195,7 +196,7 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
         'data' => 'setData',
         'hub_id' => 'setHubId',
         'hub_domain' => 'setHubDomain',
-        'credentials' => 'setCredentials'
+        'credentials' => 'setCredentials',
     ];
 
     /**
@@ -208,7 +209,7 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
         'data' => 'getData',
         'hub_id' => 'getHubId',
         'hub_domain' => 'getHubDomain',
-        'credentials' => 'getCredentials'
+        'credentials' => 'getCredentials',
     ];
 
     /**
@@ -289,17 +290,21 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -323,7 +328,7 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'provider', must be one of '%s'",
                 $this->container['provider'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -353,7 +358,6 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets provider
      *
@@ -378,13 +382,11 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
         }
         $allowedValues = $this->getProviderAllowableValues();
         if (!in_array($provider, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'provider', must be one of '%s'",
-                    $provider,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'provider', must be one of '%s'",
+                $provider,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['provider'] = $provider;
 
@@ -498,6 +500,7 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -562,7 +565,7 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -572,10 +575,7 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -588,5 +588,3 @@ class AuthenticatorHubspotConnection implements ModelInterface, ArrayAccess, \Js
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

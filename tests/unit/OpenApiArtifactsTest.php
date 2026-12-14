@@ -31,7 +31,7 @@ final class OpenApiArtifactsTest extends TestCase
         self::assertSame(
             $expected,
             $actual,
-            'openapi.sha256 checksum does not match the local spec. Regenerate the checksum after updating the spec.'
+            'openapi.sha256 checksum does not match the local spec. Regenerate the checksum after updating the spec.',
         );
     }
 
@@ -61,7 +61,11 @@ final class OpenApiArtifactsTest extends TestCase
 
         $contents = (string) file_get_contents($scriptPath);
         self::assertStringContainsString('openapi.json', $contents, 'Script must use the local openapi.json.');
-        self::assertStringNotContainsString('https://api.ragie.ai/openapi.json', $contents, 'Script should not pull the remote spec directly.');
+        self::assertStringNotContainsString(
+            'https://api.ragie.ai/openapi.json',
+            $contents,
+            'Script should not pull the remote spec directly.',
+        );
     }
 
     public function testRegenStampTracksChecksumAndTimestamp(): void
@@ -85,17 +89,13 @@ final class OpenApiArtifactsTest extends TestCase
         self::assertArrayHasKey('generated_at', $data, '.regen-stamp must record generated_at timestamp.');
 
         $expectedSha = trim((string) file_get_contents($this->projectRoot() . '/openapi.sha256'));
-        self::assertSame(
-            $expectedSha,
-            $data['spec_sha'],
-            '.regen-stamp spec_sha must match openapi.sha256.'
-        );
+        self::assertSame($expectedSha, $data['spec_sha'], '.regen-stamp spec_sha must match openapi.sha256.');
 
         $timestamp = \DateTimeImmutable::createFromFormat(\DateTimeInterface::ATOM, $data['generated_at']);
         self::assertInstanceOf(
             \DateTimeImmutable::class,
             $timestamp,
-            '.regen-stamp generated_at must be a valid ISO-8601 timestamp.'
+            '.regen-stamp generated_at must be a valid ISO-8601 timestamp.',
         );
     }
 }

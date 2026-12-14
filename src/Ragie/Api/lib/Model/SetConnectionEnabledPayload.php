@@ -1,4 +1,5 @@
 <?php
+
 /**
  * SetConnectionEnabledPayload
  *
@@ -45,49 +46,49 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'SetConnectionEnabledPayload';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'enabled' => 'bool',
-        'reason' => 'string'
+        'reason' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'enabled' => null,
-        'reason' => null
+        'reason' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'enabled' => false,
-        'reason' => true
+        'reason' => true,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -170,7 +171,7 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $attributeMap = [
         'enabled' => 'enabled',
-        'reason' => 'reason'
+        'reason' => 'reason',
     ];
 
     /**
@@ -180,7 +181,7 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $setters = [
         'enabled' => 'setEnabled',
-        'reason' => 'setReason'
+        'reason' => 'setReason',
     ];
 
     /**
@@ -190,7 +191,7 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $getters = [
         'enabled' => 'getEnabled',
-        'reason' => 'getReason'
+        'reason' => 'getReason',
     ];
 
     /**
@@ -270,17 +271,21 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -304,7 +309,7 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'reason', must be one of '%s'",
                 $this->container['reason'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -321,7 +326,6 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets enabled
@@ -374,25 +378,24 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('reason', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
         $allowedValues = $this->getReasonAllowableValues();
         if (!is_null($reason) && !in_array($reason, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'reason', must be one of '%s'",
-                    $reason,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'reason', must be one of '%s'",
+                $reason,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['reason'] = $reason;
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -457,7 +460,7 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -467,10 +470,7 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -483,5 +483,3 @@ class SetConnectionEnabledPayload implements ModelInterface, ArrayAccess, \JsonS
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

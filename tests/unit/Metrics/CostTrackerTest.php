@@ -25,5 +25,4 @@ final class CostTrackerTest extends TestCase
         $this->assertSame(2, $summary['ragie_queries']);
         $this->assertEquals($tracker->getTotalCost(), $summary['total_cost']);
     }
-
 }

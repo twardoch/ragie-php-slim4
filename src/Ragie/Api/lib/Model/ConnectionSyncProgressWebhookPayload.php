@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConnectionSyncProgressWebhookPayload
  *
@@ -45,17 +46,17 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ConnectionSyncProgressWebhookPayload';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'connection_id' => 'string',
         'sync_id' => 'string',
@@ -69,16 +70,16 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         'updated_metadata_count' => 'int',
         'delete_count' => 'int',
         'deleted_count' => 'int',
-        'errored_count' => 'int'
+        'errored_count' => 'int',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'connection_id' => null,
         'sync_id' => null,
@@ -92,14 +93,14 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         'updated_metadata_count' => null,
         'delete_count' => null,
         'deleted_count' => null,
-        'errored_count' => null
+        'errored_count' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'connection_id' => false,
         'sync_id' => false,
@@ -113,14 +114,14 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         'updated_metadata_count' => false,
         'delete_count' => false,
         'deleted_count' => false,
-        'errored_count' => false
+        'errored_count' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -214,7 +215,7 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         'updated_metadata_count' => 'updated_metadata_count',
         'delete_count' => 'delete_count',
         'deleted_count' => 'deleted_count',
-        'errored_count' => 'errored_count'
+        'errored_count' => 'errored_count',
     ];
 
     /**
@@ -235,7 +236,7 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         'updated_metadata_count' => 'setUpdatedMetadataCount',
         'delete_count' => 'setDeleteCount',
         'deleted_count' => 'setDeletedCount',
-        'errored_count' => 'setErroredCount'
+        'errored_count' => 'setErroredCount',
     ];
 
     /**
@@ -256,7 +257,7 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         'updated_metadata_count' => 'getUpdatedMetadataCount',
         'delete_count' => 'getDeleteCount',
         'deleted_count' => 'getDeletedCount',
-        'errored_count' => 'getErroredCount'
+        'errored_count' => 'getErroredCount',
     ];
 
     /**
@@ -300,7 +301,6 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -332,17 +332,21 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -410,7 +414,6 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets connection_id
@@ -762,6 +765,7 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -826,7 +830,7 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -836,10 +840,7 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -852,5 +853,3 @@ class ConnectionSyncProgressWebhookPayload implements ModelInterface, ArrayAcces
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

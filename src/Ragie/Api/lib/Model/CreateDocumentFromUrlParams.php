@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CreateDocumentFromUrlParams
  *
@@ -45,61 +46,61 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'CreateDocumentFromUrlParams';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'name' => 'string',
         'metadata' => 'array<string,\Ragie\Api\Model\MetadataValue>',
         'mode' => '\Ragie\Api\Model\Mode',
         'external_id' => 'string',
         'partition' => 'string',
-        'url' => 'string'
+        'url' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'name' => null,
         'metadata' => null,
         'mode' => null,
         'external_id' => null,
         'partition' => null,
-        'url' => 'uri'
+        'url' => 'uri',
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'name' => false,
         'metadata' => false,
         'mode' => false,
         'external_id' => true,
         'partition' => false,
-        'url' => false
+        'url' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -186,7 +187,7 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         'mode' => 'mode',
         'external_id' => 'external_id',
         'partition' => 'partition',
-        'url' => 'url'
+        'url' => 'url',
     ];
 
     /**
@@ -200,7 +201,7 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         'mode' => 'setMode',
         'external_id' => 'setExternalId',
         'partition' => 'setPartition',
-        'url' => 'setUrl'
+        'url' => 'setUrl',
     ];
 
     /**
@@ -214,7 +215,7 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         'mode' => 'getMode',
         'external_id' => 'getExternalId',
         'partition' => 'getPartition',
-        'url' => 'getUrl'
+        'url' => 'getUrl',
     ];
 
     /**
@@ -258,7 +259,6 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -283,17 +283,21 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -312,11 +316,11 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         if ($this->container['url'] === null) {
             $invalidProperties[] = "'url' can't be null";
         }
-        if ((mb_strlen($this->container['url']) > 2083)) {
+        if (mb_strlen($this->container['url']) > 2083) {
             $invalidProperties[] = "invalid value for 'url', the character length must be smaller than or equal to 2083.";
         }
 
-        if ((mb_strlen($this->container['url']) < 1)) {
+        if (mb_strlen($this->container['url']) < 1) {
             $invalidProperties[] = "invalid value for 'url', the character length must be bigger than or equal to 1.";
         }
 
@@ -333,7 +337,6 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets name
@@ -440,7 +443,7 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('external_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -499,17 +502,22 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         if (is_null($url)) {
             throw new \InvalidArgumentException('non-nullable url cannot be null');
         }
-        if ((mb_strlen($url) > 2083)) {
-            throw new \InvalidArgumentException('invalid length for $url when calling CreateDocumentFromUrlParams., must be smaller than or equal to 2083.');
+        if (mb_strlen($url) > 2083) {
+            throw new \InvalidArgumentException(
+                'invalid length for $url when calling CreateDocumentFromUrlParams., must be smaller than or equal to 2083.',
+            );
         }
-        if ((mb_strlen($url) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $url when calling CreateDocumentFromUrlParams., must be bigger than or equal to 1.');
+        if (mb_strlen($url) < 1) {
+            throw new \InvalidArgumentException(
+                'invalid length for $url when calling CreateDocumentFromUrlParams., must be bigger than or equal to 1.',
+            );
         }
 
         $this->container['url'] = $url;
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -574,7 +582,7 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -584,10 +592,7 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -600,5 +605,3 @@ class CreateDocumentFromUrlParams implements ModelInterface, ArrayAccess, \JsonS
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

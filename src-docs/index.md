@@ -9,20 +9,23 @@ New to RAG? Start with [What is RAG?](getting-started/what-is-rag.md) for a plai
 - **Install**: `composer require ragie/ragie-php`
 
 ## Why this library exists
+
 - Keep Ragie access lightweight and dependency-free.
 - Provide ergonomic helpers (batching, caching, debugging) without hiding the underlying API.
 - Offer a reproducible workflow: tests + docs + SDK regen all run from a clean checkout.
 
 ## What lives where
-| Layer | Repository | Responsibilities |
-| ----- | ---------- | ---------------- |
-| SDK | `ragie-php` | HTTP client, auth, retries, caching, typed models |
-| Orchestration | `paragra-php` | Provider pools, fallback plans, embeddings/vector adapters |
-| Demo app | `ask.vexy.art` | Reference web app + smoke-test target |
+
+| Layer         | Repository     | Responsibilities                                           |
+| ------------- | -------------- | ---------------------------------------------------------- |
+| SDK           | `ragie-php`    | HTTP client, auth, retries, caching, typed models          |
+| Orchestration | `paragra-php`  | Provider pools, fallback plans, embeddings/vector adapters |
+| Demo app      | `ask.vexy.art` | Reference web app + smoke-test target                      |
 
 Keep these layers decoupled—`ragie-php` must compile and test without ParaGra present.
 
 ## Documentation structure
+
 - [Getting Started](getting-started/installation.md) covers installation and the first query.
 - [Architecture](architecture/overview.md) explains the client layout and extension points.
 - [Guides](guides/cookbook.md) provide production-ready snippets.

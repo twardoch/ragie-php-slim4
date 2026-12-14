@@ -1,4 +1,5 @@
 <?php
+
 /**
  * IntercomCredentials
  *
@@ -45,52 +46,52 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'IntercomCredentials';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'access_token' => 'string',
         'app_name' => 'string',
-        'user_email' => 'string'
+        'user_email' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'access_token' => null,
         'app_name' => null,
-        'user_email' => null
+        'user_email' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'access_token' => false,
         'app_name' => false,
-        'user_email' => false
+        'user_email' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -174,7 +175,7 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $attributeMap = [
         'access_token' => 'access_token',
         'app_name' => 'app_name',
-        'user_email' => 'user_email'
+        'user_email' => 'user_email',
     ];
 
     /**
@@ -185,7 +186,7 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $setters = [
         'access_token' => 'setAccessToken',
         'app_name' => 'setAppName',
-        'user_email' => 'setUserEmail'
+        'user_email' => 'setUserEmail',
     ];
 
     /**
@@ -196,7 +197,7 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $getters = [
         'access_token' => 'getAccessToken',
         'app_name' => 'getAppName',
-        'user_email' => 'getUserEmail'
+        'user_email' => 'getUserEmail',
     ];
 
     /**
@@ -240,7 +241,6 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -262,17 +262,21 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -310,7 +314,6 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets access_token
@@ -392,6 +395,7 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -456,7 +460,7 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -466,10 +470,7 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -482,5 +483,3 @@ class IntercomCredentials implements ModelInterface, ArrayAccess, \JsonSerializa
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

@@ -12,9 +12,9 @@ use Psr\Log\LoggerInterface;
 
 final class StructuredLogger
 {
-    public function __construct(private ?LoggerInterface $logger = null)
-    {
-    }
+    public function __construct(
+        private ?LoggerInterface $logger = null,
+    ) {}
 
     /**
      * @param array<string, mixed> $context
@@ -28,8 +28,13 @@ final class StructuredLogger
         ]));
     }
 
-    public function logRetrievalSuccess(string $provider, string $query, int $durationMs, int $chunkCount, bool $cacheHit): void
-    {
+    public function logRetrievalSuccess(
+        string $provider,
+        string $query,
+        int $durationMs,
+        int $chunkCount,
+        bool $cacheHit,
+    ): void {
         $this->logger?->info('ragie.retrieve.success', [
             'provider' => $provider,
             'query_preview' => $this->preview($query),
@@ -43,8 +48,13 @@ final class StructuredLogger
     /**
      * @param array<string, mixed> $context
      */
-    public function logRetrievalFailure(string $provider, string $query, \Throwable $exception, int $durationMs, array $context = []): void
-    {
+    public function logRetrievalFailure(
+        string $provider,
+        string $query,
+        \Throwable $exception,
+        int $durationMs,
+        array $context = [],
+    ): void {
         $this->logger?->error('ragie.retrieve.failure', array_merge($context, [
             'provider' => $provider,
             'query_preview' => $this->preview($query),

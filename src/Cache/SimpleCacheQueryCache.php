@@ -15,9 +15,8 @@ use Ragie\RetrievalResult;
 final class SimpleCacheQueryCache implements QueryCacheInterface
 {
     public function __construct(
-        private readonly CacheInterface $cache
-    ) {
-    }
+        private readonly CacheInterface $cache,
+    ) {}
 
     #[\Override]
     public function get(string $key): ?RetrievalResult

@@ -14,9 +14,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use Ragie\Client;
-use Ragie\RetrievalOptions;
-use Ragie\Exception\InvalidQueryException;
 use Ragie\Exception\InvalidParameterException;
+use Ragie\Exception\InvalidQueryException;
+use Ragie\RetrievalOptions;
 
 // Example 1: Query validation
 echo "=== Example 1: Query Validation ===\n\n";
@@ -27,7 +27,7 @@ $ragie = new Client($apiKey);
 function testQuery(Client $client, string $query, string $description): void
 {
     echo "Testing: {$description}\n";
-    echo "Query: \"" . (strlen($query) > 50 ? substr($query, 0, 50) . '...' : $query) . "\"\n";
+    echo 'Query: "' . (strlen($query) > 50 ? substr($query, 0, 50) . '...' : $query) . "\"\n";
 
     try {
         $result = $client->retrieve($query);
@@ -73,22 +73,19 @@ function testOptions(string $description, callable $optionsBuilder): void
 }
 
 // Test valid options
-testOptions('Valid top_k value', fn () => RetrievalOptions::create()->withTopK(10));
+testOptions('Valid top_k value', fn() => RetrievalOptions::create()->withTopK(10));
 
 // Test invalid top_k (too small)
-testOptions('top_k too small (0)', fn () => RetrievalOptions::create()->withTopK(0));
+testOptions('top_k too small (0)', fn() => RetrievalOptions::create()->withTopK(0));
 
 // Test invalid top_k (too large)
-testOptions('top_k too large (1001)', fn () => RetrievalOptions::create()->withTopK(1001));
+testOptions('top_k too large (1001)', fn() => RetrievalOptions::create()->withTopK(1001));
 
 // Test valid max_chunks_per_document
-testOptions('Valid max_chunks_per_document', fn () => RetrievalOptions::create()->withMaxChunksPerDocument(5));
+testOptions('Valid max_chunks_per_document', fn() => RetrievalOptions::create()->withMaxChunksPerDocument(5));
 
 // Test invalid max_chunks_per_document (negative)
-testOptions(
-    'max_chunks_per_document negative',
-    fn () => RetrievalOptions::create()->withMaxChunksPerDocument(-1)
-);
+testOptions('max_chunks_per_document negative', fn() => RetrievalOptions::create()->withMaxChunksPerDocument(-1));
 
 // Example 3: User input sanitization
 echo "=== Example 3: User Input Sanitization ===\n\n";
@@ -126,9 +123,10 @@ class QuerySanitizer
         }
 
         if (mb_strlen($sanitized) > 10000) {
-            throw new InvalidQueryException(
-                sprintf('Query too long: %d characters (max 10000)', mb_strlen($sanitized))
-            );
+            throw new InvalidQueryException(sprintf(
+                'Query too long: %d characters (max 10000)',
+                mb_strlen($sanitized),
+            ));
         }
 
         // Check for suspiciously repetitive content
@@ -141,7 +139,7 @@ class QuerySanitizer
 $testInputs = [
     "  normal query  \n",
     "query\0with\0nullbytes",
-    "query    with     multiple      spaces",
+    'query    with     multiple      spaces',
     str_repeat('a', 150),
     '',
 ];
@@ -164,9 +162,9 @@ echo "=== Example 4: Production Search Handler ===\n\n";
 
 class SearchHandler
 {
-    public function __construct(private readonly Client $client)
-    {
-    }
+    public function __construct(
+        private readonly Client $client,
+    ) {}
 
     public function search(string $rawQuery, array $options = []): array
     {
@@ -209,14 +207,11 @@ class SearchHandler
                 'success' => true,
                 'query' => $query,
                 'count' => $result->count(),
-                'chunks' => array_map(
-                    fn ($chunk) => [
-                        'text' => $chunk->getText(),
-                        'score' => $chunk->getScore(),
-                        'document' => $chunk->getDocumentName(),
-                    ],
-                    $result->getChunks()
-                ),
+                'chunks' => array_map(fn($chunk) => [
+                    'text' => $chunk->getText(),
+                    'score' => $chunk->getScore(),
+                    'document' => $chunk->getDocumentName(),
+                ], $result->getChunks()),
             ];
         } catch (\Exception $e) {
             error_log("Search failed: {$e->getMessage()}");
@@ -240,7 +235,7 @@ $testCases = [
 ];
 
 foreach ($testCases as $i => $testCase) {
-    echo "Test case " . ($i + 1) . ":\n";
+    echo 'Test case ' . ($i + 1) . ":\n";
     $result = $handler->search($testCase['query'], $testCase['options']);
     echo json_encode($result, JSON_PRETTY_PRINT) . "\n\n";
 }

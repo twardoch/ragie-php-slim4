@@ -108,7 +108,7 @@ final class RetrievalResult implements \Countable
                     // @phpstan-ignore-next-line getText() can return null from generated API
                     return $text ?? '';
                 },
-                $this->getChunks()
+                $this->getChunks(),
             );
         }
 
@@ -132,7 +132,7 @@ final class RetrievalResult implements \Countable
                     // @phpstan-ignore-next-line getDocumentId() can return null from generated API
                     return $id ?? '';
                 },
-                $this->getChunks()
+                $this->getChunks(),
             );
 
             $this->documentIds = array_values(array_unique(array_filter($ids)));

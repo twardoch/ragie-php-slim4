@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ResponseOutputInner
  *
@@ -45,17 +46,17 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'Response_output_inner';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'type' => 'string',
         'id' => 'string',
@@ -68,16 +69,16 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         'container_id' => 'string',
         'outputs' => '\Ragie\Api\Model\CodeInterpreterOutputLogs[]',
         'queries' => 'string[]',
-        'results' => '\Ragie\Api\Model\FileSearchResult[]'
+        'results' => '\Ragie\Api\Model\FileSearchResult[]',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'type' => null,
         'id' => null,
@@ -90,14 +91,14 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         'container_id' => null,
         'outputs' => null,
         'queries' => null,
-        'results' => null
+        'results' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'type' => false,
         'id' => false,
@@ -110,14 +111,14 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         'container_id' => false,
         'outputs' => false,
         'queries' => false,
-        'results' => false
+        'results' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -210,7 +211,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         'container_id' => 'container_id',
         'outputs' => 'outputs',
         'queries' => 'queries',
-        'results' => 'results'
+        'results' => 'results',
     ];
 
     /**
@@ -230,7 +231,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         'container_id' => 'setContainerId',
         'outputs' => 'setOutputs',
         'queries' => 'setQueries',
-        'results' => 'setResults'
+        'results' => 'setResults',
     ];
 
     /**
@@ -250,7 +251,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         'container_id' => 'getContainerId',
         'outputs' => 'getOutputs',
         'queries' => 'getQueries',
-        'results' => 'getResults'
+        'results' => 'getResults',
     ];
 
     /**
@@ -378,17 +379,21 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -412,7 +417,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'type', must be one of '%s'",
                 $this->container['type'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -424,7 +429,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'role', must be one of '%s'",
                 $this->container['role'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -442,7 +447,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -475,7 +480,6 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets type
      *
@@ -500,13 +504,11 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         $allowedValues = $this->getTypeAllowableValues();
         if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'type', must be one of '%s'",
+                $type,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['type'] = $type;
 
@@ -564,13 +566,11 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         $allowedValues = $this->getRoleAllowableValues();
         if (!in_array($role, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'role', must be one of '%s'",
-                    $role,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'role', must be one of '%s'",
+                $role,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['role'] = $role;
 
@@ -682,13 +682,11 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         $allowedValues = $this->getStatusAllowableValues();
         if (!in_array($status, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status', must be one of '%s'",
-                    $status,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'status', must be one of '%s'",
+                $status,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['status'] = $status;
 
@@ -829,6 +827,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -893,7 +892,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -903,10 +902,7 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -919,5 +915,3 @@ class ResponseOutputInner implements ModelInterface, ArrayAccess, \JsonSerializa
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

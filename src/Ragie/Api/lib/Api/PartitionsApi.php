@@ -1,4 +1,5 @@
 <?php
+
 /**
  * PartitionsApi
  * PHP version 8.1
@@ -104,7 +105,7 @@ class PartitionsApi
         ?ClientInterface $client = null,
         ?Configuration $config = null,
         ?HeaderSelector $selector = null,
-        int $hostIndex = 0
+        int $hostIndex = 0,
     ) {
         $this->client = $client ?: new Client();
         $this->config = $config ?: Configuration::getDefaultConfiguration();
@@ -152,8 +153,10 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Partition|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createPartitionPartitionsPost($create_partition_params, string $contentType = self::contentTypes['createPartitionPartitionsPost'][0])
-    {
+    public function createPartitionPartitionsPost(
+        $create_partition_params,
+        string $contentType = self::contentTypes['createPartitionPartitionsPost'][0],
+    ) {
         list($response) = $this->createPartitionPartitionsPostWithHttpInfo($create_partition_params, $contentType);
         return $response;
     }
@@ -170,8 +173,10 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Partition|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createPartitionPartitionsPostWithHttpInfo($create_partition_params, string $contentType = self::contentTypes['createPartitionPartitionsPost'][0])
-    {
+    public function createPartitionPartitionsPostWithHttpInfo(
+        $create_partition_params,
+        string $contentType = self::contentTypes['createPartitionPartitionsPost'][0],
+    ) {
         $request = $this->createPartitionPartitionsPostRequest($create_partition_params, $contentType);
 
         try {
@@ -183,51 +188,25 @@ class PartitionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Partition',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Partition', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -236,33 +215,23 @@ class PartitionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Partition',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Partition', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Partition',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -270,7 +239,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -278,7 +247,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -286,7 +255,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -294,7 +263,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -302,12 +271,11 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -324,14 +292,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPartitionPartitionsPostAsync($create_partition_params, string $contentType = self::contentTypes['createPartitionPartitionsPost'][0])
-    {
-        return $this->createPartitionPartitionsPostAsyncWithHttpInfo($create_partition_params, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createPartitionPartitionsPostAsync(
+        $create_partition_params,
+        string $contentType = self::contentTypes['createPartitionPartitionsPost'][0],
+    ) {
+        return $this->createPartitionPartitionsPostAsyncWithHttpInfo(
+            $create_partition_params,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -345,45 +315,41 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPartitionPartitionsPostAsyncWithHttpInfo($create_partition_params, string $contentType = self::contentTypes['createPartitionPartitionsPost'][0])
-    {
+    public function createPartitionPartitionsPostAsyncWithHttpInfo(
+        $create_partition_params,
+        string $contentType = self::contentTypes['createPartitionPartitionsPost'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Partition';
         $request = $this->createPartitionPartitionsPostRequest($create_partition_params, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -395,16 +361,19 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createPartitionPartitionsPostRequest($create_partition_params, string $contentType = self::contentTypes['createPartitionPartitionsPost'][0])
-    {
-
+    public function createPartitionPartitionsPostRequest(
+        $create_partition_params,
+        string $contentType = self::contentTypes['createPartitionPartitionsPost'][0],
+    ) {
         // verify the required parameter 'create_partition_params' is set
-        if ($create_partition_params === null || (is_array($create_partition_params) && count($create_partition_params) === 0)) {
+        if (
+            $create_partition_params === null
+            || is_array($create_partition_params) && count($create_partition_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_partition_params when calling createPartitionPartitionsPost'
+                'Missing the required parameter $create_partition_params when calling createPartitionPartitionsPost',
             );
         }
-
 
         $resourcePath = '/partitions';
         $formParams = [];
@@ -413,21 +382,15 @@ class PartitionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($create_partition_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_partition_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $create_partition_params,
+                ));
             } else {
                 $httpBody = $create_partition_params;
             }
@@ -439,15 +402,14 @@ class PartitionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -465,20 +427,11 @@ class PartitionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -493,8 +446,10 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return array<string,string>|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function deletePartitionPartitionsPartitionIdDelete($partition_id, string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0])
-    {
+    public function deletePartitionPartitionsPartitionIdDelete(
+        $partition_id,
+        string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0],
+    ) {
         list($response) = $this->deletePartitionPartitionsPartitionIdDeleteWithHttpInfo($partition_id, $contentType);
         return $response;
     }
@@ -511,8 +466,10 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return array of array<string,string>|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deletePartitionPartitionsPartitionIdDeleteWithHttpInfo($partition_id, string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0])
-    {
+    public function deletePartitionPartitionsPartitionIdDeleteWithHttpInfo(
+        $partition_id,
+        string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0],
+    ) {
         $request = $this->deletePartitionPartitionsPartitionIdDeleteRequest($partition_id, $contentType);
 
         try {
@@ -524,51 +481,25 @@ class PartitionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        'array<string,string>',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('array<string,string>', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -577,33 +508,23 @@ class PartitionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                'array<string,string>',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('array<string,string>', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,string>',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -611,7 +532,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -619,7 +540,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -627,7 +548,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -635,7 +556,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -643,12 +564,11 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -665,14 +585,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deletePartitionPartitionsPartitionIdDeleteAsync($partition_id, string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0])
-    {
-        return $this->deletePartitionPartitionsPartitionIdDeleteAsyncWithHttpInfo($partition_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function deletePartitionPartitionsPartitionIdDeleteAsync(
+        $partition_id,
+        string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0],
+    ) {
+        return $this->deletePartitionPartitionsPartitionIdDeleteAsyncWithHttpInfo(
+            $partition_id,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -686,45 +608,41 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deletePartitionPartitionsPartitionIdDeleteAsyncWithHttpInfo($partition_id, string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0])
-    {
+    public function deletePartitionPartitionsPartitionIdDeleteAsyncWithHttpInfo(
+        $partition_id,
+        string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0],
+    ) {
         $returnType = 'array<string,string>';
         $request = $this->deletePartitionPartitionsPartitionIdDeleteRequest($partition_id, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -736,16 +654,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deletePartitionPartitionsPartitionIdDeleteRequest($partition_id, string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0])
-    {
-
+    public function deletePartitionPartitionsPartitionIdDeleteRequest(
+        $partition_id,
+        string $contentType = self::contentTypes['deletePartitionPartitionsPartitionIdDelete'][0],
+    ) {
         // verify the required parameter 'partition_id' is set
-        if ($partition_id === null || (is_array($partition_id) && count($partition_id) === 0)) {
+        if ($partition_id === null || is_array($partition_id) && count($partition_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partition_id when calling deletePartitionPartitionsPartitionIdDelete'
+                'Missing the required parameter $partition_id when calling deletePartitionPartitionsPartitionIdDelete',
             );
         }
-
 
         $resourcePath = '/partitions/{partition_id}';
         $formParams = [];
@@ -754,23 +672,16 @@ class PartitionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($partition_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'partition_id' . '}',
                 ObjectSerializer::toPathValue($partition_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -781,15 +692,14 @@ class PartitionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -807,20 +717,11 @@ class PartitionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('DELETE', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -835,8 +736,10 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\PartitionDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getPartitionPartitionsPartitionIdGet($partition_id, string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0])
-    {
+    public function getPartitionPartitionsPartitionIdGet(
+        $partition_id,
+        string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0],
+    ) {
         list($response) = $this->getPartitionPartitionsPartitionIdGetWithHttpInfo($partition_id, $contentType);
         return $response;
     }
@@ -853,8 +756,10 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\PartitionDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPartitionPartitionsPartitionIdGetWithHttpInfo($partition_id, string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0])
-    {
+    public function getPartitionPartitionsPartitionIdGetWithHttpInfo(
+        $partition_id,
+        string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0],
+    ) {
         $request = $this->getPartitionPartitionsPartitionIdGetRequest($partition_id, $contentType);
 
         try {
@@ -866,51 +771,25 @@ class PartitionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\PartitionDetail',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionDetail', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -919,33 +798,23 @@ class PartitionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\PartitionDetail',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionDetail', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\PartitionDetail',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -953,7 +822,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -961,7 +830,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -969,7 +838,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -977,7 +846,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -985,12 +854,11 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1007,14 +875,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartitionPartitionsPartitionIdGetAsync($partition_id, string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0])
-    {
-        return $this->getPartitionPartitionsPartitionIdGetAsyncWithHttpInfo($partition_id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getPartitionPartitionsPartitionIdGetAsync(
+        $partition_id,
+        string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0],
+    ) {
+        return $this->getPartitionPartitionsPartitionIdGetAsyncWithHttpInfo(
+            $partition_id,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1028,45 +898,41 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPartitionPartitionsPartitionIdGetAsyncWithHttpInfo($partition_id, string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0])
-    {
+    public function getPartitionPartitionsPartitionIdGetAsyncWithHttpInfo(
+        $partition_id,
+        string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\PartitionDetail';
         $request = $this->getPartitionPartitionsPartitionIdGetRequest($partition_id, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1078,16 +944,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPartitionPartitionsPartitionIdGetRequest($partition_id, string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0])
-    {
-
+    public function getPartitionPartitionsPartitionIdGetRequest(
+        $partition_id,
+        string $contentType = self::contentTypes['getPartitionPartitionsPartitionIdGet'][0],
+    ) {
         // verify the required parameter 'partition_id' is set
-        if ($partition_id === null || (is_array($partition_id) && count($partition_id) === 0)) {
+        if ($partition_id === null || is_array($partition_id) && count($partition_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partition_id when calling getPartitionPartitionsPartitionIdGet'
+                'Missing the required parameter $partition_id when calling getPartitionPartitionsPartitionIdGet',
             );
         }
-
 
         $resourcePath = '/partitions/{partition_id}';
         $formParams = [];
@@ -1096,23 +962,16 @@ class PartitionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($partition_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'partition_id' . '}',
                 ObjectSerializer::toPathValue($partition_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1123,15 +982,14 @@ class PartitionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1149,20 +1007,11 @@ class PartitionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1178,8 +1027,11 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\PartitionList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function listPartitionsPartitionsGet($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0])
-    {
+    public function listPartitionsPartitionsGet(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0],
+    ) {
         list($response) = $this->listPartitionsPartitionsGetWithHttpInfo($cursor, $page_size, $contentType);
         return $response;
     }
@@ -1197,8 +1049,11 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\PartitionList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listPartitionsPartitionsGetWithHttpInfo($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0])
-    {
+    public function listPartitionsPartitionsGetWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0],
+    ) {
         $request = $this->listPartitionsPartitionsGetRequest($cursor, $page_size, $contentType);
 
         try {
@@ -1210,51 +1065,25 @@ class PartitionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\PartitionList',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionList', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1263,33 +1092,23 @@ class PartitionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\PartitionList',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionList', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\PartitionList',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1297,7 +1116,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1305,7 +1124,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1313,7 +1132,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1321,7 +1140,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1329,12 +1148,11 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1352,14 +1170,18 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartitionsPartitionsGetAsync($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0])
-    {
-        return $this->listPartitionsPartitionsGetAsyncWithHttpInfo($cursor, $page_size, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function listPartitionsPartitionsGetAsync(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0],
+    ) {
+        return $this->listPartitionsPartitionsGetAsyncWithHttpInfo(
+            $cursor,
+            $page_size,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1374,45 +1196,42 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPartitionsPartitionsGetAsyncWithHttpInfo($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0])
-    {
+    public function listPartitionsPartitionsGetAsyncWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\PartitionList';
         $request = $this->listPartitionsPartitionsGetRequest($cursor, $page_size, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1425,17 +1244,21 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listPartitionsPartitionsGetRequest($cursor = null, $page_size = 10, string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0])
-    {
-
-
+    public function listPartitionsPartitionsGetRequest(
+        $cursor = null,
+        $page_size = 10,
+        string $contentType = self::contentTypes['listPartitionsPartitionsGet'][0],
+    ) {
         if ($page_size !== null && $page_size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling PartitionsApi.listPartitionsPartitionsGet, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling PartitionsApi.listPartitionsPartitionsGet, must be smaller than or equal to 100.',
+            );
         }
         if ($page_size !== null && $page_size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling PartitionsApi.listPartitionsPartitionsGet, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling PartitionsApi.listPartitionsPartitionsGet, must be bigger than or equal to 1.',
+            );
         }
-        
 
         $resourcePath = '/partitions';
         $formParams = [];
@@ -1445,32 +1268,31 @@ class PartitionsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cursor,
-            'cursor', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $page_size,
-            'page_size', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $cursor,
+                'cursor', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
         );
+        // query params
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $page_size,
+                'page_size', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
+
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1481,15 +1303,14 @@ class PartitionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1507,20 +1328,11 @@ class PartitionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1536,9 +1348,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\PartitionDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function setPartitionLimitsPartitionsPartitionIdLimitsPut($partition_id, $partition_limit_params, string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0])
-    {
-        list($response) = $this->setPartitionLimitsPartitionsPartitionIdLimitsPutWithHttpInfo($partition_id, $partition_limit_params, $contentType);
+    public function setPartitionLimitsPartitionsPartitionIdLimitsPut(
+        $partition_id,
+        $partition_limit_params,
+        string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0],
+    ) {
+        list($response) = $this->setPartitionLimitsPartitionsPartitionIdLimitsPutWithHttpInfo(
+            $partition_id,
+            $partition_limit_params,
+            $contentType,
+        );
         return $response;
     }
 
@@ -1555,9 +1374,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\PartitionDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setPartitionLimitsPartitionsPartitionIdLimitsPutWithHttpInfo($partition_id, $partition_limit_params, string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0])
-    {
-        $request = $this->setPartitionLimitsPartitionsPartitionIdLimitsPutRequest($partition_id, $partition_limit_params, $contentType);
+    public function setPartitionLimitsPartitionsPartitionIdLimitsPutWithHttpInfo(
+        $partition_id,
+        $partition_limit_params,
+        string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0],
+    ) {
+        $request = $this->setPartitionLimitsPartitionsPartitionIdLimitsPutRequest(
+            $partition_id,
+            $partition_limit_params,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -1568,51 +1394,25 @@ class PartitionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\PartitionDetail',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionDetail', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1621,33 +1421,23 @@ class PartitionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\PartitionDetail',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionDetail', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\PartitionDetail',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1655,7 +1445,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1663,7 +1453,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1671,7 +1461,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1679,7 +1469,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1687,12 +1477,11 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1710,14 +1499,18 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartitionLimitsPartitionsPartitionIdLimitsPutAsync($partition_id, $partition_limit_params, string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0])
-    {
-        return $this->setPartitionLimitsPartitionsPartitionIdLimitsPutAsyncWithHttpInfo($partition_id, $partition_limit_params, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function setPartitionLimitsPartitionsPartitionIdLimitsPutAsync(
+        $partition_id,
+        $partition_limit_params,
+        string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0],
+    ) {
+        return $this->setPartitionLimitsPartitionsPartitionIdLimitsPutAsyncWithHttpInfo(
+            $partition_id,
+            $partition_limit_params,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1732,45 +1525,46 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setPartitionLimitsPartitionsPartitionIdLimitsPutAsyncWithHttpInfo($partition_id, $partition_limit_params, string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0])
-    {
+    public function setPartitionLimitsPartitionsPartitionIdLimitsPutAsyncWithHttpInfo(
+        $partition_id,
+        $partition_limit_params,
+        string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\PartitionDetail';
-        $request = $this->setPartitionLimitsPartitionsPartitionIdLimitsPutRequest($partition_id, $partition_limit_params, $contentType);
+        $request = $this->setPartitionLimitsPartitionsPartitionIdLimitsPutRequest(
+            $partition_id,
+            $partition_limit_params,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1783,23 +1577,27 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setPartitionLimitsPartitionsPartitionIdLimitsPutRequest($partition_id, $partition_limit_params, string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0])
-    {
-
+    public function setPartitionLimitsPartitionsPartitionIdLimitsPutRequest(
+        $partition_id,
+        $partition_limit_params,
+        string $contentType = self::contentTypes['setPartitionLimitsPartitionsPartitionIdLimitsPut'][0],
+    ) {
         // verify the required parameter 'partition_id' is set
-        if ($partition_id === null || (is_array($partition_id) && count($partition_id) === 0)) {
+        if ($partition_id === null || is_array($partition_id) && count($partition_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partition_id when calling setPartitionLimitsPartitionsPartitionIdLimitsPut'
+                'Missing the required parameter $partition_id when calling setPartitionLimitsPartitionsPartitionIdLimitsPut',
             );
         }
 
         // verify the required parameter 'partition_limit_params' is set
-        if ($partition_limit_params === null || (is_array($partition_limit_params) && count($partition_limit_params) === 0)) {
+        if (
+            $partition_limit_params === null
+            || is_array($partition_limit_params) && count($partition_limit_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partition_limit_params when calling setPartitionLimitsPartitionsPartitionIdLimitsPut'
+                'Missing the required parameter $partition_limit_params when calling setPartitionLimitsPartitionsPartitionIdLimitsPut',
             );
         }
-
 
         $resourcePath = '/partitions/{partition_id}/limits';
         $formParams = [];
@@ -1808,29 +1606,24 @@ class PartitionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($partition_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'partition_id' . '}',
                 ObjectSerializer::toPathValue($partition_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($partition_limit_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($partition_limit_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $partition_limit_params,
+                ));
             } else {
                 $httpBody = $partition_limit_params;
             }
@@ -1842,15 +1635,14 @@ class PartitionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1868,20 +1660,11 @@ class PartitionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PUT', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1897,9 +1680,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\PartitionDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function updatePartitionPartitionsPartitionIdPatch($partition_id, $update_partition_params, string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0])
-    {
-        list($response) = $this->updatePartitionPartitionsPartitionIdPatchWithHttpInfo($partition_id, $update_partition_params, $contentType);
+    public function updatePartitionPartitionsPartitionIdPatch(
+        $partition_id,
+        $update_partition_params,
+        string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0],
+    ) {
+        list($response) = $this->updatePartitionPartitionsPartitionIdPatchWithHttpInfo(
+            $partition_id,
+            $update_partition_params,
+            $contentType,
+        );
         return $response;
     }
 
@@ -1916,9 +1706,16 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\PartitionDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updatePartitionPartitionsPartitionIdPatchWithHttpInfo($partition_id, $update_partition_params, string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0])
-    {
-        $request = $this->updatePartitionPartitionsPartitionIdPatchRequest($partition_id, $update_partition_params, $contentType);
+    public function updatePartitionPartitionsPartitionIdPatchWithHttpInfo(
+        $partition_id,
+        $update_partition_params,
+        string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0],
+    ) {
+        $request = $this->updatePartitionPartitionsPartitionIdPatchRequest(
+            $partition_id,
+            $update_partition_params,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -1929,51 +1726,25 @@ class PartitionsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\PartitionDetail',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionDetail', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1982,33 +1753,23 @@ class PartitionsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\PartitionDetail',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\PartitionDetail', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\PartitionDetail',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2016,7 +1777,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2024,7 +1785,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2032,7 +1793,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2040,7 +1801,7 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2048,12 +1809,11 @@ class PartitionsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -2071,14 +1831,18 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updatePartitionPartitionsPartitionIdPatchAsync($partition_id, $update_partition_params, string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0])
-    {
-        return $this->updatePartitionPartitionsPartitionIdPatchAsyncWithHttpInfo($partition_id, $update_partition_params, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function updatePartitionPartitionsPartitionIdPatchAsync(
+        $partition_id,
+        $update_partition_params,
+        string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0],
+    ) {
+        return $this->updatePartitionPartitionsPartitionIdPatchAsyncWithHttpInfo(
+            $partition_id,
+            $update_partition_params,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -2093,45 +1857,46 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updatePartitionPartitionsPartitionIdPatchAsyncWithHttpInfo($partition_id, $update_partition_params, string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0])
-    {
+    public function updatePartitionPartitionsPartitionIdPatchAsyncWithHttpInfo(
+        $partition_id,
+        $update_partition_params,
+        string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\PartitionDetail';
-        $request = $this->updatePartitionPartitionsPartitionIdPatchRequest($partition_id, $update_partition_params, $contentType);
+        $request = $this->updatePartitionPartitionsPartitionIdPatchRequest(
+            $partition_id,
+            $update_partition_params,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -2144,23 +1909,27 @@ class PartitionsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updatePartitionPartitionsPartitionIdPatchRequest($partition_id, $update_partition_params, string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0])
-    {
-
+    public function updatePartitionPartitionsPartitionIdPatchRequest(
+        $partition_id,
+        $update_partition_params,
+        string $contentType = self::contentTypes['updatePartitionPartitionsPartitionIdPatch'][0],
+    ) {
         // verify the required parameter 'partition_id' is set
-        if ($partition_id === null || (is_array($partition_id) && count($partition_id) === 0)) {
+        if ($partition_id === null || is_array($partition_id) && count($partition_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $partition_id when calling updatePartitionPartitionsPartitionIdPatch'
+                'Missing the required parameter $partition_id when calling updatePartitionPartitionsPartitionIdPatch',
             );
         }
 
         // verify the required parameter 'update_partition_params' is set
-        if ($update_partition_params === null || (is_array($update_partition_params) && count($update_partition_params) === 0)) {
+        if (
+            $update_partition_params === null
+            || is_array($update_partition_params) && count($update_partition_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_partition_params when calling updatePartitionPartitionsPartitionIdPatch'
+                'Missing the required parameter $update_partition_params when calling updatePartitionPartitionsPartitionIdPatch',
             );
         }
-
 
         $resourcePath = '/partitions/{partition_id}';
         $formParams = [];
@@ -2169,29 +1938,24 @@ class PartitionsApi
         $httpBody = '';
         $multipart = false;
 
-
-
         // path params
         if ($partition_id !== null) {
             $resourcePath = str_replace(
                 '{' . 'partition_id' . '}',
                 ObjectSerializer::toPathValue($partition_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($update_partition_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_partition_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $update_partition_params,
+                ));
             } else {
                 $httpBody = $update_partition_params;
             }
@@ -2203,15 +1967,14 @@ class PartitionsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -2229,20 +1992,11 @@ class PartitionsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PATCH',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PATCH', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -2267,7 +2021,7 @@ class PartitionsApi
     private function handleResponseWithDataType(
         string $dataType,
         RequestInterface $request,
-        ResponseInterface $response
+        ResponseInterface $response,
     ): array {
         if ($dataType === '\SplFileObject') {
             $content = $response->getBody(); //stream goes to serializer
@@ -2278,13 +2032,10 @@ class PartitionsApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        sprintf('Error JSON decoding server response (%s)', $request->getUri()),
                         $response->getStatusCode(),
                         $response->getHeaders(),
-                        $content
+                        $content,
                     );
                 }
             }
@@ -2293,16 +2044,14 @@ class PartitionsApi
         return [
             ObjectSerializer::deserialize($content, $dataType, []),
             $response->getStatusCode(),
-            $response->getHeaders()
+            $response->getHeaders(),
         ];
     }
 
-    private function responseWithinRangeCode(
-        string $rangeCode,
-        int $statusCode
-    ): bool {
-        $left = (int) ($rangeCode[0].'00');
-        $right = (int) ($rangeCode[0].'99');
+    private function responseWithinRangeCode(string $rangeCode, int $statusCode): bool
+    {
+        $left = (int) ($rangeCode[0] . '00');
+        $right = (int) ($rangeCode[0] . '99');
 
         return $statusCode >= $left && $statusCode <= $right;
     }

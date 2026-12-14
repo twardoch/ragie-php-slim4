@@ -25,7 +25,7 @@ final class RetrievalBenchmarkScriptTest extends TestCase
             $descriptorSpec,
             $pipes,
             dirname($script),
-            $this->buildEnvWithoutApiKey()
+            $this->buildEnvWithoutApiKey(),
         );
 
         $this->assertIsResource($process, 'Benchmark process failed to start');

@@ -1,17 +1,16 @@
-# OpenAPI\Client\BetaApi
+# OpenAPI\\Client\\BetaApi
 
 All URIs are relative to https://api.ragie.ai, except if the operation defines another base path.
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**createAuthenticator()**](BetaApi.md#createAuthenticator) | **POST** /authenticators | Create Authenticator |
-| [**createAuthenticatorConnection()**](BetaApi.md#createAuthenticatorConnection) | **POST** /authenticators/{authenticator_id}/connection | Create Authenticator Connection |
-| [**createConnection()**](BetaApi.md#createConnection) | **POST** /connection | Create Connection |
-| [**deleteAuthenticatorConnection()**](BetaApi.md#deleteAuthenticatorConnection) | **DELETE** /authenticators/{authenticator_id} | Delete Authenticator |
-| [**disableMcpPartitionsPartitionIdMcpDelete()**](BetaApi.md#disableMcpPartitionsPartitionIdMcpDelete) | **DELETE** /partitions/{partition_id}/mcp | Disable Mcp |
-| [**enableMcpPartitionsPartitionIdMcpPost()**](BetaApi.md#enableMcpPartitionsPartitionIdMcpPost) | **POST** /partitions/{partition_id}/mcp | Enable Mcp |
-| [**listAuthenticators()**](BetaApi.md#listAuthenticators) | **GET** /authenticators | List Authenticators |
-
+| Method                                                                                                | HTTP request                                           | Description                     |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------- |
+| [**createAuthenticator()**](BetaApi.md#createAuthenticator)                                           | **POST** /authenticators                               | Create Authenticator            |
+| [**createAuthenticatorConnection()**](BetaApi.md#createAuthenticatorConnection)                       | **POST** /authenticators/{authenticator_id}/connection | Create Authenticator Connection |
+| [**createConnection()**](BetaApi.md#createConnection)                                                 | **POST** /connection                                   | Create Connection               |
+| [**deleteAuthenticatorConnection()**](BetaApi.md#deleteAuthenticatorConnection)                       | **DELETE** /authenticators/{authenticator_id}          | Delete Authenticator            |
+| [**disableMcpPartitionsPartitionIdMcpDelete()**](BetaApi.md#disableMcpPartitionsPartitionIdMcpDelete) | **DELETE** /partitions/{partition_id}/mcp              | Disable Mcp                     |
+| [**enableMcpPartitionsPartitionIdMcpPost()**](BetaApi.md#enableMcpPartitionsPartitionIdMcpPost)       | **POST** /partitions/{partition_id}/mcp                | Enable Mcp                      |
+| [**listAuthenticators()**](BetaApi.md#listAuthenticators)                                             | **GET** /authenticators                                | List Authenticators             |
 
 ## `createAuthenticator()`
 
@@ -52,13 +51,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **payload** | [**\OpenAPI\Client\Model\Payload**](../Model/Payload.md)|  | |
+| Name        | Type                                                         | Description | Notes |
+| ----------- | ------------------------------------------------------------ | ----------- | ----- |
+| **payload** | [**\\OpenAPI\\Client\\Model\\Payload**](../Model/Payload.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\BaseGetAuthenticator**](../Model/BaseGetAuthenticator.md)
+[**\\OpenAPI\\Client\\Model\\BaseGetAuthenticator**](../Model/BaseGetAuthenticator.md)
 
 ### Authorization
 
@@ -113,14 +112,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **authenticator_id** | **string**|  | |
-| **create_authenticator_connection** | [**\OpenAPI\Client\Model\CreateAuthenticatorConnection**](../Model/CreateAuthenticatorConnection.md)|  | |
+| Name                                | Type                                                                                                     | Description | Notes |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------- | ----------- | ----- |
+| **authenticator_id**                | **string**                                                                                               |             |       |
+| **create_authenticator_connection** | [**\\OpenAPI\\Client\\Model\\CreateAuthenticatorConnection**](../Model/CreateAuthenticatorConnection.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Connection**](../Model/Connection.md)
+[**\\OpenAPI\\Client\\Model\\Connection**](../Model/Connection.md)
 
 ### Authorization
 
@@ -174,13 +173,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **public_create_connection** | [**\OpenAPI\Client\Model\PublicCreateConnection**](../Model/PublicCreateConnection.md)|  | |
+| Name                         | Type                                                                                       | Description | Notes |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | ----------- | ----- |
+| **public_create_connection** | [**\\OpenAPI\\Client\\Model\\PublicCreateConnection**](../Model/PublicCreateConnection.md) |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\Connection**](../Model/Connection.md)
+[**\\OpenAPI\\Client\\Model\\Connection**](../Model/Connection.md)
 
 ### Authorization
 
@@ -234,13 +233,13 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **authenticator_id** | **string**|  | |
+| Name                 | Type       | Description | Notes |
+| -------------------- | ---------- | ----------- | ----- |
+| **authenticator_id** | **string** |             |       |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ResponseOK**](../Model/ResponseOK.md)
+[**\\OpenAPI\\Client\\Model\\ResponseOK**](../Model/ResponseOK.md)
 
 ### Authorization
 
@@ -294,9 +293,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **partition_id** | **string**|  | |
+| Name             | Type       | Description | Notes |
+| ---------------- | ---------- | ----------- | ----- |
+| **partition_id** | **string** |             |       |
 
 ### Return type
 
@@ -354,9 +353,9 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **partition_id** | **string**|  | |
+| Name             | Type       | Description | Notes |
+| ---------------- | ---------- | ----------- | ----- |
+| **partition_id** | **string** |             |       |
 
 ### Return type
 
@@ -415,14 +414,14 @@ try {
 
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **cursor** | **string**| An opaque cursor for pagination | [optional] |
-| **page_size** | **int**| The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
+| Name          | Type       | Description                                                                         | Notes                      |
+| ------------- | ---------- | ----------------------------------------------------------------------------------- | -------------------------- |
+| **cursor**    | **string** | An opaque cursor for pagination                                                     | [optional]                 |
+| **page_size** | **int**    | The number of items per page (must be greater than 0 and less than or equal to 100) | [optional] [default to 10] |
 
 ### Return type
 
-[**\OpenAPI\Client\Model\AuthenticatorList**](../Model/AuthenticatorList.md)
+[**\\OpenAPI\\Client\\Model\\AuthenticatorList**](../Model/AuthenticatorList.md)
 
 ### Authorization
 

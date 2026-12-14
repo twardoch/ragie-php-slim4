@@ -1,21 +1,17 @@
 name: Docs
-
 on:
   push:
     branches:
       - main
       - master
   workflow_dispatch: {}
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: docs
   cancel-in-progress: true
-
 jobs:
   build:
     name: Build docs
@@ -23,20 +19,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-
       - name: Install uv
         run: |
           curl -LsSf https://astral.sh/uv/install.sh | sh
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
-
       - name: Build site
         run: uv tool run zensical -- build --clean
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: docs
-
   deploy:
     name: Deploy docs
     runs-on: ubuntu-latest

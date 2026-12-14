@@ -19,6 +19,7 @@ declare(strict_types=1);
  */
 
 const TIMEOUT_SECONDS = 30;
+
 const TEST_QUERY = 'What is Ragie?';
 
 class Colors
@@ -38,9 +39,8 @@ class VerificationTest
         public readonly string $url,
         public readonly int $expectedStatus,
         public readonly array $expectedFields = [],
-        public readonly ?int $maxResponseTime = null
-    ) {
-    }
+        public readonly ?int $maxResponseTime = null,
+    ) {}
 }
 
 function colored(string $text, string $color): string
@@ -170,25 +170,21 @@ function main(array $argv): int
             url: $baseUrl . '/rag/?text=' . urlencode(TEST_QUERY) . '&format=json',
             expectedStatus: 200,
             expectedFields: ['success', 'chunks', 'count', 'execution_time_ms', 'rag_source'],
-            maxResponseTime: 5000
+            maxResponseTime: 5000,
         ),
         new VerificationTest(
             name: 'RAG Endpoint - Text Format',
             url: $baseUrl . '/rag/?text=' . urlencode(TEST_QUERY),
             expectedStatus: 200,
-            maxResponseTime: 5000
+            maxResponseTime: 5000,
         ),
         new VerificationTest(
             name: 'RAG Endpoint - Missing Query Parameter',
             url: $baseUrl . '/rag/',
             expectedStatus: 400,
-            expectedFields: ['error']
+            expectedFields: ['error'],
         ),
-        new VerificationTest(
-            name: 'Main Chatbot Interface',
-            url: $baseUrl . '/',
-            expectedStatus: 200
-        ),
+        new VerificationTest(name: 'Main Chatbot Interface', url: $baseUrl . '/', expectedStatus: 200),
     ];
 
     $results = [];

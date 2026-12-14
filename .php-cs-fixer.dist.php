@@ -13,23 +13,20 @@ $finder = PhpCsFixer\Finder::create()
     ->exclude('tests')
     ->exclude('src/Ragie/Api/lib')
     ->exclude('src/Ragie/Api/docs')
-    ->exclude('src/Ragie/Api/test')
-;
+    ->exclude('src/Ragie/Api/test');
 
 $config = new PhpCsFixer\Config();
 
-return $config
-    ->setRules([
-        '@PSR12' => true,
-        'phpdoc_order' => true,
-        'array_syntax' => ['syntax' => 'short'],
-        'strict_comparison' => true,
-        'strict_param' => true,
-        'no_trailing_whitespace' => false,
-        'no_trailing_whitespace_in_comment' => false,
-        'braces' => false,
-        'single_blank_line_at_eof' => false,
-        'blank_line_after_namespace' => false,
-        'no_leading_import_slash' => false,
-    ])
-    ->setFinder($finder);
+return $config->setRules([
+    '@PSR12' => true,
+    'phpdoc_order' => true,
+    'array_syntax' => ['syntax' => 'short'],
+    'strict_comparison' => true,
+    'strict_param' => true,
+    'no_trailing_whitespace' => false,
+    'no_trailing_whitespace_in_comment' => false,
+    'braces' => false,
+    'single_blank_line_at_eof' => false,
+    'blank_line_after_namespace' => false,
+    'no_leading_import_slash' => false,
+])->setFinder($finder);

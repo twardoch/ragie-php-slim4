@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DocumentsApi
  * PHP version 8.1
@@ -134,7 +135,7 @@ class DocumentsApi
         ?ClientInterface $client = null,
         ?Configuration $config = null,
         ?HeaderSelector $selector = null,
-        int $hostIndex = 0
+        int $hostIndex = 0,
     ) {
         $this->client = $client ?: new Client();
         $this->config = $config ?: Configuration::getDefaultConfiguration();
@@ -187,9 +188,24 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Document|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createDocument($file, $mode = null, $metadata = null, $external_id = null, $name = null, $partition = null, string $contentType = self::contentTypes['createDocument'][0])
-    {
-        list($response) = $this->createDocumentWithHttpInfo($file, $mode, $metadata, $external_id, $name, $partition, $contentType);
+    public function createDocument(
+        $file,
+        $mode = null,
+        $metadata = null,
+        $external_id = null,
+        $name = null,
+        $partition = null,
+        string $contentType = self::contentTypes['createDocument'][0],
+    ) {
+        list($response) = $this->createDocumentWithHttpInfo(
+            $file,
+            $mode,
+            $metadata,
+            $external_id,
+            $name,
+            $partition,
+            $contentType,
+        );
         return $response;
     }
 
@@ -210,8 +226,15 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Document|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDocumentWithHttpInfo($file, $mode = null, $metadata = null, $external_id = null, $name = null, $partition = null, string $contentType = self::contentTypes['createDocument'][0])
-    {
+    public function createDocumentWithHttpInfo(
+        $file,
+        $mode = null,
+        $metadata = null,
+        $external_id = null,
+        $name = null,
+        $partition = null,
+        string $contentType = self::contentTypes['createDocument'][0],
+    ) {
         $request = $this->createDocumentRequest($file, $mode, $metadata, $external_id, $name, $partition, $contentType);
 
         try {
@@ -223,57 +246,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 201:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Document',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Document', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -282,33 +275,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Document',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Document', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Document',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -316,7 +299,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -324,7 +307,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -332,7 +315,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -340,7 +323,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -348,7 +331,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -356,12 +339,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -383,14 +365,26 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDocumentAsync($file, $mode = null, $metadata = null, $external_id = null, $name = null, $partition = null, string $contentType = self::contentTypes['createDocument'][0])
-    {
-        return $this->createDocumentAsyncWithHttpInfo($file, $mode, $metadata, $external_id, $name, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createDocumentAsync(
+        $file,
+        $mode = null,
+        $metadata = null,
+        $external_id = null,
+        $name = null,
+        $partition = null,
+        string $contentType = self::contentTypes['createDocument'][0],
+    ) {
+        return $this->createDocumentAsyncWithHttpInfo(
+            $file,
+            $mode,
+            $metadata,
+            $external_id,
+            $name,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -409,45 +403,46 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDocumentAsyncWithHttpInfo($file, $mode = null, $metadata = null, $external_id = null, $name = null, $partition = null, string $contentType = self::contentTypes['createDocument'][0])
-    {
+    public function createDocumentAsyncWithHttpInfo(
+        $file,
+        $mode = null,
+        $metadata = null,
+        $external_id = null,
+        $name = null,
+        $partition = null,
+        string $contentType = self::contentTypes['createDocument'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Document';
         $request = $this->createDocumentRequest($file, $mode, $metadata, $external_id, $name, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -464,21 +459,19 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDocumentRequest($file, $mode = null, $metadata = null, $external_id = null, $name = null, $partition = null, string $contentType = self::contentTypes['createDocument'][0])
-    {
-
+    public function createDocumentRequest(
+        $file,
+        $mode = null,
+        $metadata = null,
+        $external_id = null,
+        $name = null,
+        $partition = null,
+        string $contentType = self::contentTypes['createDocument'][0],
+    ) {
         // verify the required parameter 'file' is set
-        if ($file === null || (is_array($file) && count($file) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $file when calling createDocument'
-            );
+        if ($file === null || is_array($file) && count($file) === 0) {
+            throw new \InvalidArgumentException('Missing the required parameter $file when calling createDocument');
         }
-
-
-
-
-
-
 
         $resourcePath = '/documents';
         $formParams = [];
@@ -486,9 +479,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
-
-
 
         // form params
         $formDataProcessor = new FormDataProcessor();
@@ -506,11 +496,7 @@ class DocumentsApi
         $multipart = $formDataProcessor->has_file;
 
         $multipart = true;
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -521,15 +507,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -547,20 +532,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -575,8 +551,10 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Document|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createDocumentFromUrl($create_document_from_url_params, string $contentType = self::contentTypes['createDocumentFromUrl'][0])
-    {
+    public function createDocumentFromUrl(
+        $create_document_from_url_params,
+        string $contentType = self::contentTypes['createDocumentFromUrl'][0],
+    ) {
         list($response) = $this->createDocumentFromUrlWithHttpInfo($create_document_from_url_params, $contentType);
         return $response;
     }
@@ -593,8 +571,10 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Document|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDocumentFromUrlWithHttpInfo($create_document_from_url_params, string $contentType = self::contentTypes['createDocumentFromUrl'][0])
-    {
+    public function createDocumentFromUrlWithHttpInfo(
+        $create_document_from_url_params,
+        string $contentType = self::contentTypes['createDocumentFromUrl'][0],
+    ) {
         $request = $this->createDocumentFromUrlRequest($create_document_from_url_params, $contentType);
 
         try {
@@ -606,57 +586,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 201:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Document',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Document', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -665,33 +615,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Document',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Document', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Document',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -699,7 +639,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -707,7 +647,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -715,7 +655,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -723,7 +663,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -731,7 +671,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -739,12 +679,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -761,14 +700,16 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDocumentFromUrlAsync($create_document_from_url_params, string $contentType = self::contentTypes['createDocumentFromUrl'][0])
-    {
-        return $this->createDocumentFromUrlAsyncWithHttpInfo($create_document_from_url_params, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createDocumentFromUrlAsync(
+        $create_document_from_url_params,
+        string $contentType = self::contentTypes['createDocumentFromUrl'][0],
+    ) {
+        return $this->createDocumentFromUrlAsyncWithHttpInfo(
+            $create_document_from_url_params,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -782,45 +723,41 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDocumentFromUrlAsyncWithHttpInfo($create_document_from_url_params, string $contentType = self::contentTypes['createDocumentFromUrl'][0])
-    {
+    public function createDocumentFromUrlAsyncWithHttpInfo(
+        $create_document_from_url_params,
+        string $contentType = self::contentTypes['createDocumentFromUrl'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Document';
         $request = $this->createDocumentFromUrlRequest($create_document_from_url_params, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -832,16 +769,19 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDocumentFromUrlRequest($create_document_from_url_params, string $contentType = self::contentTypes['createDocumentFromUrl'][0])
-    {
-
+    public function createDocumentFromUrlRequest(
+        $create_document_from_url_params,
+        string $contentType = self::contentTypes['createDocumentFromUrl'][0],
+    ) {
         // verify the required parameter 'create_document_from_url_params' is set
-        if ($create_document_from_url_params === null || (is_array($create_document_from_url_params) && count($create_document_from_url_params) === 0)) {
+        if (
+            $create_document_from_url_params === null
+            || is_array($create_document_from_url_params) && count($create_document_from_url_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_document_from_url_params when calling createDocumentFromUrl'
+                'Missing the required parameter $create_document_from_url_params when calling createDocumentFromUrl',
             );
         }
-
 
         $resourcePath = '/documents/url';
         $formParams = [];
@@ -850,21 +790,15 @@ class DocumentsApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($create_document_from_url_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_document_from_url_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $create_document_from_url_params,
+                ));
             } else {
                 $httpBody = $create_document_from_url_params;
             }
@@ -876,15 +810,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -902,20 +835,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -930,8 +854,10 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\Document|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function createDocumentRaw($create_document_raw_params, string $contentType = self::contentTypes['createDocumentRaw'][0])
-    {
+    public function createDocumentRaw(
+        $create_document_raw_params,
+        string $contentType = self::contentTypes['createDocumentRaw'][0],
+    ) {
         list($response) = $this->createDocumentRawWithHttpInfo($create_document_raw_params, $contentType);
         return $response;
     }
@@ -948,8 +874,10 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\Document|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDocumentRawWithHttpInfo($create_document_raw_params, string $contentType = self::contentTypes['createDocumentRaw'][0])
-    {
+    public function createDocumentRawWithHttpInfo(
+        $create_document_raw_params,
+        string $contentType = self::contentTypes['createDocumentRaw'][0],
+    ) {
         $request = $this->createDocumentRawRequest($create_document_raw_params, $contentType);
 
         try {
@@ -961,57 +889,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 201:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\Document',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\Document', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 400:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1020,33 +918,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\Document',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\Document', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\Document',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1054,7 +942,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1062,7 +950,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1070,7 +958,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1078,7 +966,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1086,7 +974,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1094,12 +982,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1116,14 +1003,16 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDocumentRawAsync($create_document_raw_params, string $contentType = self::contentTypes['createDocumentRaw'][0])
-    {
-        return $this->createDocumentRawAsyncWithHttpInfo($create_document_raw_params, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function createDocumentRawAsync(
+        $create_document_raw_params,
+        string $contentType = self::contentTypes['createDocumentRaw'][0],
+    ) {
+        return $this->createDocumentRawAsyncWithHttpInfo(
+            $create_document_raw_params,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1137,45 +1026,41 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDocumentRawAsyncWithHttpInfo($create_document_raw_params, string $contentType = self::contentTypes['createDocumentRaw'][0])
-    {
+    public function createDocumentRawAsyncWithHttpInfo(
+        $create_document_raw_params,
+        string $contentType = self::contentTypes['createDocumentRaw'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\Document';
         $request = $this->createDocumentRawRequest($create_document_raw_params, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1187,16 +1072,19 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDocumentRawRequest($create_document_raw_params, string $contentType = self::contentTypes['createDocumentRaw'][0])
-    {
-
+    public function createDocumentRawRequest(
+        $create_document_raw_params,
+        string $contentType = self::contentTypes['createDocumentRaw'][0],
+    ) {
         // verify the required parameter 'create_document_raw_params' is set
-        if ($create_document_raw_params === null || (is_array($create_document_raw_params) && count($create_document_raw_params) === 0)) {
+        if (
+            $create_document_raw_params === null
+            || is_array($create_document_raw_params) && count($create_document_raw_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $create_document_raw_params when calling createDocumentRaw'
+                'Missing the required parameter $create_document_raw_params when calling createDocumentRaw',
             );
         }
-
 
         $resourcePath = '/documents/raw';
         $formParams = [];
@@ -1205,21 +1093,15 @@ class DocumentsApi
         $httpBody = '';
         $multipart = false;
 
-
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($create_document_raw_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($create_document_raw_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $create_document_raw_params,
+                ));
             } else {
                 $httpBody = $create_document_raw_params;
             }
@@ -1231,15 +1113,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1257,20 +1138,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('POST', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1287,8 +1159,12 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentDelete|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\DocumentDelete|\Ragie\Api\Model\HTTPValidationError
      */
-    public function deleteDocument($document_id, $async = null, $partition = null, string $contentType = self::contentTypes['deleteDocument'][0])
-    {
+    public function deleteDocument(
+        $document_id,
+        $async = null,
+        $partition = null,
+        string $contentType = self::contentTypes['deleteDocument'][0],
+    ) {
         list($response) = $this->deleteDocumentWithHttpInfo($document_id, $async, $partition, $contentType);
         return $response;
     }
@@ -1307,8 +1183,12 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentDelete|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\DocumentDelete|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteDocumentWithHttpInfo($document_id, $async = null, $partition = null, string $contentType = self::contentTypes['deleteDocument'][0])
-    {
+    public function deleteDocumentWithHttpInfo(
+        $document_id,
+        $async = null,
+        $partition = null,
+        string $contentType = self::contentTypes['deleteDocument'][0],
+    ) {
         $request = $this->deleteDocumentRequest($document_id, $async, $partition, $contentType);
 
         try {
@@ -1320,63 +1200,29 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentDelete',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentDelete', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 202:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentDelete',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentDelete', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1385,33 +1231,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentDelete',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentDelete', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentDelete',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1419,7 +1255,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1427,7 +1263,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1435,7 +1271,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1443,7 +1279,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1451,7 +1287,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1459,7 +1295,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentDelete',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1467,12 +1303,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1491,14 +1326,20 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteDocumentAsync($document_id, $async = null, $partition = null, string $contentType = self::contentTypes['deleteDocument'][0])
-    {
-        return $this->deleteDocumentAsyncWithHttpInfo($document_id, $async, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function deleteDocumentAsync(
+        $document_id,
+        $async = null,
+        $partition = null,
+        string $contentType = self::contentTypes['deleteDocument'][0],
+    ) {
+        return $this->deleteDocumentAsyncWithHttpInfo(
+            $document_id,
+            $async,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1514,45 +1355,43 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteDocumentAsyncWithHttpInfo($document_id, $async = null, $partition = null, string $contentType = self::contentTypes['deleteDocument'][0])
-    {
+    public function deleteDocumentAsyncWithHttpInfo(
+        $document_id,
+        $async = null,
+        $partition = null,
+        string $contentType = self::contentTypes['deleteDocument'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentDelete';
         $request = $this->deleteDocumentRequest($document_id, $async, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1566,18 +1405,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteDocumentRequest($document_id, $async = null, $partition = null, string $contentType = self::contentTypes['deleteDocument'][0])
-    {
-
+    public function deleteDocumentRequest(
+        $document_id,
+        $async = null,
+        $partition = null,
+        string $contentType = self::contentTypes['deleteDocument'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling deleteDocument'
+                'Missing the required parameter $document_id when calling deleteDocument',
             );
         }
-
-
-
 
         $resourcePath = '/documents/{document_id}';
         $formParams = [];
@@ -1587,14 +1426,17 @@ class DocumentsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $async,
-            'async', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $async,
+                'async', // param base name
+                'boolean', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
 
         // header params
         if ($partition !== null) {
@@ -1606,16 +1448,11 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1626,15 +1463,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -1652,20 +1488,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('DELETE', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -1681,8 +1508,11 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentGet|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getDocument($document_id, $partition = null, string $contentType = self::contentTypes['getDocument'][0])
-    {
+    public function getDocument(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocument'][0],
+    ) {
         list($response) = $this->getDocumentWithHttpInfo($document_id, $partition, $contentType);
         return $response;
     }
@@ -1700,8 +1530,11 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentGet|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDocumentWithHttpInfo($document_id, $partition = null, string $contentType = self::contentTypes['getDocument'][0])
-    {
+    public function getDocumentWithHttpInfo(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocument'][0],
+    ) {
         $request = $this->getDocumentRequest($document_id, $partition, $contentType);
 
         try {
@@ -1713,57 +1546,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentGet',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentGet', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -1772,33 +1575,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentGet',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentGet', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentGet',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1806,7 +1599,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1814,7 +1607,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1822,7 +1615,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1830,7 +1623,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1838,7 +1631,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -1846,12 +1639,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -1869,14 +1661,14 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentAsync($document_id, $partition = null, string $contentType = self::contentTypes['getDocument'][0])
-    {
-        return $this->getDocumentAsyncWithHttpInfo($document_id, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getDocumentAsync(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocument'][0],
+    ) {
+        return $this->getDocumentAsyncWithHttpInfo($document_id, $partition, $contentType)->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -1891,45 +1683,42 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentAsyncWithHttpInfo($document_id, $partition = null, string $contentType = self::contentTypes['getDocument'][0])
-    {
+    public function getDocumentAsyncWithHttpInfo(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocument'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentGet';
         $request = $this->getDocumentRequest($document_id, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -1942,17 +1731,15 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDocumentRequest($document_id, $partition = null, string $contentType = self::contentTypes['getDocument'][0])
-    {
-
+    public function getDocumentRequest(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocument'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling getDocument'
-            );
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
+            throw new \InvalidArgumentException('Missing the required parameter $document_id when calling getDocument');
         }
-
-
 
         $resourcePath = '/documents/{document_id}';
         $formParams = [];
@@ -1960,7 +1747,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -1972,16 +1758,11 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -1992,15 +1773,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -2018,20 +1798,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -2048,8 +1819,12 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentChunkDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getDocumentChunk($document_id, $chunk_id, $partition = null, string $contentType = self::contentTypes['getDocumentChunk'][0])
-    {
+    public function getDocumentChunk(
+        $document_id,
+        $chunk_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunk'][0],
+    ) {
         list($response) = $this->getDocumentChunkWithHttpInfo($document_id, $chunk_id, $partition, $contentType);
         return $response;
     }
@@ -2068,8 +1843,12 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentChunkDetail|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDocumentChunkWithHttpInfo($document_id, $chunk_id, $partition = null, string $contentType = self::contentTypes['getDocumentChunk'][0])
-    {
+    public function getDocumentChunkWithHttpInfo(
+        $document_id,
+        $chunk_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunk'][0],
+    ) {
         $request = $this->getDocumentChunkRequest($document_id, $chunk_id, $partition, $contentType);
 
         try {
@@ -2081,21 +1860,15 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\DocumentChunkDetail',
@@ -2103,35 +1876,15 @@ class DocumentsApi
                         $response,
                     );
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -2140,33 +1893,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentChunkDetail',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentChunkDetail', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentChunkDetail',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2174,7 +1917,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2182,7 +1925,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2190,7 +1933,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2198,7 +1941,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2206,7 +1949,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2214,12 +1957,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -2238,14 +1980,20 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentChunkAsync($document_id, $chunk_id, $partition = null, string $contentType = self::contentTypes['getDocumentChunk'][0])
-    {
-        return $this->getDocumentChunkAsyncWithHttpInfo($document_id, $chunk_id, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getDocumentChunkAsync(
+        $document_id,
+        $chunk_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunk'][0],
+    ) {
+        return $this->getDocumentChunkAsyncWithHttpInfo(
+            $document_id,
+            $chunk_id,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -2261,45 +2009,43 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentChunkAsyncWithHttpInfo($document_id, $chunk_id, $partition = null, string $contentType = self::contentTypes['getDocumentChunk'][0])
-    {
+    public function getDocumentChunkAsyncWithHttpInfo(
+        $document_id,
+        $chunk_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunk'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentChunkDetail';
         $request = $this->getDocumentChunkRequest($document_id, $chunk_id, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -2313,24 +2059,25 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDocumentChunkRequest($document_id, $chunk_id, $partition = null, string $contentType = self::contentTypes['getDocumentChunk'][0])
-    {
-
+    public function getDocumentChunkRequest(
+        $document_id,
+        $chunk_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunk'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling getDocumentChunk'
+                'Missing the required parameter $document_id when calling getDocumentChunk',
             );
         }
 
         // verify the required parameter 'chunk_id' is set
-        if ($chunk_id === null || (is_array($chunk_id) && count($chunk_id) === 0)) {
+        if ($chunk_id === null || is_array($chunk_id) && count($chunk_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $chunk_id when calling getDocumentChunk'
+                'Missing the required parameter $chunk_id when calling getDocumentChunk',
             );
         }
-
-
 
         $resourcePath = '/documents/{document_id}/chunks/{chunk_id}';
         $formParams = [];
@@ -2338,7 +2085,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -2350,7 +2096,7 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
         // path params
@@ -2358,16 +2104,11 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'chunk_id' . '}',
                 ObjectSerializer::toPathValue($chunk_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -2378,15 +2119,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -2404,20 +2144,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -2437,9 +2168,24 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return mixed|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getDocumentChunkContent($document_id, $chunk_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentChunkContent'][0])
-    {
-        list($response) = $this->getDocumentChunkContentWithHttpInfo($document_id, $chunk_id, $media_type, $download, $partition, $range, $contentType);
+    public function getDocumentChunkContent(
+        $document_id,
+        $chunk_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentChunkContent'][0],
+    ) {
+        list($response) = $this->getDocumentChunkContentWithHttpInfo(
+            $document_id,
+            $chunk_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        );
         return $response;
     }
 
@@ -2460,9 +2206,24 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDocumentChunkContentWithHttpInfo($document_id, $chunk_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentChunkContent'][0])
-    {
-        $request = $this->getDocumentChunkContentRequest($document_id, $chunk_id, $media_type, $download, $partition, $range, $contentType);
+    public function getDocumentChunkContentWithHttpInfo(
+        $document_id,
+        $chunk_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentChunkContent'][0],
+    ) {
+        $request = $this->getDocumentChunkContentRequest(
+            $document_id,
+            $chunk_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -2473,51 +2234,25 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        'mixed',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('mixed', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -2525,42 +2260,28 @@ class DocumentsApi
                         $response,
                     );
             }
-
-            
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                'mixed',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('mixed', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'mixed',
-                        $e->getResponseHeaders()
-                    );
+                    $data = ObjectSerializer::deserialize($e->getResponseBody(), 'mixed', $e->getResponseHeaders());
                     $e->setResponseObject($data);
                     throw $e;
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2568,7 +2289,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2576,7 +2297,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2584,7 +2305,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2592,12 +2313,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -2619,14 +2339,26 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentChunkContentAsync($document_id, $chunk_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentChunkContent'][0])
-    {
-        return $this->getDocumentChunkContentAsyncWithHttpInfo($document_id, $chunk_id, $media_type, $download, $partition, $range, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getDocumentChunkContentAsync(
+        $document_id,
+        $chunk_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentChunkContent'][0],
+    ) {
+        return $this->getDocumentChunkContentAsyncWithHttpInfo(
+            $document_id,
+            $chunk_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -2645,45 +2377,54 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentChunkContentAsyncWithHttpInfo($document_id, $chunk_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentChunkContent'][0])
-    {
+    public function getDocumentChunkContentAsyncWithHttpInfo(
+        $document_id,
+        $chunk_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentChunkContent'][0],
+    ) {
         $returnType = 'mixed';
-        $request = $this->getDocumentChunkContentRequest($document_id, $chunk_id, $media_type, $download, $partition, $range, $contentType);
+        $request = $this->getDocumentChunkContentRequest(
+            $document_id,
+            $chunk_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -2700,27 +2441,28 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDocumentChunkContentRequest($document_id, $chunk_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentChunkContent'][0])
-    {
-
+    public function getDocumentChunkContentRequest(
+        $document_id,
+        $chunk_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentChunkContent'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling getDocumentChunkContent'
+                'Missing the required parameter $document_id when calling getDocumentChunkContent',
             );
         }
 
         // verify the required parameter 'chunk_id' is set
-        if ($chunk_id === null || (is_array($chunk_id) && count($chunk_id) === 0)) {
+        if ($chunk_id === null || is_array($chunk_id) && count($chunk_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $chunk_id when calling getDocumentChunkContent'
+                'Missing the required parameter $chunk_id when calling getDocumentChunkContent',
             );
         }
-
-
-
-
-
 
         $resourcePath = '/documents/{document_id}/chunks/{chunk_id}/content';
         $formParams = [];
@@ -2730,23 +2472,29 @@ class DocumentsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $media_type,
-            'media_type', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $media_type,
+                'media_type', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $download,
-            'download', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $download,
+                'download', // param base name
+                'boolean', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
 
         // header params
         if ($partition !== null) {
@@ -2762,7 +2510,7 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
         // path params
@@ -2770,15 +2518,14 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'chunk_id' . '}',
                 ObjectSerializer::toPathValue($chunk_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/octet-stream', 'audio/mpeg', 'text/plain', ],
+            ['application/json', 'application/octet-stream', 'audio/mpeg', 'text/plain'],
             $contentType,
-            $multipart
+            $multipart,
         );
 
         // for model (json/xml)
@@ -2790,15 +2537,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -2816,20 +2562,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -2849,9 +2586,24 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentChunkList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getDocumentChunks($document_id, $start_index = null, $end_index = null, $cursor = null, $page_size = 10, $partition = null, string $contentType = self::contentTypes['getDocumentChunks'][0])
-    {
-        list($response) = $this->getDocumentChunksWithHttpInfo($document_id, $start_index, $end_index, $cursor, $page_size, $partition, $contentType);
+    public function getDocumentChunks(
+        $document_id,
+        $start_index = null,
+        $end_index = null,
+        $cursor = null,
+        $page_size = 10,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunks'][0],
+    ) {
+        list($response) = $this->getDocumentChunksWithHttpInfo(
+            $document_id,
+            $start_index,
+            $end_index,
+            $cursor,
+            $page_size,
+            $partition,
+            $contentType,
+        );
         return $response;
     }
 
@@ -2872,9 +2624,24 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentChunkList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDocumentChunksWithHttpInfo($document_id, $start_index = null, $end_index = null, $cursor = null, $page_size = 10, $partition = null, string $contentType = self::contentTypes['getDocumentChunks'][0])
-    {
-        $request = $this->getDocumentChunksRequest($document_id, $start_index, $end_index, $cursor, $page_size, $partition, $contentType);
+    public function getDocumentChunksWithHttpInfo(
+        $document_id,
+        $start_index = null,
+        $end_index = null,
+        $cursor = null,
+        $page_size = 10,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunks'][0],
+    ) {
+        $request = $this->getDocumentChunksRequest(
+            $document_id,
+            $start_index,
+            $end_index,
+            $cursor,
+            $page_size,
+            $partition,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -2885,57 +2652,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentChunkList',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentChunkList', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -2944,33 +2681,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentChunkList',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentChunkList', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentChunkList',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2978,7 +2705,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2986,7 +2713,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -2994,7 +2721,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3002,7 +2729,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3010,7 +2737,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3018,12 +2745,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -3045,14 +2771,26 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentChunksAsync($document_id, $start_index = null, $end_index = null, $cursor = null, $page_size = 10, $partition = null, string $contentType = self::contentTypes['getDocumentChunks'][0])
-    {
-        return $this->getDocumentChunksAsyncWithHttpInfo($document_id, $start_index, $end_index, $cursor, $page_size, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getDocumentChunksAsync(
+        $document_id,
+        $start_index = null,
+        $end_index = null,
+        $cursor = null,
+        $page_size = 10,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunks'][0],
+    ) {
+        return $this->getDocumentChunksAsyncWithHttpInfo(
+            $document_id,
+            $start_index,
+            $end_index,
+            $cursor,
+            $page_size,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -3071,45 +2809,54 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentChunksAsyncWithHttpInfo($document_id, $start_index = null, $end_index = null, $cursor = null, $page_size = 10, $partition = null, string $contentType = self::contentTypes['getDocumentChunks'][0])
-    {
+    public function getDocumentChunksAsyncWithHttpInfo(
+        $document_id,
+        $start_index = null,
+        $end_index = null,
+        $cursor = null,
+        $page_size = 10,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunks'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentChunkList';
-        $request = $this->getDocumentChunksRequest($document_id, $start_index, $end_index, $cursor, $page_size, $partition, $contentType);
+        $request = $this->getDocumentChunksRequest(
+            $document_id,
+            $start_index,
+            $end_index,
+            $cursor,
+            $page_size,
+            $partition,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -3126,27 +2873,32 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDocumentChunksRequest($document_id, $start_index = null, $end_index = null, $cursor = null, $page_size = 10, $partition = null, string $contentType = self::contentTypes['getDocumentChunks'][0])
-    {
-
+    public function getDocumentChunksRequest(
+        $document_id,
+        $start_index = null,
+        $end_index = null,
+        $cursor = null,
+        $page_size = 10,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentChunks'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling getDocumentChunks'
+                'Missing the required parameter $document_id when calling getDocumentChunks',
             );
         }
 
-
-
-
         if ($page_size !== null && $page_size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling DocumentsApi.getDocumentChunks, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling DocumentsApi.getDocumentChunks, must be smaller than or equal to 100.',
+            );
         }
         if ($page_size !== null && $page_size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling DocumentsApi.getDocumentChunks, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling DocumentsApi.getDocumentChunks, must be bigger than or equal to 1.',
+            );
         }
-        
-
 
         $resourcePath = '/documents/{document_id}/chunks';
         $formParams = [];
@@ -3156,41 +2908,53 @@ class DocumentsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $start_index,
-            'start_index', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $start_index,
+                'start_index', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $end_index,
-            'end_index', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $end_index,
+                'end_index', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cursor,
-            'cursor', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $cursor,
+                'cursor', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $page_size,
-            'page_size', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $page_size,
+                'page_size', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
 
         // header params
         if ($partition !== null) {
@@ -3202,16 +2966,11 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -3222,15 +2981,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -3248,20 +3006,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -3280,9 +3029,22 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentWithContent|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getDocumentContent($document_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentContent'][0])
-    {
-        list($response) = $this->getDocumentContentWithHttpInfo($document_id, $media_type, $download, $partition, $range, $contentType);
+    public function getDocumentContent(
+        $document_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentContent'][0],
+    ) {
+        list($response) = $this->getDocumentContentWithHttpInfo(
+            $document_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        );
         return $response;
     }
 
@@ -3302,9 +3064,22 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentWithContent|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDocumentContentWithHttpInfo($document_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentContent'][0])
-    {
-        $request = $this->getDocumentContentRequest($document_id, $media_type, $download, $partition, $range, $contentType);
+    public function getDocumentContentWithHttpInfo(
+        $document_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentContent'][0],
+    ) {
+        $request = $this->getDocumentContentRequest(
+            $document_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -3315,21 +3090,15 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\DocumentWithContent',
@@ -3337,35 +3106,15 @@ class DocumentsApi
                         $response,
                     );
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -3374,33 +3123,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentWithContent',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentWithContent', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentWithContent',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3408,7 +3147,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3416,7 +3155,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3424,7 +3163,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3432,7 +3171,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3440,7 +3179,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3448,12 +3187,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -3474,14 +3212,24 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentContentAsync($document_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentContent'][0])
-    {
-        return $this->getDocumentContentAsyncWithHttpInfo($document_id, $media_type, $download, $partition, $range, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getDocumentContentAsync(
+        $document_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentContent'][0],
+    ) {
+        return $this->getDocumentContentAsyncWithHttpInfo(
+            $document_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -3499,45 +3247,52 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentContentAsyncWithHttpInfo($document_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentContent'][0])
-    {
+    public function getDocumentContentAsyncWithHttpInfo(
+        $document_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentContent'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentWithContent';
-        $request = $this->getDocumentContentRequest($document_id, $media_type, $download, $partition, $range, $contentType);
+        $request = $this->getDocumentContentRequest(
+            $document_id,
+            $media_type,
+            $download,
+            $partition,
+            $range,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -3553,20 +3308,20 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDocumentContentRequest($document_id, $media_type = null, $download = false, $partition = null, $range = null, string $contentType = self::contentTypes['getDocumentContent'][0])
-    {
-
+    public function getDocumentContentRequest(
+        $document_id,
+        $media_type = null,
+        $download = false,
+        $partition = null,
+        $range = null,
+        string $contentType = self::contentTypes['getDocumentContent'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling getDocumentContent'
+                'Missing the required parameter $document_id when calling getDocumentContent',
             );
         }
-
-
-
-
-
 
         $resourcePath = '/documents/{document_id}/content';
         $formParams = [];
@@ -3576,23 +3331,29 @@ class DocumentsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $media_type,
-            'media_type', // param base name
-            'anyOf&lt;string,string&gt;', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $media_type,
+                'media_type', // param base name
+                'anyOf&lt;string,string&gt;', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $download,
-            'download', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $download,
+                'download', // param base name
+                'boolean', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
 
         // header params
         if ($partition !== null) {
@@ -3608,16 +3369,11 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -3628,15 +3384,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -3654,20 +3409,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -3683,8 +3429,11 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \SplFileObject|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getDocumentSource($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSource'][0])
-    {
+    public function getDocumentSource(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSource'][0],
+    ) {
         list($response) = $this->getDocumentSourceWithHttpInfo($document_id, $partition, $contentType);
         return $response;
     }
@@ -3702,8 +3451,11 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \SplFileObject|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDocumentSourceWithHttpInfo($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSource'][0])
-    {
+    public function getDocumentSourceWithHttpInfo(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSource'][0],
+    ) {
         $request = $this->getDocumentSourceRequest($document_id, $partition, $contentType);
 
         try {
@@ -3715,57 +3467,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\SplFileObject',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\SplFileObject', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -3774,33 +3496,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\SplFileObject',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\SplFileObject', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\SplFileObject',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3808,7 +3520,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3816,7 +3528,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3824,7 +3536,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3832,7 +3544,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3840,7 +3552,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -3848,12 +3560,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -3871,14 +3582,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentSourceAsync($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSource'][0])
-    {
-        return $this->getDocumentSourceAsyncWithHttpInfo($document_id, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getDocumentSourceAsync(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSource'][0],
+    ) {
+        return $this->getDocumentSourceAsyncWithHttpInfo(
+            $document_id,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -3893,45 +3608,42 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentSourceAsyncWithHttpInfo($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSource'][0])
-    {
+    public function getDocumentSourceAsyncWithHttpInfo(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSource'][0],
+    ) {
         $returnType = '\SplFileObject';
         $request = $this->getDocumentSourceRequest($document_id, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -3944,17 +3656,17 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDocumentSourceRequest($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSource'][0])
-    {
-
+    public function getDocumentSourceRequest(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSource'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling getDocumentSource'
+                'Missing the required parameter $document_id when calling getDocumentSource',
             );
         }
-
-
 
         $resourcePath = '/documents/{document_id}/source';
         $formParams = [];
@@ -3962,7 +3674,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -3974,16 +3685,11 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['*/*', 'application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['*/*', 'application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -3994,15 +3700,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -4020,20 +3725,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -4049,8 +3745,11 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentSummary|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function getDocumentSummary($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSummary'][0])
-    {
+    public function getDocumentSummary(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSummary'][0],
+    ) {
         list($response) = $this->getDocumentSummaryWithHttpInfo($document_id, $partition, $contentType);
         return $response;
     }
@@ -4068,8 +3767,11 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentSummary|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getDocumentSummaryWithHttpInfo($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSummary'][0])
-    {
+    public function getDocumentSummaryWithHttpInfo(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSummary'][0],
+    ) {
         $request = $this->getDocumentSummaryRequest($document_id, $partition, $contentType);
 
         try {
@@ -4081,57 +3783,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentSummary',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentSummary', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -4140,33 +3812,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentSummary',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentSummary', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentSummary',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4174,7 +3836,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4182,7 +3844,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4190,7 +3852,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4198,7 +3860,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4206,7 +3868,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4214,12 +3876,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -4237,14 +3898,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentSummaryAsync($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSummary'][0])
-    {
-        return $this->getDocumentSummaryAsyncWithHttpInfo($document_id, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function getDocumentSummaryAsync(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSummary'][0],
+    ) {
+        return $this->getDocumentSummaryAsyncWithHttpInfo(
+            $document_id,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -4259,45 +3924,42 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getDocumentSummaryAsyncWithHttpInfo($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSummary'][0])
-    {
+    public function getDocumentSummaryAsyncWithHttpInfo(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSummary'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentSummary';
         $request = $this->getDocumentSummaryRequest($document_id, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -4310,17 +3972,17 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getDocumentSummaryRequest($document_id, $partition = null, string $contentType = self::contentTypes['getDocumentSummary'][0])
-    {
-
+    public function getDocumentSummaryRequest(
+        $document_id,
+        $partition = null,
+        string $contentType = self::contentTypes['getDocumentSummary'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling getDocumentSummary'
+                'Missing the required parameter $document_id when calling getDocumentSummary',
             );
         }
-
-
 
         $resourcePath = '/documents/{document_id}/summary';
         $formParams = [];
@@ -4328,7 +3990,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -4340,16 +4001,11 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -4360,15 +4016,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -4386,20 +4041,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -4417,8 +4063,13 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function listDocuments($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listDocuments'][0])
-    {
+    public function listDocuments(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listDocuments'][0],
+    ) {
         list($response) = $this->listDocumentsWithHttpInfo($cursor, $page_size, $filter, $partition, $contentType);
         return $response;
     }
@@ -4438,8 +4089,13 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentList|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listDocumentsWithHttpInfo($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listDocuments'][0])
-    {
+    public function listDocumentsWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listDocuments'][0],
+    ) {
         $request = $this->listDocumentsRequest($cursor, $page_size, $filter, $partition, $contentType);
 
         try {
@@ -4451,57 +4107,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentList',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentList', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -4510,33 +4136,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentList',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentList', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentList',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4544,7 +4160,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4552,7 +4168,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4560,7 +4176,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4568,7 +4184,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4576,7 +4192,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4584,12 +4200,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -4609,14 +4224,22 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDocumentsAsync($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listDocuments'][0])
-    {
-        return $this->listDocumentsAsyncWithHttpInfo($cursor, $page_size, $filter, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function listDocumentsAsync(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listDocuments'][0],
+    ) {
+        return $this->listDocumentsAsyncWithHttpInfo(
+            $cursor,
+            $page_size,
+            $filter,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -4633,45 +4256,44 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDocumentsAsyncWithHttpInfo($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listDocuments'][0])
-    {
+    public function listDocumentsAsyncWithHttpInfo(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listDocuments'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentList';
         $request = $this->listDocumentsRequest($cursor, $page_size, $filter, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -4686,19 +4308,23 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listDocumentsRequest($cursor = null, $page_size = 10, $filter = null, $partition = null, string $contentType = self::contentTypes['listDocuments'][0])
-    {
-
-
+    public function listDocumentsRequest(
+        $cursor = null,
+        $page_size = 10,
+        $filter = null,
+        $partition = null,
+        string $contentType = self::contentTypes['listDocuments'][0],
+    ) {
         if ($page_size !== null && $page_size > 100) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling DocumentsApi.listDocuments, must be smaller than or equal to 100.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling DocumentsApi.listDocuments, must be smaller than or equal to 100.',
+            );
         }
         if ($page_size !== null && $page_size < 1) {
-            throw new \InvalidArgumentException('invalid value for "$page_size" when calling DocumentsApi.listDocuments, must be bigger than or equal to 1.');
+            throw new \InvalidArgumentException(
+                'invalid value for "$page_size" when calling DocumentsApi.listDocuments, must be bigger than or equal to 1.',
+            );
         }
-        
-
-
 
         $resourcePath = '/documents';
         $formParams = [];
@@ -4708,45 +4334,48 @@ class DocumentsApi
         $multipart = false;
 
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cursor,
-            'cursor', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $cursor,
+                'cursor', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $page_size,
-            'page_size', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $page_size,
+                'page_size', // param base name
+                'integer', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
         // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $filter,
-            'filter', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
+        $queryParams = array_merge(
+            $queryParams,
+            ObjectSerializer::toQueryValue(
+                $filter,
+                'filter', // param base name
+                'string', // openApiType
+                'form', // style
+                true, // explode
+                false, // required
+            ) ?? [],
+        );
 
         // header params
         if ($partition !== null) {
             $headerParams['partition'] = ObjectSerializer::toHeaderValue($partition);
         }
 
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -4757,15 +4386,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -4783,20 +4411,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('GET', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -4813,9 +4432,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\ResponsePatchdocumentmetadata|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function patchDocumentMetadata($document_id, $patch_document_metadata_params, $partition = null, string $contentType = self::contentTypes['patchDocumentMetadata'][0])
-    {
-        list($response) = $this->patchDocumentMetadataWithHttpInfo($document_id, $patch_document_metadata_params, $partition, $contentType);
+    public function patchDocumentMetadata(
+        $document_id,
+        $patch_document_metadata_params,
+        $partition = null,
+        string $contentType = self::contentTypes['patchDocumentMetadata'][0],
+    ) {
+        list($response) = $this->patchDocumentMetadataWithHttpInfo(
+            $document_id,
+            $patch_document_metadata_params,
+            $partition,
+            $contentType,
+        );
         return $response;
     }
 
@@ -4833,9 +4461,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\ResponsePatchdocumentmetadata|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function patchDocumentMetadataWithHttpInfo($document_id, $patch_document_metadata_params, $partition = null, string $contentType = self::contentTypes['patchDocumentMetadata'][0])
-    {
-        $request = $this->patchDocumentMetadataRequest($document_id, $patch_document_metadata_params, $partition, $contentType);
+    public function patchDocumentMetadataWithHttpInfo(
+        $document_id,
+        $patch_document_metadata_params,
+        $partition = null,
+        string $contentType = self::contentTypes['patchDocumentMetadata'][0],
+    ) {
+        $request = $this->patchDocumentMetadataRequest(
+            $document_id,
+            $patch_document_metadata_params,
+            $partition,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -4846,21 +4483,15 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\ResponsePatchdocumentmetadata',
@@ -4868,35 +4499,15 @@ class DocumentsApi
                         $response,
                     );
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -4905,18 +4516,12 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
@@ -4931,7 +4536,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ResponsePatchdocumentmetadata',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4939,7 +4544,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4947,7 +4552,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4955,7 +4560,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4963,7 +4568,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4971,7 +4576,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -4979,12 +4584,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -5003,14 +4607,20 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function patchDocumentMetadataAsync($document_id, $patch_document_metadata_params, $partition = null, string $contentType = self::contentTypes['patchDocumentMetadata'][0])
-    {
-        return $this->patchDocumentMetadataAsyncWithHttpInfo($document_id, $patch_document_metadata_params, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function patchDocumentMetadataAsync(
+        $document_id,
+        $patch_document_metadata_params,
+        $partition = null,
+        string $contentType = self::contentTypes['patchDocumentMetadata'][0],
+    ) {
+        return $this->patchDocumentMetadataAsyncWithHttpInfo(
+            $document_id,
+            $patch_document_metadata_params,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -5026,45 +4636,48 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function patchDocumentMetadataAsyncWithHttpInfo($document_id, $patch_document_metadata_params, $partition = null, string $contentType = self::contentTypes['patchDocumentMetadata'][0])
-    {
+    public function patchDocumentMetadataAsyncWithHttpInfo(
+        $document_id,
+        $patch_document_metadata_params,
+        $partition = null,
+        string $contentType = self::contentTypes['patchDocumentMetadata'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\ResponsePatchdocumentmetadata';
-        $request = $this->patchDocumentMetadataRequest($document_id, $patch_document_metadata_params, $partition, $contentType);
+        $request = $this->patchDocumentMetadataRequest(
+            $document_id,
+            $patch_document_metadata_params,
+            $partition,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -5078,24 +4691,28 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function patchDocumentMetadataRequest($document_id, $patch_document_metadata_params, $partition = null, string $contentType = self::contentTypes['patchDocumentMetadata'][0])
-    {
-
+    public function patchDocumentMetadataRequest(
+        $document_id,
+        $patch_document_metadata_params,
+        $partition = null,
+        string $contentType = self::contentTypes['patchDocumentMetadata'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling patchDocumentMetadata'
+                'Missing the required parameter $document_id when calling patchDocumentMetadata',
             );
         }
 
         // verify the required parameter 'patch_document_metadata_params' is set
-        if ($patch_document_metadata_params === null || (is_array($patch_document_metadata_params) && count($patch_document_metadata_params) === 0)) {
+        if (
+            $patch_document_metadata_params === null
+            || is_array($patch_document_metadata_params) && count($patch_document_metadata_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $patch_document_metadata_params when calling patchDocumentMetadata'
+                'Missing the required parameter $patch_document_metadata_params when calling patchDocumentMetadata',
             );
         }
-
-
 
         $resourcePath = '/documents/{document_id}/metadata';
         $formParams = [];
@@ -5103,7 +4720,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -5115,22 +4731,19 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($patch_document_metadata_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($patch_document_metadata_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $patch_document_metadata_params,
+                ));
             } else {
                 $httpBody = $patch_document_metadata_params;
             }
@@ -5142,15 +4755,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -5168,20 +4780,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PATCH',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PATCH', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -5199,8 +4802,13 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentFileUpdate|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function updateDocumentFile($document_id, $file, $partition = null, $mode = null, string $contentType = self::contentTypes['updateDocumentFile'][0])
-    {
+    public function updateDocumentFile(
+        $document_id,
+        $file,
+        $partition = null,
+        $mode = null,
+        string $contentType = self::contentTypes['updateDocumentFile'][0],
+    ) {
         list($response) = $this->updateDocumentFileWithHttpInfo($document_id, $file, $partition, $mode, $contentType);
         return $response;
     }
@@ -5220,8 +4828,13 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentFileUpdate|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateDocumentFileWithHttpInfo($document_id, $file, $partition = null, $mode = null, string $contentType = self::contentTypes['updateDocumentFile'][0])
-    {
+    public function updateDocumentFileWithHttpInfo(
+        $document_id,
+        $file,
+        $partition = null,
+        $mode = null,
+        string $contentType = self::contentTypes['updateDocumentFile'][0],
+    ) {
         $request = $this->updateDocumentFileRequest($document_id, $file, $partition, $mode, $contentType);
 
         try {
@@ -5233,21 +4846,15 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\DocumentFileUpdate',
@@ -5255,35 +4862,15 @@ class DocumentsApi
                         $response,
                     );
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -5292,33 +4879,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentFileUpdate',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentFileUpdate', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentFileUpdate',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5326,7 +4903,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5334,7 +4911,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5342,7 +4919,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5350,7 +4927,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5358,7 +4935,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5366,12 +4943,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -5391,14 +4967,22 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDocumentFileAsync($document_id, $file, $partition = null, $mode = null, string $contentType = self::contentTypes['updateDocumentFile'][0])
-    {
-        return $this->updateDocumentFileAsyncWithHttpInfo($document_id, $file, $partition, $mode, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function updateDocumentFileAsync(
+        $document_id,
+        $file,
+        $partition = null,
+        $mode = null,
+        string $contentType = self::contentTypes['updateDocumentFile'][0],
+    ) {
+        return $this->updateDocumentFileAsyncWithHttpInfo(
+            $document_id,
+            $file,
+            $partition,
+            $mode,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -5415,45 +4999,44 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDocumentFileAsyncWithHttpInfo($document_id, $file, $partition = null, $mode = null, string $contentType = self::contentTypes['updateDocumentFile'][0])
-    {
+    public function updateDocumentFileAsyncWithHttpInfo(
+        $document_id,
+        $file,
+        $partition = null,
+        $mode = null,
+        string $contentType = self::contentTypes['updateDocumentFile'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentFileUpdate';
         $request = $this->updateDocumentFileRequest($document_id, $file, $partition, $mode, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -5468,25 +5051,24 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateDocumentFileRequest($document_id, $file, $partition = null, $mode = null, string $contentType = self::contentTypes['updateDocumentFile'][0])
-    {
-
+    public function updateDocumentFileRequest(
+        $document_id,
+        $file,
+        $partition = null,
+        $mode = null,
+        string $contentType = self::contentTypes['updateDocumentFile'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling updateDocumentFile'
+                'Missing the required parameter $document_id when calling updateDocumentFile',
             );
         }
 
         // verify the required parameter 'file' is set
-        if ($file === null || (is_array($file) && count($file) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $file when calling updateDocumentFile'
-            );
+        if ($file === null || is_array($file) && count($file) === 0) {
+            throw new \InvalidArgumentException('Missing the required parameter $file when calling updateDocumentFile');
         }
-
-
-
 
         $resourcePath = '/documents/{document_id}/file';
         $formParams = [];
@@ -5494,7 +5076,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -5506,7 +5087,7 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
@@ -5522,11 +5103,7 @@ class DocumentsApi
         $multipart = $formDataProcessor->has_file;
 
         $multipart = true;
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (count($formParams) > 0) {
@@ -5537,15 +5114,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -5563,20 +5139,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PUT', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -5593,9 +5160,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentUrlUpdate|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function updateDocumentFromUrl($document_id, $update_document_from_url_params, $partition = null, string $contentType = self::contentTypes['updateDocumentFromUrl'][0])
-    {
-        list($response) = $this->updateDocumentFromUrlWithHttpInfo($document_id, $update_document_from_url_params, $partition, $contentType);
+    public function updateDocumentFromUrl(
+        $document_id,
+        $update_document_from_url_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentFromUrl'][0],
+    ) {
+        list($response) = $this->updateDocumentFromUrlWithHttpInfo(
+            $document_id,
+            $update_document_from_url_params,
+            $partition,
+            $contentType,
+        );
         return $response;
     }
 
@@ -5613,9 +5189,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentUrlUpdate|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateDocumentFromUrlWithHttpInfo($document_id, $update_document_from_url_params, $partition = null, string $contentType = self::contentTypes['updateDocumentFromUrl'][0])
-    {
-        $request = $this->updateDocumentFromUrlRequest($document_id, $update_document_from_url_params, $partition, $contentType);
+    public function updateDocumentFromUrlWithHttpInfo(
+        $document_id,
+        $update_document_from_url_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentFromUrl'][0],
+    ) {
+        $request = $this->updateDocumentFromUrlRequest(
+            $document_id,
+            $update_document_from_url_params,
+            $partition,
+            $contentType,
+        );
 
         try {
             $options = $this->createHttpClientOption();
@@ -5626,57 +5211,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentUrlUpdate',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentUrlUpdate', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -5685,33 +5240,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentUrlUpdate',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentUrlUpdate', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentUrlUpdate',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5719,7 +5264,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5727,7 +5272,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5735,7 +5280,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5743,7 +5288,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5751,7 +5296,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -5759,12 +5304,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -5783,14 +5327,20 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDocumentFromUrlAsync($document_id, $update_document_from_url_params, $partition = null, string $contentType = self::contentTypes['updateDocumentFromUrl'][0])
-    {
-        return $this->updateDocumentFromUrlAsyncWithHttpInfo($document_id, $update_document_from_url_params, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function updateDocumentFromUrlAsync(
+        $document_id,
+        $update_document_from_url_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentFromUrl'][0],
+    ) {
+        return $this->updateDocumentFromUrlAsyncWithHttpInfo(
+            $document_id,
+            $update_document_from_url_params,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -5806,45 +5356,48 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDocumentFromUrlAsyncWithHttpInfo($document_id, $update_document_from_url_params, $partition = null, string $contentType = self::contentTypes['updateDocumentFromUrl'][0])
-    {
+    public function updateDocumentFromUrlAsyncWithHttpInfo(
+        $document_id,
+        $update_document_from_url_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentFromUrl'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentUrlUpdate';
-        $request = $this->updateDocumentFromUrlRequest($document_id, $update_document_from_url_params, $partition, $contentType);
+        $request = $this->updateDocumentFromUrlRequest(
+            $document_id,
+            $update_document_from_url_params,
+            $partition,
+            $contentType,
+        );
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -5858,24 +5411,28 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateDocumentFromUrlRequest($document_id, $update_document_from_url_params, $partition = null, string $contentType = self::contentTypes['updateDocumentFromUrl'][0])
-    {
-
+    public function updateDocumentFromUrlRequest(
+        $document_id,
+        $update_document_from_url_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentFromUrl'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling updateDocumentFromUrl'
+                'Missing the required parameter $document_id when calling updateDocumentFromUrl',
             );
         }
 
         // verify the required parameter 'update_document_from_url_params' is set
-        if ($update_document_from_url_params === null || (is_array($update_document_from_url_params) && count($update_document_from_url_params) === 0)) {
+        if (
+            $update_document_from_url_params === null
+            || is_array($update_document_from_url_params) && count($update_document_from_url_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_document_from_url_params when calling updateDocumentFromUrl'
+                'Missing the required parameter $update_document_from_url_params when calling updateDocumentFromUrl',
             );
         }
-
-
 
         $resourcePath = '/documents/{document_id}/url';
         $formParams = [];
@@ -5883,7 +5440,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -5895,22 +5451,19 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($update_document_from_url_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_document_from_url_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $update_document_from_url_params,
+                ));
             } else {
                 $httpBody = $update_document_from_url_params;
             }
@@ -5922,15 +5475,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -5948,20 +5500,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PUT', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -5978,9 +5521,18 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \Ragie\Api\Model\DocumentRawUpdate|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError
      */
-    public function updateDocumentRaw($document_id, $update_document_raw_params, $partition = null, string $contentType = self::contentTypes['updateDocumentRaw'][0])
-    {
-        list($response) = $this->updateDocumentRawWithHttpInfo($document_id, $update_document_raw_params, $partition, $contentType);
+    public function updateDocumentRaw(
+        $document_id,
+        $update_document_raw_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentRaw'][0],
+    ) {
+        list($response) = $this->updateDocumentRawWithHttpInfo(
+            $document_id,
+            $update_document_raw_params,
+            $partition,
+            $contentType,
+        );
         return $response;
     }
 
@@ -5998,8 +5550,12 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return array of \Ragie\Api\Model\DocumentRawUpdate|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\ErrorMessage|\Ragie\Api\Model\HTTPValidationError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateDocumentRawWithHttpInfo($document_id, $update_document_raw_params, $partition = null, string $contentType = self::contentTypes['updateDocumentRaw'][0])
-    {
+    public function updateDocumentRawWithHttpInfo(
+        $document_id,
+        $update_document_raw_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentRaw'][0],
+    ) {
         $request = $this->updateDocumentRawRequest($document_id, $update_document_raw_params, $partition, $contentType);
 
         try {
@@ -6011,57 +5567,27 @@ class DocumentsApi
                     "[{$e->getCode()}] {$e->getMessage()}",
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null,
                 );
             } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
+                throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", (int) $e->getCode(), null, null);
             }
 
             $statusCode = $response->getStatusCode();
 
-
-            switch($statusCode) {
+            switch ($statusCode) {
                 case 200:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\DocumentRawUpdate',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentRawUpdate', $request, $response);
                 case 401:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 402:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 429:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 500:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 404:
-                    return $this->handleResponseWithDataType(
-                        '\Ragie\Api\Model\ErrorMessage',
-                        $request,
-                        $response,
-                    );
+                    return $this->handleResponseWithDataType('\Ragie\Api\Model\ErrorMessage', $request, $response);
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\Ragie\Api\Model\HTTPValidationError',
@@ -6070,33 +5596,23 @@ class DocumentsApi
                     );
             }
 
-            
-
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, (string) $request->getUri()),
                     $statusCode,
                     $response->getHeaders(),
-                    (string) $response->getBody()
+                    (string) $response->getBody(),
                 );
             }
 
-            return $this->handleResponseWithDataType(
-                '\Ragie\Api\Model\DocumentRawUpdate',
-                $request,
-                $response,
-            );
+            return $this->handleResponseWithDataType('\Ragie\Api\Model\DocumentRawUpdate', $request, $response);
         } catch (ApiException $e) {
             switch ($e->getCode()) {
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\DocumentRawUpdate',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -6104,7 +5620,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -6112,7 +5628,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -6120,7 +5636,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -6128,7 +5644,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -6136,7 +5652,7 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\ErrorMessage',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
@@ -6144,12 +5660,11 @@ class DocumentsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Ragie\Api\Model\HTTPValidationError',
-                        $e->getResponseHeaders()
+                        $e->getResponseHeaders(),
                     );
                     $e->setResponseObject($data);
                     throw $e;
             }
-        
 
             throw $e;
         }
@@ -6168,14 +5683,20 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDocumentRawAsync($document_id, $update_document_raw_params, $partition = null, string $contentType = self::contentTypes['updateDocumentRaw'][0])
-    {
-        return $this->updateDocumentRawAsyncWithHttpInfo($document_id, $update_document_raw_params, $partition, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
+    public function updateDocumentRawAsync(
+        $document_id,
+        $update_document_raw_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentRaw'][0],
+    ) {
+        return $this->updateDocumentRawAsyncWithHttpInfo(
+            $document_id,
+            $update_document_raw_params,
+            $partition,
+            $contentType,
+        )->then(function ($response) {
+            return $response[0];
+        });
     }
 
     /**
@@ -6191,45 +5712,43 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDocumentRawAsyncWithHttpInfo($document_id, $update_document_raw_params, $partition = null, string $contentType = self::contentTypes['updateDocumentRaw'][0])
-    {
+    public function updateDocumentRawAsyncWithHttpInfo(
+        $document_id,
+        $update_document_raw_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentRaw'][0],
+    ) {
         $returnType = '\Ragie\Api\Model\DocumentRawUpdate';
         $request = $this->updateDocumentRawRequest($document_id, $update_document_raw_params, $partition, $contentType);
 
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
+        return $this->client->sendAsync($request, $this->createHttpClientOption())->then(
+            function ($response) use ($returnType) {
+                if ($returnType === '\SplFileObject') {
+                    $content = $response->getBody(); //stream goes to serializer
+                } else {
+                    $content = (string) $response->getBody();
+                    if ($returnType !== 'string') {
+                        $content = json_decode($content);
                     }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
                 }
-            );
+
+                return [
+                    ObjectSerializer::deserialize($content, $returnType, []),
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                ];
+            },
+            function ($exception) {
+                $response = $exception->getResponse();
+                $statusCode = $response->getStatusCode();
+                throw new ApiException(
+                    sprintf('[%d] Error connecting to the API (%s)', $statusCode, $exception->getRequest()->getUri()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody(),
+                );
+            },
+        );
     }
 
     /**
@@ -6243,24 +5762,28 @@ class DocumentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateDocumentRawRequest($document_id, $update_document_raw_params, $partition = null, string $contentType = self::contentTypes['updateDocumentRaw'][0])
-    {
-
+    public function updateDocumentRawRequest(
+        $document_id,
+        $update_document_raw_params,
+        $partition = null,
+        string $contentType = self::contentTypes['updateDocumentRaw'][0],
+    ) {
         // verify the required parameter 'document_id' is set
-        if ($document_id === null || (is_array($document_id) && count($document_id) === 0)) {
+        if ($document_id === null || is_array($document_id) && count($document_id) === 0) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $document_id when calling updateDocumentRaw'
+                'Missing the required parameter $document_id when calling updateDocumentRaw',
             );
         }
 
         // verify the required parameter 'update_document_raw_params' is set
-        if ($update_document_raw_params === null || (is_array($update_document_raw_params) && count($update_document_raw_params) === 0)) {
+        if (
+            $update_document_raw_params === null
+            || is_array($update_document_raw_params) && count($update_document_raw_params) === 0
+        ) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $update_document_raw_params when calling updateDocumentRaw'
+                'Missing the required parameter $update_document_raw_params when calling updateDocumentRaw',
             );
         }
-
-
 
         $resourcePath = '/documents/{document_id}/raw';
         $formParams = [];
@@ -6268,7 +5791,6 @@ class DocumentsApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
 
         // header params
         if ($partition !== null) {
@@ -6280,22 +5802,19 @@ class DocumentsApi
             $resourcePath = str_replace(
                 '{' . 'document_id' . '}',
                 ObjectSerializer::toPathValue($document_id),
-                $resourcePath
+                $resourcePath,
             );
         }
 
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
-            $contentType,
-            $multipart
-        );
+        $headers = $this->headerSelector->selectHeaders(['application/json'], $contentType, $multipart);
 
         // for model (json/xml)
         if (isset($update_document_raw_params)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($update_document_raw_params));
+                // if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization(
+                    $update_document_raw_params,
+                ));
             } else {
                 $httpBody = $update_document_raw_params;
             }
@@ -6307,15 +5826,14 @@ class DocumentsApi
                     foreach ($formParamValueItems as $formParamValueItem) {
                         $multipartContents[] = [
                             'name' => $formParamName,
-                            'contents' => $formParamValueItem
+                            'contents' => $formParamValueItem,
                         ];
                     }
                 }
                 // for HTTP post (form)
                 $httpBody = new MultipartStream($multipartContents);
-
             } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
+                // if Content-Type contains "application/json", json_encode the form parameters
                 $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
             } else {
                 // for HTTP post (form)
@@ -6333,20 +5851,11 @@ class DocumentsApi
             $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
         }
 
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
+        $headers = array_merge($defaultHeaders, $headerParams, $headers);
 
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
-        return new Request(
-            'PUT',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
+        return new Request('PUT', $operationHost . $resourcePath . ($query ? "?{$query}" : ''), $headers, $httpBody);
     }
 
     /**
@@ -6371,7 +5880,7 @@ class DocumentsApi
     private function handleResponseWithDataType(
         string $dataType,
         RequestInterface $request,
-        ResponseInterface $response
+        ResponseInterface $response,
     ): array {
         if ($dataType === '\SplFileObject') {
             $content = $response->getBody(); //stream goes to serializer
@@ -6382,13 +5891,10 @@ class DocumentsApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        sprintf('Error JSON decoding server response (%s)', $request->getUri()),
                         $response->getStatusCode(),
                         $response->getHeaders(),
-                        $content
+                        $content,
                     );
                 }
             }
@@ -6397,16 +5903,14 @@ class DocumentsApi
         return [
             ObjectSerializer::deserialize($content, $dataType, []),
             $response->getStatusCode(),
-            $response->getHeaders()
+            $response->getHeaders(),
         ];
     }
 
-    private function responseWithinRangeCode(
-        string $rangeCode,
-        int $statusCode
-    ): bool {
-        $left = (int) ($rangeCode[0].'00');
-        $right = (int) ($rangeCode[0].'99');
+    private function responseWithinRangeCode(string $rangeCode, int $statusCode): bool
+    {
+        $left = (int) ($rangeCode[0] . '00');
+        $right = (int) ($rangeCode[0] . '99');
 
         return $statusCode >= $left && $statusCode <= $right;
     }

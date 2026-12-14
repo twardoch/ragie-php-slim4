@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ConnectorSource
  *
@@ -27,6 +28,7 @@
  */
 
 namespace Ragie\Api\Model;
+
 use \Ragie\Api\ObjectSerializer;
 
 /**
@@ -102,9 +104,7 @@ class ConnectorSource
             self::GCS,
             self::HUBSPOT,
             self::WEBCRAWLER,
-            self::ZENDESK
+            self::ZENDESK,
         ];
     }
 }
-
-

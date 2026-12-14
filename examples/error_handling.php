@@ -69,12 +69,7 @@ function formatApiError(ApiException $exception): string
         $extra = (string) $details['detail'];
     }
 
-    return sprintf(
-        'Ragie API error (%d): %s%s',
-        $status,
-        $exception->getMessage(),
-        $extra !== '' ? " — {$extra}" : ''
-    );
+    return sprintf('Ragie API error (%d): %s%s', $status, $exception->getMessage(), $extra !== '' ? " — {$extra}" : '');
 }
 
 function retryRetrieve(Client $client, string $query, int $maxAttempts = 3): ?object
@@ -111,9 +106,9 @@ function retryRetrieve(Client $client, string $query, int $maxAttempts = 3): ?ob
 
 final class RetrievalService
 {
-    public function __construct(private readonly Client $client)
-    {
-    }
+    public function __construct(
+        private readonly Client $client,
+    ) {}
 
     public function search(string $query, array $context = []): ?object
     {

@@ -46,7 +46,7 @@ try {
     foreach ($result->getChunks() as $i => $chunk) {
         $num = $i + 1;
         echo "{$num}. [{$chunk->getDocumentName()}] (score: {$chunk->getScore()})\n";
-        echo "   " . substr($chunk->getText(), 0, 100) . "...\n\n";
+        echo '   ' . substr($chunk->getText(), 0, 100) . "...\n\n";
     }
 
     // Get just the text content
@@ -55,7 +55,7 @@ try {
 
     // Get unique document IDs
     $documentIds = $result->getDocumentIds();
-    echo "Results span " . count($documentIds) . " unique documents.\n";
+    echo 'Results span ' . count($documentIds) . " unique documents.\n";
 } catch (\Ragie\Api\ApiException $e) {
     echo "API Error: {$e->getMessage()}\n";
     exit(1);

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * RagieApiSchemaResponseUsage
  *
@@ -45,58 +46,58 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'ragie__api__schema__response__Usage';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'input_tokens' => 'int',
         'input_token_details' => '\Ragie\Api\Model\InputTokenDetails',
         'output_tokens' => 'int',
         'output_token_details' => '\Ragie\Api\Model\OutputTokenDetails',
-        'total_tokens' => 'int'
+        'total_tokens' => 'int',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'input_tokens' => null,
         'input_token_details' => null,
         'output_tokens' => null,
         'output_token_details' => null,
-        'total_tokens' => null
+        'total_tokens' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'input_tokens' => false,
         'input_token_details' => false,
         'output_tokens' => false,
         'output_token_details' => false,
-        'total_tokens' => false
+        'total_tokens' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -182,7 +183,7 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
         'input_token_details' => 'input_token_details',
         'output_tokens' => 'output_tokens',
         'output_token_details' => 'output_token_details',
-        'total_tokens' => 'total_tokens'
+        'total_tokens' => 'total_tokens',
     ];
 
     /**
@@ -195,7 +196,7 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
         'input_token_details' => 'setInputTokenDetails',
         'output_tokens' => 'setOutputTokens',
         'output_token_details' => 'setOutputTokenDetails',
-        'total_tokens' => 'setTotalTokens'
+        'total_tokens' => 'setTotalTokens',
     ];
 
     /**
@@ -208,7 +209,7 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
         'input_token_details' => 'getInputTokenDetails',
         'output_tokens' => 'getOutputTokens',
         'output_token_details' => 'getOutputTokenDetails',
-        'total_tokens' => 'getTotalTokens'
+        'total_tokens' => 'getTotalTokens',
     ];
 
     /**
@@ -252,7 +253,6 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
         return self::$openAPIModelName;
     }
 
-
     /**
      * Associative array for storing property values
      *
@@ -276,17 +276,21 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -324,7 +328,6 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets input_tokens
@@ -460,6 +463,7 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -524,7 +528,7 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -534,10 +538,7 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -550,5 +551,3 @@ class RagieApiSchemaResponseUsage implements ModelInterface, ArrayAccess, \JsonS
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

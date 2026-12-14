@@ -1,4 +1,5 @@
 <?php
+
 /**
  * OAuthUrlCreate
  *
@@ -45,17 +46,17 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = null;
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'OAuthUrlCreate';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'redirect_uri' => 'string',
         'partition' => 'string',
@@ -65,16 +66,16 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'theme' => 'string',
         'page_limit' => 'int',
         'config' => 'array<string,mixed>',
-        'authenticator_id' => 'string'
+        'authenticator_id' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'redirect_uri' => null,
         'partition' => null,
@@ -84,14 +85,14 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'theme' => null,
         'page_limit' => null,
         'config' => null,
-        'authenticator_id' => 'uuid'
+        'authenticator_id' => 'uuid',
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'redirect_uri' => false,
         'partition' => true,
@@ -101,14 +102,14 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'theme' => true,
         'page_limit' => true,
         'config' => false,
-        'authenticator_id' => true
+        'authenticator_id' => true,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -198,7 +199,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'theme' => 'theme',
         'page_limit' => 'page_limit',
         'config' => 'config',
-        'authenticator_id' => 'authenticator_id'
+        'authenticator_id' => 'authenticator_id',
     ];
 
     /**
@@ -215,7 +216,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'theme' => 'setTheme',
         'page_limit' => 'setPageLimit',
         'config' => 'setConfig',
-        'authenticator_id' => 'setAuthenticatorId'
+        'authenticator_id' => 'setAuthenticatorId',
     ];
 
     /**
@@ -232,7 +233,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         'theme' => 'getTheme',
         'page_limit' => 'getPageLimit',
         'config' => 'getConfig',
-        'authenticator_id' => 'getAuthenticatorId'
+        'authenticator_id' => 'getAuthenticatorId',
     ];
 
     /**
@@ -321,17 +322,21 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -355,11 +360,11 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'theme', must be one of '%s'",
                 $this->container['theme'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
-        if (!is_null($this->container['page_limit']) && ($this->container['page_limit'] < 1)) {
+        if (!is_null($this->container['page_limit']) && $this->container['page_limit'] < 1) {
             $invalidProperties[] = "invalid value for 'page_limit', must be bigger than or equal to 1.";
         }
 
@@ -376,7 +381,6 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return count($this->listInvalidProperties()) === 0;
     }
-
 
     /**
      * Gets redirect_uri
@@ -429,7 +433,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('partition', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -517,7 +521,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('mode', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -551,20 +555,18 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('theme', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
         $allowedValues = $this->getThemeAllowableValues();
         if (!is_null($theme) && !in_array($theme, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'theme', must be one of '%s'",
-                    $theme,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'theme', must be one of '%s'",
+                $theme,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['theme'] = $theme;
 
@@ -595,14 +597,16 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('page_limit', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
 
-        if (!is_null($page_limit) && ($page_limit < 1)) {
-            throw new \InvalidArgumentException('invalid value for $page_limit when calling OAuthUrlCreate., must be bigger than or equal to 1.');
+        if (!is_null($page_limit) && $page_limit < 1) {
+            throw new \InvalidArgumentException(
+                'invalid value for $page_limit when calling OAuthUrlCreate., must be bigger than or equal to 1.',
+            );
         }
 
         $this->container['page_limit'] = $page_limit;
@@ -661,7 +665,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
             $index = array_search('authenticator_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
+            if ($index !== false) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
@@ -670,6 +674,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -734,7 +739,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -744,10 +749,7 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -760,5 +762,3 @@ class OAuthUrlCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

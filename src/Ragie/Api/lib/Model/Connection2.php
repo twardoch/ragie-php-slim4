@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Connection2
  *
@@ -45,55 +46,55 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISCRIMINATOR = 'provider';
 
     /**
-      * The original name of the model.
-      *
-      * @var string
-      */
+     * The original name of the model.
+     *
+     * @var string
+     */
     protected static $openAPIModelName = 'Connection_2';
 
     /**
-      * Array of property to type mappings. Used for (de)serialization
-      *
-      * @var string[]
-      */
+     * Array of property to type mappings. Used for (de)serialization
+     *
+     * @var string[]
+     */
     protected static $openAPITypes = [
         'provider' => 'string',
         'data' => '\Ragie\Api\Model\ZendeskData',
         'credentials' => '\Ragie\Api\Model\ZendeskCredentials',
-        'user_email' => 'string'
+        'user_email' => 'string',
     ];
 
     /**
-      * Array of property to format mappings. Used for (de)serialization
-      *
-      * @var string[]
-      * @phpstan-var array<string, string|null>
-      * @psalm-var array<string, string|null>
-      */
+     * Array of property to format mappings. Used for (de)serialization
+     *
+     * @var string[]
+     * @phpstan-var array<string, string|null>
+     * @psalm-var array<string, string|null>
+     */
     protected static $openAPIFormats = [
         'provider' => null,
         'data' => null,
         'credentials' => null,
-        'user_email' => null
+        'user_email' => null,
     ];
 
     /**
-      * Array of nullable properties. Used for (de)serialization
-      *
-      * @var boolean[]
-      */
+     * Array of nullable properties. Used for (de)serialization
+     *
+     * @var boolean[]
+     */
     protected static array $openAPINullables = [
         'provider' => false,
         'data' => false,
         'credentials' => false,
-        'user_email' => false
+        'user_email' => false,
     ];
 
     /**
-      * If a nullable field gets set to null, insert it here
-      *
-      * @var boolean[]
-      */
+     * If a nullable field gets set to null, insert it here
+     *
+     * @var boolean[]
+     */
     protected array $openAPINullablesSetToNull = [];
 
     /**
@@ -178,7 +179,7 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
         'provider' => 'provider',
         'data' => 'data',
         'credentials' => 'credentials',
-        'user_email' => 'user_email'
+        'user_email' => 'user_email',
     ];
 
     /**
@@ -190,7 +191,7 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
         'provider' => 'setProvider',
         'data' => 'setData',
         'credentials' => 'setCredentials',
-        'user_email' => 'setUserEmail'
+        'user_email' => 'setUserEmail',
     ];
 
     /**
@@ -202,7 +203,7 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
         'provider' => 'getProvider',
         'data' => 'getData',
         'credentials' => 'getCredentials',
-        'user_email' => 'getUserEmail'
+        'user_email' => 'getUserEmail',
     ];
 
     /**
@@ -285,17 +286,21 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-    * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
-    * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
-    * $this->openAPINullablesSetToNull array
-    *
-    * @param string $variableName
-    * @param array  $fields
-    * @param mixed  $defaultValue
-    */
+     * Sets $this->container[$variableName] to the given data or to the given default Value; if $variableName
+     * is nullable and its value is set to null in the $fields array, then mark it as "set to null" in the
+     * $this->openAPINullablesSetToNull array
+     *
+     * @param string $variableName
+     * @param array  $fields
+     * @param mixed  $defaultValue
+     */
     private function setIfExists(string $variableName, array $fields, $defaultValue): void
     {
-        if (self::isNullable($variableName) && array_key_exists($variableName, $fields) && is_null($fields[$variableName])) {
+        if (
+            self::isNullable($variableName)
+            && array_key_exists($variableName, $fields)
+            && is_null($fields[$variableName])
+        ) {
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
@@ -319,7 +324,7 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'provider', must be one of '%s'",
                 $this->container['provider'],
-                implode("', '", $allowedValues)
+                implode("', '", $allowedValues),
             );
         }
 
@@ -346,7 +351,6 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
     /**
      * Gets provider
      *
@@ -371,13 +375,11 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getProviderAllowableValues();
         if (!in_array($provider, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'provider', must be one of '%s'",
-                    $provider,
-                    implode("', '", $allowedValues)
-                )
-            );
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid value '%s' for 'provider', must be one of '%s'",
+                $provider,
+                implode("', '", $allowedValues),
+            ));
         }
         $this->container['provider'] = $provider;
 
@@ -464,6 +466,7 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
 
         return $this;
     }
+
     /**
      * Returns true if offset exists. False otherwise.
      *
@@ -528,7 +531,7 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-       return ObjectSerializer::sanitizeForSerialization($this);
+        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
     /**
@@ -538,10 +541,7 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __toString()
     {
-        return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
-            JSON_PRETTY_PRINT
-        );
+        return json_encode(ObjectSerializer::sanitizeForSerialization($this), JSON_PRETTY_PRINT);
     }
 
     /**
@@ -554,5 +554,3 @@ class Connection2 implements ModelInterface, ArrayAccess, \JsonSerializable
         return json_encode(ObjectSerializer::sanitizeForSerialization($this));
     }
 }
-
-

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * HeaderSelector
  * PHP version 8.1
@@ -53,7 +54,7 @@ class HeaderSelector
         }
 
         if (!$isMultipart) {
-            if($contentType === '') {
+            if ($contentType === '') {
                 $contentType = 'application/json';
             }
 
@@ -72,65 +73,65 @@ class HeaderSelector
      */
     private function selectAcceptHeader(array $accept): ?string
     {
-        # filter out empty entries
+        // filter out empty entries
         $accept = array_filter($accept);
 
         if (count($accept) === 0) {
             return null;
         }
 
-        # If there's only one Accept header, just use it
+        // If there's only one Accept header, just use it
         if (count($accept) === 1) {
             return reset($accept);
         }
 
-        # If none of the available Accept headers is of type "json", then just use all them
+        // If none of the available Accept headers is of type "json", then just use all them
         $headersWithJson = $this->selectJsonMimeList($accept);
         if (count($headersWithJson) === 0) {
             return implode(',', $accept);
         }
 
-        # If we got here, then we need add quality values (weight), as described in IETF RFC 9110, Items 12.4.2/12.5.1,
-        # to give the highest priority to json-like headers - recalculating the existing ones, if needed
+        // If we got here, then we need add quality values (weight), as described in IETF RFC 9110, Items 12.4.2/12.5.1,
+        // to give the highest priority to json-like headers - recalculating the existing ones, if needed
         return $this->getAcceptHeaderWithAdjustedWeight($accept, $headersWithJson);
     }
 
     /**
-    * Detects whether a string contains a valid JSON mime type
-    *
-    * @param string $searchString
-    * @return bool
-    */
+     * Detects whether a string contains a valid JSON mime type
+     *
+     * @param string $searchString
+     * @return bool
+     */
     public function isJsonMime(string $searchString): bool
     {
         return preg_match('~^application/(json|[\w!#$&.+-^_]+\+json)\s*(;|$)~', $searchString) === 1;
     }
-    
+
     /**
-    * Select all items from a list containing a JSON mime type
-    *
-    * @param array $mimeList
-    * @return array
-    */
-    private function selectJsonMimeList(array $mimeList): array {
+     * Select all items from a list containing a JSON mime type
+     *
+     * @param array $mimeList
+     * @return array
+     */
+    private function selectJsonMimeList(array $mimeList): array
+    {
         $jsonMimeList = [];
         foreach ($mimeList as $mime) {
-            if($this->isJsonMime($mime)) {
+            if ($this->isJsonMime($mime)) {
                 $jsonMimeList[] = $mime;
             }
         }
         return $jsonMimeList;
     }
 
-
     /**
-    * Create an Accept header string from the given "Accept" headers array, recalculating all weights
-    *
-    * @param string[] $accept            Array of Accept Headers
-    * @param string[] $headersWithJson   Array of Accept Headers of type "json"
-    *
-    * @return string "Accept" Header (e.g. "application/json, text/html; q=0.9")
-    */
+     * Create an Accept header string from the given "Accept" headers array, recalculating all weights
+     *
+     * @param string[] $accept            Array of Accept Headers
+     * @param string[] $headersWithJson   Array of Accept Headers of type "json"
+     *
+     * @return string "Accept" Header (e.g. "application/json, text/html; q=0.9")
+     */
     private function getAcceptHeaderWithAdjustedWeight(array $accept, array $headersWithJson): string
     {
         $processedHeaders = [
@@ -140,7 +141,6 @@ class HeaderSelector
         ];
 
         foreach ($accept as $header) {
-
             $headerData = $this->getHeaderAndWeight($header);
 
             if (stripos($headerData['header'], 'application/json') === 0) {
@@ -157,7 +157,7 @@ class HeaderSelector
 
         $hasMoreThan28Headers = count($accept) > 28;
 
-        foreach($processedHeaders as $headers) {
+        foreach ($processedHeaders as $headers) {
             if (count($headers) > 0) {
                 $acceptHeaders[] = $this->adjustWeight($headers, $currentWeight, $hasMoreThan28Headers);
             }
@@ -177,11 +177,11 @@ class HeaderSelector
      */
     private function getHeaderAndWeight(string $header): array
     {
-        # matches headers with weight, splitting the header and the weight in $outputArray
+        // matches headers with weight, splitting the header and the weight in $outputArray
         if (preg_match('/(.*);\s*q=(1(?:\.0+)?|0\.\d+)$/', $header, $outputArray) === 1) {
             $headerData = [
                 'header' => $outputArray[1],
-                'weight' => (int)($outputArray[2] * 1000),
+                'weight' => (int) ($outputArray[2] * 1000),
             ];
         } else {
             $headerData = [
@@ -207,8 +207,7 @@ class HeaderSelector
 
         $acceptHeaders = [];
         foreach ($headers as $index => $header) {
-            if($index > 0 && $headers[$index - 1]['weight'] > $header['weight'])
-            {
+            if ($index > 0 && $headers[$index - 1]['weight'] > $header['weight']) {
                 $currentWeight = $this->getNextWeight($currentWeight, $hasMoreThan28Headers);
             }
 
@@ -229,7 +228,7 @@ class HeaderSelector
      */
     private function buildAcceptHeader(string $header, int $weight): string
     {
-        if($weight === 1000) {
+        if ($weight === 1000) {
             return $header;
         }
 
@@ -268,6 +267,6 @@ class HeaderSelector
             return $currentWeight - 1;
         }
 
-        return $currentWeight - 10 ** floor( log10($currentWeight - 1) );
+        return $currentWeight - 10 ** floor(log10($currentWeight - 1));
     }
 }
